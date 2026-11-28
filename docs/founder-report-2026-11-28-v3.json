@@ -1,0 +1,701 @@
+{
+ "format": "exit.founder-wallet-report/3",
+ "wallet": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+ "mint": "5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups",
+ "token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+ "observed_slot": 475048720,
+ "known_at": "2026-11-28T18:08:24+00:00",
+ "balance": "0.000001",
+ "balance_raw": "1",
+ "decimals": 6,
+ "supply": "675000000.000000",
+ "supply_raw": "675000000000000",
+ "supply_observed_slot": 475048725,
+ "previous_report": "2026-11-03T09:12:08+00:00",
+ "delta_vs_previous": "-14151336.226591",
+ "corroboration": "MATCHES (second provider at slot 475048723)",
+ "since_previous": {
+  "bought": "414101117.847060",
+  "incoming_other": "0.000000",
+  "burned": "325000000.000000",
+  "moved_into_locks": "103252454.073651",
+  "sold": "0.000000",
+  "outgoing_other": "0.000000",
+  "usdc_paid": "7.044744",
+  "sol_change_in_sol_purchases_lamports": -53838451264
+ },
+ "transactions_read": {
+  "first_provider": "https://api.mainnet-beta.solana.com",
+  "second_provider": "https://public.rpc.solanavibestation.com/historical",
+  "wallet_account_new": 18,
+  "wallet_account_equal_at_second": 0,
+  "escrow_accounts": 4,
+  "escrow_accounts_equal_at_second": 0
+ },
+ "locked_now": "102738760.272291",
+ "locked_now_raw": "102738760272291",
+ "wallet_plus_locks_share_of_supply_percent": "15.2206",
+ "locks_terms": [
+  {
+   "program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+   "sender": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "sender_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+   "recipient": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "contract": "A3wDnbNCpKotNCR5Z3Hxu3son1A4k8aFqwG5zBgSbvXY",
+   "escrow_token_account": "2BEpcsHTGDWaKHL16WYyrtdcUsTcfAQNx45j41HpTYVm",
+   "recipient_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+   "start_time": "2030-10-09T21:00:00+00:00",
+   "cliff_time": "2030-10-09T21:00:00+00:00",
+   "net_amount_raw": "96066991876992",
+   "period_seconds": 1,
+   "amount_per_period_raw": "96066991876992",
+   "cliff_amount_raw": "96066991876992",
+   "cancelable_by_sender": false,
+   "cancelable_by_recipient": false,
+   "automatic_withdrawal": false,
+   "transferable_by_sender": false,
+   "transferable_by_recipient": false,
+   "can_topup": false,
+   "all_released_at_cliff": true,
+   "deposited_raw": "96547326836376",
+   "created_in": "3k2SZDkodDS9DNGT9T4hpjwCtZhs1yKQxtjdZYKWx2DcjgmCRfCYNz4izVpHn36mj1EsjCLTKmSickjB4p9D4sxP",
+   "created_at": "2026-11-24T13:23:54+00:00"
+  },
+  {
+   "program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+   "sender": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "sender_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+   "recipient": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "contract": "E7p5b3S79oiHwzNVqQrhepXxKBtRRKo5Bad1shfKPWpv",
+   "escrow_token_account": "9hKvFLHX4poGtM3xKijvQCVv3vd1QcbZyMcD9jfrEo1r",
+   "recipient_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+   "start_time": "2033-11-09T21:00:00+00:00",
+   "cliff_time": "2033-11-09T21:00:00+00:00",
+   "net_amount_raw": "6671768395299",
+   "period_seconds": 1,
+   "amount_per_period_raw": "6671768395299",
+   "cliff_amount_raw": "6671768395299",
+   "cancelable_by_sender": false,
+   "cancelable_by_recipient": false,
+   "automatic_withdrawal": false,
+   "transferable_by_sender": false,
+   "transferable_by_recipient": false,
+   "can_topup": false,
+   "all_released_at_cliff": true,
+   "deposited_raw": "6705127237275",
+   "created_in": "4S8xagMfXLCqhVnnWLzsBJBqFNHoo2zwZjsBsdXVvrbYpigwvmsbWhWMr4AHTUR3rBeGJK4qPAsNpMuPL1zowBmw",
+   "created_at": "2026-11-24T14:06:04+00:00"
+  }
+ ],
+ "locks_state": [
+  {
+   "escrow_token_account": "2BEpcsHTGDWaKHL16WYyrtdcUsTcfAQNx45j41HpTYVm",
+   "contract": "A3wDnbNCpKotNCR5Z3Hxu3son1A4k8aFqwG5zBgSbvXY",
+   "contract_owner_program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+   "balance_raw": "96066991876992",
+   "observed_slot": 475049385,
+   "second_provider": "MATCHES",
+   "movements": [
+    {
+     "signature": "3k2SZDkodDS9DNGT9T4hpjwCtZhs1yKQxtjdZYKWx2DcjgmCRfCYNz4izVpHn36mj1EsjCLTKmSickjB4p9D4sxP",
+     "time": "2026-11-24T13:23:54+00:00",
+     "failed": false,
+     "escrow_change_raw": 96547326836376,
+     "received_by_owner": [],
+     "steps": [
+      "Create"
+     ],
+     "second_provider": "UNAVAILABLE"
+    },
+    {
+     "signature": "HVq1m1PrMEZEU2YdSazsnhYifiiN3oXbFkRoGKsuij8DRMrNgr3cB1Ub2Cgs78RCD6mhz7njTFDG4PgkyiALsL7",
+     "time": "2026-11-24T18:07:20+00:00",
+     "failed": false,
+     "escrow_change_raw": -480334959384,
+     "received_by_owner": [
+      "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw"
+     ],
+     "steps": [
+      "ClaimRoutedFee",
+      "TransferChecked"
+     ],
+     "second_provider": "UNAVAILABLE"
+    }
+   ]
+  },
+  {
+   "escrow_token_account": "9hKvFLHX4poGtM3xKijvQCVv3vd1QcbZyMcD9jfrEo1r",
+   "contract": "E7p5b3S79oiHwzNVqQrhepXxKBtRRKo5Bad1shfKPWpv",
+   "contract_owner_program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+   "balance_raw": "6671768395299",
+   "observed_slot": 475049555,
+   "second_provider": "MATCHES",
+   "movements": [
+    {
+     "signature": "4S8xagMfXLCqhVnnWLzsBJBqFNHoo2zwZjsBsdXVvrbYpigwvmsbWhWMr4AHTUR3rBeGJK4qPAsNpMuPL1zowBmw",
+     "time": "2026-11-24T14:06:04+00:00",
+     "failed": false,
+     "escrow_change_raw": 6705127237275,
+     "received_by_owner": [],
+     "steps": [
+      "Create"
+     ],
+     "second_provider": "UNAVAILABLE"
+    },
+    {
+     "signature": "ZcJihzFuawztuMH7vc19HdeHmNzfuF6xsK7bBM4qDT9f4F1vbvGrbCHcQKcdvG3e2DtbzU5c4HfhNLpnvhJNT29",
+     "time": "2026-11-24T18:07:24+00:00",
+     "failed": false,
+     "escrow_change_raw": -33358841976,
+     "received_by_owner": [
+      "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw"
+     ],
+     "steps": [
+      "ClaimRoutedFee"
+     ],
+     "second_provider": "UNAVAILABLE"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "signature": "4ebFBMoCi4jAi7dgkQ8kzPWDMsDXLDKmnqKaMQFTM8vjnhmJ5gxR37HzuRCZ4isRMjMdby1ak8wKFg6W16D3Gzu8",
+   "slot": 461253781,
+   "time": "2026-10-25T12:15:44+00:00",
+   "failed": true,
+   "exitp_raw": 0,
+   "usdc_raw": 0,
+   "counterparties": [],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "purpose": "failed transaction; no tokens moved"
+  },
+  {
+   "signature": "3RPNcTmMheEdjkewwugvs1iNQDSRUbCiyVkmSsQ7qbxRnXnmW5GQNE5qD19LYrxUzktzxzeYz2u1qMBLdpdnERoj",
+   "slot": 461253826,
+   "time": "2026-10-25T12:15:53+00:00",
+   "failed": true,
+   "exitp_raw": 0,
+   "usdc_raw": 0,
+   "counterparties": [],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "purpose": "failed transaction; no tokens moved"
+  },
+  {
+   "signature": "GWmb53ugxMA5Jkpb59bDz9myBaXSYc21kEWdAuWjyPouP1MQvv2yynSe5eMKHhrvjxGifLMaQBLDQDvt1RcsD4f",
+   "slot": 461253878,
+   "time": "2026-10-25T12:16:05+00:00",
+   "failed": false,
+   "exitp_raw": 8852036224443,
+   "usdc_raw": -50000000,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "purpose": "purchase: USDC to EXITP swap"
+  },
+  {
+   "signature": "3RQxxhgF2KmLBtHpkevTxj9KR6ekoarSS8wJU4MNp7koR2d7Z6Z3eH7rTU2HMqK4ZXv9xGM2t1WzmiY7GmHZGq7L",
+   "slot": 461706188,
+   "time": "2026-10-26T14:58:03+00:00",
+   "failed": false,
+   "exitp_raw": 2901491283451,
+   "usdc_raw": -15009587,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+   "purpose": "purchase: USDC to EXITP swap"
+  },
+  {
+   "signature": "jsQXt8yrQHfnKfLMkjZjASuLw4Tnbbi4n5kdFwzC7TehCDRxZApgZtWJCZLfWqtYCPJm4LbRzdvj4vDYqSHQN2U",
+   "slot": 462039288,
+   "time": "2026-10-27T10:37:40+00:00",
+   "failed": false,
+   "exitp_raw": 1588895309029,
+   "usdc_raw": -8255266,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+   "purpose": "purchase: USDC to EXITP swap"
+  },
+  {
+   "signature": "4E7hssgjxvJanxpVsX89peJM4kXbfq8zayBjmBTFi6mZxwMBxhu7XMKeAi1rgnptLdEfnxFvGKrSxZg51ZAhDk9h",
+   "slot": 462880573,
+   "time": "2026-10-29T12:26:43+00:00",
+   "failed": false,
+   "exitp_raw": 808913409669,
+   "usdc_raw": -4540403,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+   "purpose": "purchase: USDC to EXITP swap"
+  },
+  {
+   "signature": "5nrB196dXp9dXsJpTehY29PteZYgpXHWPV5Nq7ofLrVc15JcB88rzTNAg9hj3pDVbZHarj4Y8xixopifwkA2xPNY",
+   "slot": 465649255,
+   "time": "2026-11-05T09:08:46+00:00",
+   "failed": false,
+   "exitp_raw": 451175590079,
+   "usdc_raw": -2497104,
+   "sol_lamports": 0,
+   "fee_lamports": 10001,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+   "wallet_signed": true,
+   "kind": "purchase_usdc",
+   "purpose": "purchase: USDC to EXITP swap",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "55g9vZ1dXDniQ7FbScdGLRTVoSiQG116kMffjUXfhEKBa4MhuK8JquQ91ppNqMokwtGwhZM5SE8hR9XSC1F8yHFj",
+   "slot": 466353567,
+   "time": "2026-11-07T03:01:35+00:00",
+   "failed": false,
+   "exitp_raw": 863809764305,
+   "usdc_raw": -4547640,
+   "sol_lamports": -10041,
+   "fee_lamports": 10041,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_usdc",
+   "purpose": "purchase: USDC to EXITP swap",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "4auh7EmBgjBNHJvh35hnjgzhTYMF43hctFyp48mXkesopNmMG4mrDjGixmjMCR9YHHXxJ1oVLuUZ8TPgbU56N8KS",
+   "slot": 468112513,
+   "time": "2026-11-11T11:49:22+00:00",
+   "failed": false,
+   "exitp_raw": 15705128021691,
+   "usdc_raw": 0,
+   "sol_lamports": -1000010339,
+   "fee_lamports": 10339,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "5nUULNcXiAdHFqt67sqVdKEqJg7643mhpxoi9edeszs9d2XusvPw27sxCMCoccm463UxhUsdqGN49fQuxSeSD8pF",
+   "slot": 472237949,
+   "time": "2026-11-21T18:22:55+00:00",
+   "failed": false,
+   "exitp_raw": 164145501402683,
+   "usdc_raw": 0,
+   "sol_lamports": -15000056174,
+   "fee_lamports": 56174,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "2Jkdyi7toNmZWeGGin3jd58zQYiUCBMZsGNsmmy9LFDkfekjYAvVeCiDwqPdPoDrggsHP1QLkWiYjAzAcPjHWCpE",
+   "slot": 473298270,
+   "time": "2026-11-24T09:42:58+00:00",
+   "failed": false,
+   "exitp_raw": -150000000000000,
+   "usdc_raw": 0,
+   "sol_lamports": -29000,
+   "fee_lamports": 29000,
+   "counterparties": [],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "burn",
+   "purpose": "burn: the tokens were destroyed and the supply fell by the same amount",
+   "burned_raw": 150000000000000,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "2G71jvK3KiM7fHhCiCnJigy6jUarVzPmMmqGvESYV7jDUGUFMzbq39zmwAucEzE2Y3MeHyyKPVjz89Y5ptdSNdsK",
+   "slot": 473309132,
+   "time": "2026-11-24T10:21:50+00:00",
+   "failed": false,
+   "exitp_raw": -25000000000000,
+   "usdc_raw": 0,
+   "sol_lamports": -29000,
+   "fee_lamports": 29000,
+   "counterparties": [],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "burn",
+   "purpose": "burn: the tokens were destroyed and the supply fell by the same amount",
+   "burned_raw": 25000000000000,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "3MF4XshZ8xm5rJ3WR9D491djBNg81Q948xJS5neGB3wtMft3r7jgpVBoEFmohNVoekwPrTfH754wLopL4SUqkXC2",
+   "slot": 473355299,
+   "time": "2026-11-24T13:07:30+00:00",
+   "failed": false,
+   "exitp_raw": 143312429007181,
+   "usdc_raw": 0,
+   "sol_lamports": -19284718055,
+   "fee_lamports": 5589,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "2o9w1UpDhK2feHXfmMMRCfbkNijC9hg4qJnZcaMeBRmUwVxUV6MS9nqochb7z3vfWg1J76wmtRwgGnAgVyLLHayi",
+   "slot": 473355530,
+   "time": "2026-11-24T13:08:19+00:00",
+   "failed": false,
+   "exitp_raw": -100000000000000,
+   "usdc_raw": 0,
+   "sol_lamports": -29000,
+   "fee_lamports": 29000,
+   "counterparties": [],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "burn",
+   "purpose": "burn: the tokens were destroyed and the supply fell by the same amount",
+   "burned_raw": 100000000000000,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "3h7tVuZAehEyvLdCtWay4aSTmfaiXQcKcdkbYapAg6zgqSg1ajqeRY7ZzXF4iHckNi5JoCMTUtqrmcDTYE5kyrib",
+   "slot": 473357122,
+   "time": "2026-11-24T13:14:01+00:00",
+   "failed": false,
+   "exitp_raw": 49935098017927,
+   "usdc_raw": 0,
+   "sol_lamports": -9642348120,
+   "fee_lamports": 9181,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "5kKcXQ2nKYA6HNGaJRTNzdHLoEeRj3oRjMUBQjtHuTvksBNCGP9FA6kt2Vu8EC9qcyNapnWLvYbSw3zc71r9oUkf",
+   "slot": 473357230,
+   "time": "2026-11-24T13:14:24+00:00",
+   "failed": false,
+   "exitp_raw": -50000000000000,
+   "usdc_raw": 0,
+   "sol_lamports": -29000,
+   "fee_lamports": 29000,
+   "counterparties": [],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "burn",
+   "purpose": "burn: the tokens were destroyed and the supply fell by the same amount",
+   "burned_raw": 50000000000000,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "4aSqjKNV4Cyu5pMVYQb2xtFr5neXymaGz8yh51nnh5GaLEKtxzGbssWfZ25boyh1naNsyetxkRHFaRguLvVL7C5p",
+   "slot": 473357340,
+   "time": "2026-11-24T13:14:47+00:00",
+   "failed": false,
+   "exitp_raw": 22374774171917,
+   "usdc_raw": 0,
+   "sol_lamports": -4821182602,
+   "fee_lamports": 32223,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "5RS4eHoAYZAFUdMq1fVVQx4qF6PwpRi3w4XWuVJ8j3WzznxrTmfY4dMcRcpauGaVzoBgTj3sewKTCEWoMdbkuTUo",
+   "slot": 473359488,
+   "time": "2026-11-24T13:22:30+00:00",
+   "failed": false,
+   "exitp_raw": 10608074634002,
+   "usdc_raw": 0,
+   "sol_lamports": -2410573760,
+   "fee_lamports": 14682,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "3k2SZDkodDS9DNGT9T4hpjwCtZhs1yKQxtjdZYKWx2DcjgmCRfCYNz4izVpHn36mj1EsjCLTKmSickjB4p9D4sxP",
+   "slot": 473359869,
+   "time": "2026-11-24T13:23:54+00:00",
+   "failed": false,
+   "exitp_raw": -96547326836376,
+   "usdc_raw": 0,
+   "sol_lamports": -169651440,
+   "fee_lamports": 416000,
+   "counterparties": [
+    "2BEpcsHTGDWaKHL16WYyrtdcUsTcfAQNx45j41HpTYVm"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "lock",
+   "purpose": "lock created in a Streamflow contract; the terms are in \"locks\"",
+   "burned_raw": 0,
+   "locks": [
+    {
+     "program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+     "sender": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+     "sender_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+     "recipient": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+     "contract": "A3wDnbNCpKotNCR5Z3Hxu3son1A4k8aFqwG5zBgSbvXY",
+     "escrow_token_account": "2BEpcsHTGDWaKHL16WYyrtdcUsTcfAQNx45j41HpTYVm",
+     "recipient_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+     "start_time": "2030-10-09T21:00:00+00:00",
+     "cliff_time": "2030-10-09T21:00:00+00:00",
+     "net_amount_raw": "96066991876992",
+     "period_seconds": 1,
+     "amount_per_period_raw": "96066991876992",
+     "cliff_amount_raw": "96066991876992",
+     "cancelable_by_sender": false,
+     "cancelable_by_recipient": false,
+     "automatic_withdrawal": false,
+     "transferable_by_sender": false,
+     "transferable_by_recipient": false,
+     "can_topup": false,
+     "all_released_at_cliff": true,
+     "deposited_raw": "96547326836376"
+    }
+   ],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "4jhDViEtoRzBHe6jRe1pr3EzxzfQS3weTsqDmpYv3Wm5P4LAVrgU5e9b6Bi6rA3P7miCw5ZEcbnDDKYdzuXpjN2Z",
+   "slot": 473371429,
+   "time": "2026-11-24T14:05:14+00:00",
+   "failed": false,
+   "exitp_raw": 4487799210296,
+   "usdc_raw": 0,
+   "sol_lamports": -1119731134,
+   "fee_lamports": 41376,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "EfSZo3ggWCBbqn1twe3MwCj2ZXQuKNM51CsSmGMt23SiABnkr5dKmbHVbEQX7Wfcrt2J2wKb8kww7CBSwYfP1Si",
+   "slot": 473371462,
+   "time": "2026-11-24T14:05:21+00:00",
+   "failed": false,
+   "exitp_raw": 2217328026979,
+   "usdc_raw": 0,
+   "sol_lamports": -559831080,
+   "fee_lamports": 6889,
+   "counterparties": [
+    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "purchase_sol",
+   "purpose": "purchase: SOL to EXITP swap (the SOL change of the wallet includes fees and account rent)",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "4S8xagMfXLCqhVnnWLzsBJBqFNHoo2zwZjsBsdXVvrbYpigwvmsbWhWMr4AHTUR3rBeGJK4qPAsNpMuPL1zowBmw",
+   "slot": 473371664,
+   "time": "2026-11-24T14:06:04+00:00",
+   "failed": false,
+   "exitp_raw": -6705127237275,
+   "usdc_raw": 0,
+   "sol_lamports": -168163000,
+   "fee_lamports": 416000,
+   "counterparties": [
+    "9hKvFLHX4poGtM3xKijvQCVv3vd1QcbZyMcD9jfrEo1r"
+   ],
+   "fee_payer": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+   "wallet_signed": true,
+   "kind": "lock",
+   "purpose": "lock created in a Streamflow contract; the terms are in \"locks\"",
+   "burned_raw": 0,
+   "locks": [
+    {
+     "program": "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m",
+     "sender": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+     "sender_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+     "recipient": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+     "contract": "E7p5b3S79oiHwzNVqQrhepXxKBtRRKo5Bad1shfKPWpv",
+     "escrow_token_account": "9hKvFLHX4poGtM3xKijvQCVv3vd1QcbZyMcD9jfrEo1r",
+     "recipient_token_account": "J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV",
+     "start_time": "2033-11-09T21:00:00+00:00",
+     "cliff_time": "2033-11-09T21:00:00+00:00",
+     "net_amount_raw": "6671768395299",
+     "period_seconds": 1,
+     "amount_per_period_raw": "6671768395299",
+     "cliff_amount_raw": "6671768395299",
+     "cancelable_by_sender": false,
+     "cancelable_by_recipient": false,
+     "automatic_withdrawal": false,
+     "transferable_by_sender": false,
+     "transferable_by_recipient": false,
+     "can_topup": false,
+     "all_released_at_cliff": true,
+     "deposited_raw": "6705127237275"
+    }
+   ],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "HVq1m1PrMEZEU2YdSazsnhYifiiN3oXbFkRoGKsuij8DRMrNgr3cB1Ub2Cgs78RCD6mhz7njTFDG4PgkyiALsL7",
+   "slot": 473438976,
+   "time": "2026-11-24T18:07:20+00:00",
+   "failed": false,
+   "exitp_raw": 0,
+   "usdc_raw": 0,
+   "sol_lamports": null,
+   "fee_lamports": 5000,
+   "counterparties": [
+    "2BEpcsHTGDWaKHL16WYyrtdcUsTcfAQNx45j41HpTYVm",
+    "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw"
+   ],
+   "fee_payer": "WTRpdo1qiZxmnqvvWfg8uUiotSKiTajjeuhoKM7bp9J",
+   "wallet_signed": false,
+   "kind": "none",
+   "purpose": "no EXITP movement on the wallet's token account",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  },
+  {
+   "signature": "ZcJihzFuawztuMH7vc19HdeHmNzfuF6xsK7bBM4qDT9f4F1vbvGrbCHcQKcdvG3e2DtbzU5c4HfhNLpnvhJNT29",
+   "slot": 473438997,
+   "time": "2026-11-24T18:07:24+00:00",
+   "failed": false,
+   "exitp_raw": 0,
+   "usdc_raw": 0,
+   "sol_lamports": null,
+   "fee_lamports": 5000,
+   "counterparties": [
+    "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
+    "9hKvFLHX4poGtM3xKijvQCVv3vd1QcbZyMcD9jfrEo1r"
+   ],
+   "fee_payer": "WTRpdo1qiZxmnqvvWfg8uUiotSKiTajjeuhoKM7bp9J",
+   "wallet_signed": false,
+   "kind": "none",
+   "purpose": "no EXITP movement on the wallet's token account",
+   "burned_raw": 0,
+   "locks": [],
+   "second_provider": "UNAVAILABLE"
+  }
+ ],
+ "new_since_previous": [
+  "5nrB196dXp9dXsJpTehY29PteZYgpXHWPV5Nq7ofLrVc15JcB88rzTNAg9hj3pDVbZHarj4Y8xixopifwkA2xPNY",
+  "55g9vZ1dXDniQ7FbScdGLRTVoSiQG116kMffjUXfhEKBa4MhuK8JquQ91ppNqMokwtGwhZM5SE8hR9XSC1F8yHFj",
+  "4auh7EmBgjBNHJvh35hnjgzhTYMF43hctFyp48mXkesopNmMG4mrDjGixmjMCR9YHHXxJ1oVLuUZ8TPgbU56N8KS",
+  "5nUULNcXiAdHFqt67sqVdKEqJg7643mhpxoi9edeszs9d2XusvPw27sxCMCoccm463UxhUsdqGN49fQuxSeSD8pF",
+  "2Jkdyi7toNmZWeGGin3jd58zQYiUCBMZsGNsmmy9LFDkfekjYAvVeCiDwqPdPoDrggsHP1QLkWiYjAzAcPjHWCpE",
+  "2G71jvK3KiM7fHhCiCnJigy6jUarVzPmMmqGvESYV7jDUGUFMzbq39zmwAucEzE2Y3MeHyyKPVjz89Y5ptdSNdsK",
+  "3MF4XshZ8xm5rJ3WR9D491djBNg81Q948xJS5neGB3wtMft3r7jgpVBoEFmohNVoekwPrTfH754wLopL4SUqkXC2",
+  "2o9w1UpDhK2feHXfmMMRCfbkNijC9hg4qJnZcaMeBRmUwVxUV6MS9nqochb7z3vfWg1J76wmtRwgGnAgVyLLHayi",
+  "3h7tVuZAehEyvLdCtWay4aSTmfaiXQcKcdkbYapAg6zgqSg1ajqeRY7ZzXF4iHckNi5JoCMTUtqrmcDTYE5kyrib",
+  "5kKcXQ2nKYA6HNGaJRTNzdHLoEeRj3oRjMUBQjtHuTvksBNCGP9FA6kt2Vu8EC9qcyNapnWLvYbSw3zc71r9oUkf",
+  "4aSqjKNV4Cyu5pMVYQb2xtFr5neXymaGz8yh51nnh5GaLEKtxzGbssWfZ25boyh1naNsyetxkRHFaRguLvVL7C5p",
+  "5RS4eHoAYZAFUdMq1fVVQx4qF6PwpRi3w4XWuVJ8j3WzznxrTmfY4dMcRcpauGaVzoBgTj3sewKTCEWoMdbkuTUo",
+  "3k2SZDkodDS9DNGT9T4hpjwCtZhs1yKQxtjdZYKWx2DcjgmCRfCYNz4izVpHn36mj1EsjCLTKmSickjB4p9D4sxP",
+  "4jhDViEtoRzBHe6jRe1pr3EzxzfQS3weTsqDmpYv3Wm5P4LAVrgU5e9b6Bi6rA3P7miCw5ZEcbnDDKYdzuXpjN2Z",
+  "EfSZo3ggWCBbqn1twe3MwCj2ZXQuKNM51CsSmGMt23SiABnkr5dKmbHVbEQX7Wfcrt2J2wKb8kww7CBSwYfP1Si",
+  "4S8xagMfXLCqhVnnWLzsBJBqFNHoo2zwZjsBsdXVvrbYpigwvmsbWhWMr4AHTUR3rBeGJK4qPAsNpMuPL1zowBmw",
+  "HVq1m1PrMEZEU2YdSazsnhYifiiN3oXbFkRoGKsuij8DRMrNgr3cB1Ub2Cgs78RCD6mhz7njTFDG4PgkyiALsL7",
+  "ZcJihzFuawztuMH7vc19HdeHmNzfuF6xsK7bBM4qDT9f4F1vbvGrbCHcQKcdvG3e2DtbzU5c4HfhNLpnvhJNT29"
+ ],
+ "outflows_since_previous": [
+  "2Jkdyi7toNmZWeGGin3jd58zQYiUCBMZsGNsmmy9LFDkfekjYAvVeCiDwqPdPoDrggsHP1QLkWiYjAzAcPjHWCpE",
+  "2G71jvK3KiM7fHhCiCnJigy6jUarVzPmMmqGvESYV7jDUGUFMzbq39zmwAucEzE2Y3MeHyyKPVjz89Y5ptdSNdsK",
+  "2o9w1UpDhK2feHXfmMMRCfbkNijC9hg4qJnZcaMeBRmUwVxUV6MS9nqochb7z3vfWg1J76wmtRwgGnAgVyLLHayi",
+  "5kKcXQ2nKYA6HNGaJRTNzdHLoEeRj3oRjMUBQjtHuTvksBNCGP9FA6kt2Vu8EC9qcyNapnWLvYbSw3zc71r9oUkf",
+  "3k2SZDkodDS9DNGT9T4hpjwCtZhs1yKQxtjdZYKWx2DcjgmCRfCYNz4izVpHn36mj1EsjCLTKmSickjB4p9D4sxP",
+  "4S8xagMfXLCqhVnnWLzsBJBqFNHoo2zwZjsBsdXVvrbYpigwvmsbWhWMr4AHTUR3rBeGJK4qPAsNpMuPL1zowBmw"
+ ],
+ "sales_since_previous": [],
+ "creator_role": {
+  "pool": "J3mPv9st8YeBzWHbth4KcRn87BkMrAFniVYWy6xy5YU4",
+  "pool_creator": "dtsvMPr3mNMPfm4TGU9UeCQZkZy7iXjAwhYEz9HMYK7",
+  "proxy": "dtsvMPr3mNMPfm4TGU9UeCQZkZy7iXjAwhYEz9HMYK7",
+  "proxy_recorded_wallet": "9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7",
+  "pool_creator_is_the_proxy": true,
+  "proxy_records_the_founder": true,
+  "unclaimed_creator_fee_usdc": "32.244627",
+  "unclaimed_creator_fee_exitp_raw": "0",
+  "pool_migrated": false
+ },
+ "creator_role_history": [
+  {
+   "signature": "5fdBc94NX75AqavrRD2nQDG3yq6aMSxJouwNn7C5CRDsZhzymme7q3Ki7GjEHHS6YBJ8KpYnGJ5uGgvhF8kbFn4",
+   "time": "2026-10-25T12:14:57+00:00",
+   "failed": false,
+   "steps": [
+    "CreateConfig",
+    "InitializeVirtualPoolWithSplToken",
+    "Initialize",
+    "TransferPoolCreator"
+   ],
+   "claim": false
+  }
+ ],
+ "claims_since_previous": [],
+ "limits": [
+  "covers the wallet's current EXITP token account (every signature on it); a closed earlier token account, or EXITP held by another wallet of the same person, would not appear",
+  "kinds describe the on-chain action; the purpose of a burn, a lock or an outgoing transfer is stated by the founder and recorded as the founder's statement",
+  "lock terms are decoded from the Create instruction with the layout the Streamflow SDK publishes; whether the program enforces them as its documentation says was not tested",
+  "the SOL change of a purchase includes network fees and account rent, so it is an upper bound on the price paid",
+  "who controls the wallet is not shown by the chain"
+ ]
+}
