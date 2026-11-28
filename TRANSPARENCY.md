@@ -33,6 +33,7 @@ previous report: [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md). Each report i
 | Date | Record |
 |---|---|
 | 3 November 2026 | Wallet `9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7` holds 14,151,336.226592 EXITP from four purchases (25–29 October); no sales, no outgoing transfers, no lock. Announced on [X](https://x.com/exitprotocolL/status/2117505721147486643); details in [TOKEN.md](TOKEN.md#founder-holding-disclosed-3-november-2026). |
+| 28 November 2026 | Since 3 November the wallet bought 414,101,117.847060 EXITP, burned 325,000,000.000000 EXITP (24 November) and moved 103,252,454.073651 EXITP into two Streamflow lock contracts whose recipient is the same wallet (24 November). Its token account holds 0.000001 EXITP and the supply is 675,000,000. No sales. As of 28 November 2026 EXIT has received no statement of purpose from the founder. The evidence-log record of this report had not been delivered to the log when this row was published. Report: [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md); details in [TOKEN.md](TOKEN.md#founder-holding-disclosed-3-november-2026). |
 
 ## Research and data permissions
 

@@ -170,7 +170,7 @@ The token was created on 25 October 2026. The remaining paid-service configurati
 
 ## A live first service. A separate paid-integration gate.
 
-EXIT is the project name. EXITP is the project token, created on 25 October 2026 through Jupiter Studio (Meteora Dynamic Bonding Curve) on Solana. Official mint: 5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups, read back from the chain as a standard SPL Token with 6 decimals, 1,000,000,000 tokens, mint authority null and freeze authority null. Holding it does not currently redeem credits or activate a paid API Pass. The selected service design is an optional usage right; a token is not required to inspect the public research desk. Holding alone does not create an unlimited subscription, a profit share or an entitlement to operating revenue.
+EXIT is the project name. EXITP is the project token, created on 25 October 2026 through Jupiter Studio (Meteora Dynamic Bonding Curve) on Solana. Official mint: 5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups, read back from the chain after creation on 25 October 2026 as a standard SPL Token with 6 decimals, 1,000,000,000 tokens, mint authority null and freeze authority null (added 28 November 2026: read on that day the supply is 675,000,000, after four burns of 24 November 2026; see [TOKEN.md](TOKEN.md)). Holding it does not currently redeem credits or activate a paid API Pass. The selected service design is an optional usage right; a token is not required to inspect the public research desk. Holding alone does not create an unlimited subscription, a profit share or an entitlement to operating revenue.
 
 **Service design agreed on 24 October 2026; paid activation remains pending**
 

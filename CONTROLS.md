@@ -35,7 +35,7 @@ that does not depend on EXIT, download the verifier, read it, and run it against
 
 | What | Fact | Check |
 |---|---|---|
-| Official mint | `5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups` (standard SPL Token program, 6 decimals, supply 1,000,000,000). | [TOKEN.md](TOKEN.md) |
+| Official mint | `5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups` (standard SPL Token program, 6 decimals; supply 1,000,000,000 at creation and 675,000,000 when read on 28 November 2026, after four burns). | [TOKEN.md](TOKEN.md) |
 | Mint authority | `null`: no key can create more tokens. Read again on 28 October 2026 at slot 462,472,475. | any Solana explorer or `getAccountInfo` on the mint |
 | Freeze authority | `null`: no key can freeze holders' tokens. Same read. | same |
 | Lookalike token | A second token with the same name and symbol exists and is not EXITP. Always check the mint address. | [TOKEN.md](TOKEN.md) |

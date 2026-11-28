@@ -10,9 +10,9 @@
 | Studio page | https://studio.jup.ag/tokens/5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups |
 | Token program | Standard SPL Token: `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` |
 | Decimals | 6 |
-| Observed supply | 1,000,000,000 tokens; atomic supply `1000000000000000` |
+| Observed supply | At creation, 25 October 2026: 1,000,000,000 tokens; atomic supply `1000000000000000`. Read on 28 November 2026: 675,000,000 tokens; atomic supply `675000000000000`. The difference is four burns of 24 November 2026 from the founder wallet's token account (see [Founder holding](#founder-holding-disclosed-3-november-2026)) |
 | Mint authority / freeze authority | Both `null` |
-| Observations | Two finalized keyless RPC reads, slots 461256701 and 461256702, 25 Oct 2026 ~12:26:04 UTC |
+| Observations | Two finalized keyless RPC reads, slots 461256701 and 461256702, 25 Oct 2026 ~12:26:04 UTC. Read again on 28 November 2026 at two providers (finalized, slots 475049819 and 475049822): mint authority and freeze authority `null`, supply as above |
 | Free research access | Open; no token or payment required |
 | Token-to-credit / paid API Pass redemption | **NOT LIVE** |
 
@@ -92,8 +92,17 @@ to an unselected allocation or lock product.
 - The wallet also appears, through a Jupiter Studio proxy account, as the pool's creator; the creator trading fees it has not claimed
   are listed in the report.
 
+**Update, 28 November 2026.** The five lines above describe 3 November 2026. Read on 28 November 2026 at 18:08 UTC (slot 475048720; the balances at two providers, the transactions at one):
+
+- Since 3 November 2026 the wallet bought 414,101,117.847060 EXITP in 10 swaps that it signed (2 paid in USDC, 8 in SOL).
+- On 24 November 2026 it burned 325,000,000.000000 EXITP in four transactions, and moved 103,252,454.073651 EXITP into two lock contracts of the Streamflow program. Sender and recipient of both contracts are this wallet; the two instructions set the net amounts to unlock on 9 October 2030 and 9 November 2033, 21:00 UTC, and withdrawal is not automatic. The terms are decoded from the instructions; EXIT did not test what the program enforces.
+- The wallet's token account now holds 0.000001 EXITP; the two lock accounts hold 102,738,760.272291 EXITP (the lock program took 513,693.801360 EXITP as its fee). Together that is 15.2206% of the current supply of 675,000,000. Sales: none.
+- As of 28 November 2026 EXIT has received no statement of purpose from the founder for the burns and the locks; EXIT states none and infers none.
+
+Every signature is in the report of 28 November 2026 in [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md). The evidence-log record of that report had not been delivered to the log when this update was published.
+
 The monthly report ([docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md)) lists every signature, and each report is also an evidence-log
-record. If tokens leave the wallet, the founder states the purpose and EXIT records that statement as the founder's statement.
+record. If tokens leave the wallet, the founder states the purpose and EXIT records that statement as the founder's statement. (See the update of 28 November 2026 above: no statement had been received by then.)
 
 [Release status](STATUS.md) · [Roadmap](ROADMAP.md) · [Transparency](TRANSPARENCY.md)
 

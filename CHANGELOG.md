@@ -1,5 +1,14 @@
 # Public documentation changelog
 
+## 28 November 2026 · Founder wallet report of 28 November 2026; token supply and founder holding updated
+
+- [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md) (changed 28 November 2026): a new report on top, read on 28 November 2026 at 18:08 UTC, with every movement on the founder wallet's EXITP token account since the report of 3 November 2026: 10 purchases (414,101,117.847060 EXITP), four burns on 24 November 2026 (325,000,000.000000 EXITP), two moves into Streamflow lock contracts on 24 November 2026 (103,252,454.073651 EXITP; sender and recipient are the wallet), no sale. Balance 0.000001 EXITP; in the locks 102,738,760.272291 EXITP; supply 675,000,000. The balances were read at two providers; a second provider was asked for the first two transactions and returned neither, the others were not asked, so the transactions rest on one provider. As of 28 November 2026 EXIT has received no statement of purpose from the founder; the report states none. The report of 3 November 2026 follows unchanged below it.
+- [docs/founder-report-2026-11-28-v3.json](docs/founder-report-2026-11-28-v3.json) (added 28 November 2026): the machine-readable report. Its evidence-log record had not been delivered to the log when it was published.
+- [TOKEN.md](TOKEN.md) (changed 28 November 2026): the supply row gives the creation figure and the figure read on 28 November 2026; the observations row adds the re-read of the mint (authorities still `null`); the founder holding section gets a dated update. The lines of 3 November 2026 stay as written.
+- [CONTROLS.md](CONTROLS.md), [STATUS.md](STATUS.md) and [WHITEPAPER.md](WHITEPAPER.md) (changed 28 November 2026): the supply figure is dated (1,000,000,000 at creation, 675,000,000 on 28 November 2026). [TRANSPARENCY.md](TRANSPARENCY.md) (changed 28 November 2026) gets a row for 28 November 2026.
+- https://exit-protocol.io/WHITEPAPER-v0.7.html still shows the token line without the date; the page itself is not corrected yet.
+- No route, limit or answer of the service changed.
+
 ## 23 November 2026 · Roadmap: planned items reworded as undated direction
 
 - [ROADMAP.md](ROADMAP.md) and the website roadmap (changed 23 November 2026): the planned roadmap items were reworded as undated
