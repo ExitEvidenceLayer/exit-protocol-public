@@ -4,7 +4,7 @@ EXIT counts its own published errors. This page lists every correction note on E
 ones corrected a fact, and gives the count per kind of output. It is updated at the end of each month and whenever a correction
 is made.
 
-Counted to 16 November 2026 for every correction and for the case outputs; the evidence-log and Control Map rows give their published figures with their own dates.
+Counted to 30 November 2026 for every correction, for the Control-Change Records and for the case outputs; the evidence-log and Control Map rows give their published figures with their own dates.
 
 ## What is counted
 
@@ -13,8 +13,7 @@ supported, and EXIT changed it. This includes a wrong label, an incomplete list 
 whose absence made a statement misleading.
 
 Not counted, but listed below: evidence added to support an unchanged answer, a note regenerated from a newer evidence set,
-removal of internal names, changes that make a statement true for a later date (the earlier statement was true when made), and
-a read surface extended to a role it did not cover (the earlier answer stated its scope).
+removal of internal names, changes that make a statement true for a later date (the earlier statement was true when made), a read surface extended to a role it did not cover (the earlier answer stated its scope), and a record's date narrowed by a successor record (the earlier record stays true and is not edited).
 Software and documentation corrections are in the [changelog](CHANGELOG.md); posts on social media are outside this page.
 
 Only errors that were found are counted. A low count does not show that there are no other errors. Reports are welcome
@@ -24,11 +23,12 @@ through the [correction form](https://github.com/ExitEvidenceLayer/exit-protocol
 
 | Output | Published | Corrections counted |
 |---|---|---|
-| Evidence-log records | 200 records with public proof bundles at tree size 205 (anchored 30 October); the other 5 leaves are private service bindings or records held until their own publication and are not in this count. Later, not in this figure: on 3 November the log had 363 published proof bundles at tree size 370 | 0 |
+| Evidence-log records | 200 records with public proof bundles at tree size 205 (anchored 30 October); the other 5 leaves are private service bindings or records held until their own publication and are not in this count. Later, not in this figure: on 3 November the log had 363 published proof bundles at tree size 370, and on 30 November 2026 its proof index listed 2,641 published proof bundles at tree size 2,654. The 200 and the 5 are the figures of 30 October: read on 30 November 2026, the index lists 201 published and 4 held leaves at tree size 205 | 0 |
 | Control Map rows | 68 (one per Ethereum contract or Solana mint on the 27 October list); every row has an answer on the published page. From the 3 November 23:20 UTC re-read the nightly run has 72 rows (declared rows added, see STATUS); since 12 November 2026 the published page shows 72 rows | 2 corrected on 12 November 2026, each one cause (notes below): the owner() label on 21 rows; the second-source count on 23 rows |
-| Case outputs | 9: the website's three cases (Solana PYUSD, Ethereum USDC, Ethereum PYUSD) and the Drift, BonkDAO, Kelp DAO, Arbitrum Security Council, Kava Lend, and ANSEM, TJR and LUKE case notes; translations are not counted separately | 8, in 6 of the 9 outputs |
+| Control-Change Records | 2, both written by the nightly re-read of 20 November 2026 ([0001](https://exit-protocol.io/control-map/daily/ccr/2026-11-20/0001.json) and [0002](https://exit-protocol.io/control-map/daily/ccr/2026-11-20/0002.json)); on 30 November 2026 the [daily re-read page](https://exit-protocol.io/control-map/daily/) linked these two and no other; one successor record of each is in the [corrections folder](https://exit-protocol.io/control-map/corrections/) (0001 since 28 November 2026, 0002 since 29 November 2026) | 0; the dates of records 0001 and 0002 (evidence-log leaves 1832 and 1835) were narrowed by successor records (21 November 2026 and 29 November 2026 notes below, not counted) |
+| Case outputs | 12: the website's three cases (Solana PYUSD, Ethereum USDC, Ethereum PYUSD), the Drift, BonkDAO, Kelp DAO, Arbitrum Security Council, Kava Lend, ANSEM, TJR and LUKE, and Glamsterdam gas changes case notes, the note on EXIT's own radar rehearsal and the note on the control changes of 20 November 2026; translations are not counted separately | 8, in 6 of the 12 outputs |
 
-A rate per 1,000 is not given for case outputs: nine outputs are too few, and one output can carry several corrections. The log
+A rate per 1,000 is not given for case outputs: twelve outputs are too few, and one output can carry several corrections. The log
 is append-only: a wrong record is never edited or removed; its correction would be listed here with the record's leaf index.
 
 ## Every correction note
@@ -54,9 +54,12 @@ is append-only: a wrong record is never edited or removed; its correction would 
 | 13 Nov 2026 | Website: Ethereum USDC | An internal run identifier was removed from the text of the 25 October regeneration note; a dated note in the case file says so. Answer and evidence unchanged. | No | No fact changed. |
 | 13 Nov 2026 | Website: Ethereum PYUSD | An internal run identifier was removed from the text of the 25 October regeneration note; a dated note in the case file says so. Answer and evidence unchanged. | No | No fact changed. |
 | 15 Nov 2026 | [Kava Lend case note](cases/kava-lend-2026-11-14.md) | Two sentences called providers independent: the second provider from which most key facts were re-read, and the four Kava EVM archives against which the module's KAVA cash was cross-checked. That is not shown: two endpoints may relay the same upstream provider, and their agreement is then one witness, not two. The first now says a second provider and the second four separate archives, each with a dated note; no number and no finding changed. | Yes | The note said more than the published evidence supported. |
+| 21 Nov 2026 | [Note on the control changes of 20 November 2026](cases/control-changes-2026-11-20.md), record [ccr/2026-11-20/0001.json](https://exit-protocol.io/control-map/daily/ccr/2026-11-20/0001.json) | The record dated a change of the mint authority only by two read positions. A successor record and a correction in [control-map/corrections/2026-11-20-0001/](https://exit-protocol.io/control-map/corrections/2026-11-20-0001/README.txt) date it to transaction `4hks8xmLa7QcaA82U6MSVpDQxcRsxaE6gwDiUrekKcQ4Cgie5WXSsdAMMZo5NqVhk4puk4vNx8YCiSauiKjHC1PF` (slot 471,856,298). The correction was written on 21 November 2026 and its folder was published on 28 November 2026. The original record is not edited and no value changed. | No | The original statement stays true; the successor narrows its date. |
+| 21 Nov 2026 | Control Map [daily re-read page](https://exit-protocol.io/control-map/daily/) and the data file control-map-nightly.json (not the main page), list rows 70 to 72 | The list label of these three rows carried an internal role name, which is not repeated here. By EXIT's own record the label was replaced in the list on 21 November 2026, and the daily page showed the new label, "declared watch (EXIT request)", from that night's run (EXIT's read of 22 November 2026, 00:26 UTC). Read on 30 November 2026, the daily page and the data file both show the new label three times, and the main Control Map page prints its own wording for these rows. No answer and no evidence changed. | No | No fact changed. |
+| 29 Nov 2026 | [Note on the control changes of 20 November 2026](cases/control-changes-2026-11-20.md), record [ccr/2026-11-20/0002.json](https://exit-protocol.io/control-map/daily/ccr/2026-11-20/0002.json) | The record dated a change of the mint authority only by two read positions. A successor record and a correction in [control-map/corrections/2026-11-20-0002/](https://exit-protocol.io/control-map/corrections/2026-11-20-0002/README.txt) date it to transaction `5twa7J6ogXAjX7BKT3pmdE8puqxQxSd58uY5tTnEFskWbZ5vzipY2PgAEsAamd3tnb5PYAtEiEGx3qa8QyRc1ppR` (slot 471,856,534). The date was derived on 29 November 2026 and the correction folder was published on 29 November 2026. The original record is not edited and no value changed. | No | The original statement stays true; the successor narrows its date. |
 
-The Drift, the Arbitrum Security Council and the ANSEM, TJR and LUKE case notes have no correction note. The same provider wording was corrected on 15 November 2026 in STATUS.md and docs/ACCURACY.md; those are documentation corrections and are listed in the [changelog](CHANGELOG.md).
+The Drift, the Arbitrum Security Council, the ANSEM, TJR and LUKE and the Glamsterdam gas changes case notes and the radar rehearsal note have no correction note. The same provider wording was corrected on 15 November 2026 in STATUS.md and docs/ACCURACY.md; those are documentation corrections and are listed in the [changelog](CHANGELOG.md), as are the documentation corrections made since 16 November 2026 (on 16, 18, 21, 22 and 28 November; among them roadmap dates, the nightly rebuild of the Control Map page, the agent tool files and their hashes, and the dated token supply figure).
 
 ## Next update
 
-30 November 2026, or earlier with the next correction.
+At the end of each month, or earlier with the next correction.
