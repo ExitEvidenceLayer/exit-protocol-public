@@ -1,5 +1,26 @@
 # Public documentation changelog
 
+## 6 December 2026 · TODAY.md checked again against the live service
+
+- [TODAY.md](TODAY.md) (changed 6 December 2026): every line was checked again on 6 December 2026 (UTC). Three things changed in
+  the text. The date of the check. The Control Map line: read on 6 December 2026, the page named the nightly read of
+  5 December 2026; the line now gives the count of the daily re-read page (35 daily runs from 1 November 2026 to
+  5 December 2026, 2 changes recorded) and links the note on those changes,
+  [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md). The last section no longer says that the roadmap
+  has dates: planned items are written as undated direction since 23 November 2026.
+- Checked and left as written: the 72 deployments of the Control Map, the 3 case files, the limits of the free key, the routes
+  of the API description and the 30 agent tools.
+- No route, limit or answer of the service changed.
+
+## 6 December 2026 · STATUS.md: a dated update with the figures read on 6 December 2026
+
+- [STATUS.md](STATUS.md) (changed 6 December 2026): a new section, "6 December 2026 update", says what the public pages and the
+  keyless routes showed at a read on 6 December 2026: the Control Map page built from the nightly read of 5 December 2026
+  (72 of 72 rows, anchored tree size 3158), 35 daily runs with 2 changes recorded, 42 anchors of the evidence log, and
+  44 of 1,000 keys registered. The snapshot line now reads "dated corrections and updates to 6 December 2026".
+- No table row was changed. Rows about what the service answers to a key were not checked in this update.
+- No route, limit or answer of the service changed.
+
 ## 30 November 2026 · Corrections counted to 30 November 2026
 
 - [CORRECTIONS.md](CORRECTIONS.md) (changed 30 November 2026): counted to 30 November 2026 for every correction, for the Control-Change Records and for the case outputs; the evidence-log and Control Map rows keep their own dates.

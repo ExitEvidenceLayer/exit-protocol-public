@@ -1,6 +1,6 @@
 # Delivery status
 
-**Public documentation snapshot: 4 November 2026 (dated corrections and updates to 21 November 2026).** What went live from 11 to 17 November 2026: the weekly note in [CHANGELOG.md](CHANGELOG.md) (added 18 November 2026). What you can use today, on one short page: [TODAY.md](TODAY.md) (added 18 November 2026). This page distinguishes available
+**Public documentation snapshot: 4 November 2026 (dated corrections and updates to 6 December 2026).** What went live from 11 to 17 November 2026: the weekly note in [CHANGELOG.md](CHANGELOG.md) (added 18 November 2026). What you can use today, on one short page: [TODAY.md](TODAY.md) (added 18 November 2026). This page distinguishes available
 product surfaces, private engineering results and work still required for release.
 It is not an automatic live-monitoring feed.
 
@@ -31,6 +31,24 @@ It is not an automatic live-monitoring feed.
 | LayerZero V2 pathway and peer (Ethereum) | **LIVE / BOUNDED** | GET /v0/research/ethereum/layerzero and /peer: endpoint, send/receive libraries and the peers(uint32) configuration of an OApp at one finalized block; live since 1 Nov. |
 | Accuracy checks (own benchmark) | **MEASURED, SAMPLE ONLY** | docs/ACCURACY.md: pre-registered samples compared with labels read through separate endpoints (rpc.mevblocker.io for Ethereum, at the reader's block; api.mainnet-beta.solana.com for Solana, at the reader's slot or a later one, with the reader's slot as the floor; at the time of the runs (1-2 November 2026) the reader read ethereum-rpc.publicnode.com and solana-rpc.publicnode.com; corrected 15 November 2026: this said independent providers at the same block/slot; that is not shown, because two endpoints may relay the same upstream provider, and a Solana label may come from a later slot) — Solana mint 204/204 (+19/19 controls), Ethereum contract 169/169 (+20/20), issuer freeze 120/120 (+6/6) on 2 Nov; sample figures, not a coverage or utility claim. |
 | EXITP official mint | **CREATED / READ BACK** | Solana mint `5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups`; standard SPL Token, 6 decimals, supply 1,000,000,000 at creation and 675,000,000 when read on 28 November 2026, after four burns; mint and freeze authorities null at two finalized RPC observations on 25 October and again on 28 November 2026. |
+
+## 6 December 2026 update — the public pages and keyless routes read again
+
+Read on 6 December 2026 (UTC), without a key. Each figure is what the named public page or route showed at that read; the rows
+above keep their dated history and are not rewritten here.
+
+- Control Map (https://exit-protocol.io/control-map/): the page was built from the nightly read of 5 December 2026;
+  72 of 72 rows showed the read of that night; its proof links named the anchored tree size 3158 (anchor block time
+  2026-12-06T00:30:30Z); 71 of 72 rows had a second read and 1 had none.
+- Daily re-read (https://exit-protocol.io/control-map/daily/): 35 daily runs from 1 November 2026 to 5 December 2026,
+  2 changes recorded. The note on those changes: [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md).
+- Public evidence log (https://exit-protocol.io/log/): 3158 records anchored, the log held 3158, 42 anchors so far; the
+  newest run in runs.json was ANCHORED on 6 December 2026. At this read the first line of SPEC.txt named version 1.5.
+- Free first API (GET /v0/early-access): phase OPEN with no end date; 44 of 1,000 keys registered and 331 of
+  300,000 lifetime attempts used; 7 live read flags true. The API description is version 2026-11-16.1.
+- Not read again: what the service answers to a key (answers, watches, receivers, bindings). The rows about them were
+  not checked in this update.
+- What you can use today, checked the same day: [TODAY.md](TODAY.md).
 
 ## 16 November 2026 update — known issue: the recorded-subject control routes answer from 1 August 2026 evidence
 
