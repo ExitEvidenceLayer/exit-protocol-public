@@ -1,0 +1,350 @@
+{
+ "checks": {
+  "anchor_within_26h": true,
+  "log_verified": true,
+  "public_claims_match_live": false,
+  "run_outcome_ok": true,
+  "run_within_26h": true
+ },
+ "claims": {
+  "api_description": {
+   "live": "2026-11-16.1",
+   "repository": "2026-11-16.1"
+  },
+  "checks": {
+   "api_description_version": true,
+   "api_md_schema_ids": true,
+   "free_period_wording": true,
+   "live_rows_match_flags": true,
+   "readme_hash_table": true,
+   "reanchor_wording": true,
+   "sitemap_not_behind_pages": false,
+   "spec_version_matches": true,
+   "status_client_row_version": true
+  },
+  "client_row": {
+   "files_checked": true,
+   "mcp_server_version": "1.3.2",
+   "mcp_tools": 30,
+   "repository_openapi_version": "2026-11-16.1",
+   "row_server": "1.3.2",
+   "row_servers_named": [
+    "1.3.2"
+   ],
+   "row_tool_counts_named": [
+    "30"
+   ],
+   "row_tools": 30,
+   "version_in_row": "2026-11-16.1"
+  },
+  "mismatches": [
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/ROADMAP.html changed 2026-11-23 but the sitemap says 2026-11-21"
+   }
+  ]
+ },
+ "commit": "c46f4acb8e3aeccf145736a0339cbc978678461c",
+ "format": "exit.log-sentinel/3",
+ "log": "https://exit-protocol.io/log/",
+ "log_ok": true,
+ "newest_anchor": {
+  "age_hours": 8.46,
+  "block_time_utc": "2026-12-07T00:30:28+00:00",
+  "confirmed_on_chain": true,
+  "signature": "2hha8Fw3z233f6Z6bdtPpfrnUbqmReLkKxcqgnbvSzGzjYYniiqRUmCLqpt8rEux4xNnDuw5Us2fTZs5XuB3fZPv",
+  "size": 3242
+ },
+ "newest_run": {
+  "age_hours": 8.46,
+  "at": "2026-12-07T00:30:32.497004+00:00",
+  "outcome": "ANCHORED"
+ },
+ "ok": false,
+ "rpc": "https://api.mainnet-beta.solana.com",
+ "rpc_attempts": [
+  {
+   "exit": 0,
+   "first_problem": null,
+   "provider": "https://api.mainnet-beta.solana.com"
+  }
+ ],
+ "run_at": "2026-12-07T08:57:59.773811+00:00",
+ "snapshot_sha256": {
+  "anchors.json": "1307b78c18951a3193aa1755771d402d1601397a3b357e10c33b93d6b9f07922",
+  "leaves.json": "ad42281485b34e3968029acb538a49c69f753a69e42b43d05320ad87fde995ef",
+  "notaries.json": "e64e7eabb25ca193faa28565311528895a296ed0ce62688888e04f541d52db05",
+  "roots.json": "50ad74132ee1090860fc9fd823374cd4c5a73d46dccd0dbc85fe758ed31e2192",
+  "runs.json": "b4f4a7aee19c624e77aa572158309f01ea7a4f08f92cdb237fac03e66d721a76"
+ },
+ "status": "DOCS_DRIFT",
+ "verifier_sha256": "f213e655a72185a6d40263cddad3f0cafdbf637b870835a9d1c234cfc04c4d57",
+ "verify": {
+  "anchors_fetched": [
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 68 1659b21b319974c3906f966537f33b183f1ad70014c33e070991017630db5fd8 2026-10-27 66",
+    "size": 68,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 134 6aa122815eafc4f0eaef0e4d638b2c81fa31998741be6c609a8f58e0fec51def 2026-10-27 68",
+    "size": 134,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 200 54e5d8d4e5682a4d971a55865bd001e4a5818a56169ffef5599b90862ef7778b 2026-10-28 134",
+    "size": 200,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 204 6b4caf71d4ff517887414530c3c9e853119cfe64161483982efd2aa04b61ea0a 2026-10-29 200",
+    "size": 204,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 205 e5dda50b3b17208b1c9d3b7f276b216d30f6644c7e983d2d691c7846ab9dea5b 2026-10-30 204",
+    "size": 205,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 205 e5dda50b3b17208b1c9d3b7f276b216d30f6644c7e983d2d691c7846ab9dea5b 2026-10-31 204",
+    "size": 205,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 205 e5dda50b3b17208b1c9d3b7f276b216d30f6644c7e983d2d691c7846ab9dea5b 2026-11-01 204",
+    "size": 205,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 274 607b9a897a0e20da31d0825186851df639dcd7832431e82058a8b4bb6b14f27f 2026-11-02 205",
+    "size": 274,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 370 99c8ee774ee247f6fed05ef02a62efbbab8d4ca582c8d9d09acd329d2fb19ca7 2026-11-03 274",
+    "size": 370,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 462 ed04f87ac6e90a60884f1ac4d4e022335286d0aecba103c4c8d142f1f2e74243 2026-11-04 370",
+    "size": 462,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 547 6227e52c647ec50d2afb20304b7b6f5ecb9200514df40e803cfc992b6312adaf 2026-11-05 462",
+    "size": 547,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 631 12a1fb3b7a9eeb3dfcbb977b81eaad5d5d617e2ad45ce761b8f6ca747315c7b6 2026-11-06 547",
+    "size": 631,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 715 ebb5bffd6534a1f0a60d2e993bbb73f62b19e0aa1aa07e86fe4fd689f7ea1209 2026-11-07 631",
+    "size": 715,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 799 90407083e387466069a35ea708cb83b8119b52f723f9e50d8eb901a64ab8d7aa 2026-11-08 715",
+    "size": 799,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 883 ee555da31b502fd88421b4c26976f1126970417da491bfbdf10ab5acb5c4d609 2026-11-09 799",
+    "size": 883,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 967 fb663f5ed4c99447b7ff91bdd33fefeb0c6d2a4c721b84f41d592d8de8c42b2f 2026-11-10 883",
+    "size": 967,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1051 1b4db8261789b4e20a1060f4f58e3da7e965d1c976e4a606360a476b3fde2503 2026-11-11 967",
+    "size": 1051,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1135 957c32b88f10bdf5152972419a9568aff50b0c179547cbddc7ffb5f38c4130c7 2026-11-12 1051",
+    "size": 1135,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1219 e0617874ad5b2130956a08091f7df7afae2fd3b84d63f2749d4fe1d62247d457 2026-11-13 1135",
+    "size": 1219,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1303 28ba6440ef8458306cb62cd09d0bff7f8b74cdf5dd8eca3e82b42f45c7aba4e5 2026-11-14 1219",
+    "size": 1303,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1387 ef5bd2927d5c3d13c75bb8d9ebc03a9c8d61a0fb8e5d74f8fefff04ee851a387 2026-11-15 1303",
+    "size": 1387,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1472 7476ed61d3ba61b37d5cbb4a8459fb09648d5f3ab3dd2a9f998299fb7d4e7e2a 2026-11-16 1387",
+    "size": 1472,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1556 b7503c1c3532b6809c0d821719edbe1537a15df5cb0d950676cb83d815122852 2026-11-17 1472",
+    "size": 1556,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1640 21bdfad30465da271e6d919bcc9f8d0dee7213158796942dfa42f09269eb32f4 2026-11-18 1556",
+    "size": 1640,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1724 9f98c441f483999858928e8e1b385c65ef9558cd51945ce8483f6479281cdd34 2026-11-19 1640",
+    "size": 1724,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1812 b32988db1c8db5a47339b4a9e653f57b9031e88e35a6c560ecb6b9dd339aa50c 2026-11-20 1724",
+    "size": 1812,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1898 5fe012c7f2df30d7efefc538693f24e54d506ab93367cf8fb3408d4b13b892ba 2026-11-21 1812",
+    "size": 1898,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 1982 3e981dc9c56ad0d46723f7d9f8532c6e27ba2be9987161a4f5976f28dce7e0d6 2026-11-22 1898",
+    "size": 1982,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2066 61097c87dca08d196f6d6eed0148e16d6dd8b94942af10d5fcb4746a7dcdc647 2026-11-23 1982",
+    "size": 2066,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2150 3938d0f58c4e3a4e51c6fadf93b578651522bad1b595f56a0e50c6abba5e08a0 2026-11-24 2066",
+    "size": 2150,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2234 a348603fa82bb559cd348dd6bfc98eef023ba21114c9a5548a293d7e5fe07eda 2026-11-25 2150",
+    "size": 2234,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2318 ce8bbccf34aebd5c26d622d04ce56449d74cedefaae78177ec19d61c6fffb4bc 2026-11-26 2234",
+    "size": 2318,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2402 0fa713113c4599f4a8cc587c25b94e2d00169d9d678b5eaa0c13829e530adc7a 2026-11-27 2318",
+    "size": 2402,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2486 bdb580174072b51d901abf35d543b1968419892a704ab606400742c4c3c5a47d 2026-11-28 2402",
+    "size": 2486,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2570 1c76bb66b560e23eeea42a09e282b794d619a4491047124860f2b82d8fc93178 2026-11-29 2486",
+    "size": 2570,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2654 ba8e594adcafd628e66fafad21a81eae0da95267170c44b8934cf7f6538126d7 2026-11-30 2570",
+    "size": 2654,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2738 5bc76094ac1b25978d2bb32531f9673163080b3b41d6e4925b77d7661e5a50d7 2026-12-01 2654",
+    "size": 2738,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2822 8736578f6c471de6ab7994cfecf90d02803e810f436609cf3f623719a789bef5 2026-12-02 2738",
+    "size": 2822,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2906 6c33422bfebd18d4d1b9909b6dbc4c1238b87073a7d4f151d5a32dc91a82747d 2026-12-03 2822",
+    "size": 2906,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 2990 28063e46897a03d707d1078477a6d48b82f1585647e08c4cb96a36706da75e63 2026-12-04 2906",
+    "size": 2990,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 3074 fcac439a5ab905e2334fc81b3e88fc901ea833ae9f6f0b4e7ada9f886a3d530f 2026-12-05 2990",
+    "size": 3074,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 3158 2a5749a5c834d46a3b6b6073b983e68635312963c273f7a2c285e804ed8d6cb7 2026-12-06 3074",
+    "size": 3158,
+    "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 3242 d9cff4c27d3672999d98aee12dcb37c12ce834722c1139d501f62392877e43bf 2026-12-07 3158",
+    "size": 3242,
+    "why": null
+   }
+  ],
+  "anchors_listed": 43,
+  "leaves": 3242,
+  "problems": [],
+  "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
+  "roots_checked": 42,
+  "verified": true
+ }
+}
