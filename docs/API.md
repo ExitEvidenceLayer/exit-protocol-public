@@ -144,7 +144,7 @@ attempt and one free answer. Choose a different request ID when you change the q
 
 | What you need | Query | What to save |
 |---|---|---|
-| The full default read | `?address=0x…` | `exit.ethereum-contract-research/12` and its `artifacts` |
+| The full default read | `?address=0x…` | `exit.ethereum-contract-research/13` for stETH and SKY, `/12` elsewhere, with inline evidence |
 | A shorter view of control | `?address=0x…&view=compact` | `exit.authority-view/1`, including `evidence.path` and `evidence.sha256` |
 | The evidence behind that shorter view | Use the returned path with the same account, without an address | The exact bytes of `exit.authority-bundle/1` |
 
@@ -188,7 +188,7 @@ Fetch the returned relative `evidence.path` from the same API origin while the
 answer is cached. This read costs no additional research attempt. Compare SHA-256
 of the exact response body, including the final newline, with the saved
 `evidence.sha256` and the original `X-EXIT-Evidence-SHA256` header. Reformatting JSON
-changes the digest. The envelope contains the default answer in `answer` and, for
+changes the digest. The envelope contains the /12 base answer in `answer` and, for
 a matched extension, both captured exchanges in `sources`. Compare
 `answer.result_sha256` with the short view's `source_result_sha256`. This connects
 the two responses. It does not independently authenticate a provider.
@@ -199,18 +199,57 @@ A later lookup can return 409 when evidence is unavailable.
 
 ### Replay a saved Ethereum answer offline
 
-[Download the Python reader and follow the steps on the verification page](https://exit-protocol.io/verify/#ethereum).
-The reader checks a saved `exit.authority-bundle/1` containing the supported
-`exit.ethereum-contract-research/12` revision. A default answer by itself lacks this
-envelope. The browser form on that page checks the evidence log separately.
+[Open the verification page](https://exit-protocol.io/verify/#ethereum) and check
+the download name. Keep your answers and API key private. You do not need to
+upload a file or enter a key to run the reader.
 
-Before executing the downloaded file, run `shasum -a 256 exit-proof-fc85a450.pyz`.
-Compare the result with this **program SHA-256** from a trusted revision of this guide.
-Stop if it differs.
+#### Check the reader before you run it
+
+Use the SHA-256 for the **exact filename** from a trusted revision of this guide.
+The download contains executable Python code. In the download folder run
+`shasum -a 256` followed by the filename. Stop if the name or digest differs.
+
+- `exit-proof-58b2c5df.pyz` checks default /13 and /12 responses and compact evidence.
+
+```text
+58b2c5df136622825a8c047adcc178d98d788879e9d9227260c4e90a6739dee3
+```
+
+- `exit-proof-fc85a450.pyz` checks compact evidence only. If the page still offers
+  this version, use the compact commands below with this older filename. Save
+  default responses unchanged until the page offers the reader above.
 
 ```text
 fc85a4509f38fae226d9f23142e0eedaf5393e372c79ee49c15bfa5364c53a29
 ```
+
+#### Default answer in one file
+
+Save the exact response body as `answer.json`, preserving any final newline.
+Use a trusted SHA-256 of those exact bytes, kept separately. The field
+`result_sha256` covers a different input. Run the following in a macOS or
+Linux shell with Python 3. Use the address from your original request.
+
+```sh
+printf 'Expected Ethereum contract > '
+read -r contract
+printf 'Trusted body SHA-256 > '
+read -r digest
+python3 -IBS exit-proof-58b2c5df.pyz answer.json --contract "$contract" --sha256 "$digest"
+```
+
+Look for `Evidence replayed` in the terminal or `DEFAULT_REPLAYED` with `--json`.
+This means the saved evidence reproduces the recorded answer.
+Check the block number, block hash and status. For /13 stETH, `MATCHED` requires
+two agreeing captures of the upgrade path. The ACL members remain unknown.
+For SKY, `wards.status` can report selector bytes in runtime code even when
+`wards.members` is `NOT_READ`. Those bytes alone cannot establish who can act.
+An incomplete list of holders leaves other control paths unresolved.
+
+#### Short answer and evidence
+
+Use the original `exit.authority-bundle/1` containing the /12 base answer.
+A new default read at another block cannot replace that envelope.
 
 Save the exact evidence body as `evidence.json` and the original compact response
 as `compact.json`. In the same folder, run these lines in a macOS or Linux shell.
@@ -224,7 +263,7 @@ printf 'Evidence SHA-256 > '
 read -r digest
 printf 'Original request ID > '
 read -r rid
-python3 -IBS exit-proof-fc85a450.pyz evidence.json \
+python3 -IBS exit-proof-58b2c5df.pyz evidence.json \
   --contract "$contract" --sha256 "$digest" \
   --compact compact.json --request-id "$rid"
 ```
@@ -237,7 +276,7 @@ printf 'Expected Ethereum contract > '
 read -r contract
 printf 'Evidence SHA-256 > '
 read -r digest
-python3 -IBS exit-proof-fc85a450.pyz evidence.json \
+python3 -IBS exit-proof-58b2c5df.pyz evidence.json \
   --contract "$contract" --sha256 "$digest"
 ```
 
