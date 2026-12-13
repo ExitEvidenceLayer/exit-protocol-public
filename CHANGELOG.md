@@ -1,5 +1,16 @@
 # Public documentation changelog
 
+## 13 December 2026 · API description copied again after a service release
+
+- [openapi.json](openapi.json) (changed 13 December 2026): replaced by the live API description as read on 13 December 2026 after a
+  service release of that day. The version name (2026-11-19.reference-scope.1) and the 31 routes are the same; one route entry
+  changed, GET /v0/research/ethereum/contract. The description now names `exit.ethereum-contract-research/12` as the default answer,
+  a compact view (`view=compact`, `exit.authority-view/1`) and a retained evidence envelope (`view=evidence`,
+  `exit.authority-bundle/1`).
+- [docs/API.md](docs/API.md) (changed 13 December 2026): the paragraph on that route names schema `/12` and says that the page
+  describes the answer up to schema `/5`; the list of answer schemas the page does not describe has 9 entries (two added).
+- What the service answers to a key on that route was not checked in this update.
+
 ## 13 December 2026 · Repository brought to the live state of 13 December 2026
 
 - [openapi.json](openapi.json) (changed 13 December 2026): replaced by the live API description, version 2026-11-19.reference-scope.1. It lists the

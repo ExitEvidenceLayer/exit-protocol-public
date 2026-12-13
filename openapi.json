@@ -29,7 +29,7 @@
       "ProtocolControlResponse": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "EXIT Protocol-Control Query Response v0.1 (P1 contract)",
-        "description": "Evidence-backed, temporal answer about who controls a governed on-chain object, through which authority, since/until when, on what evidence, and what remains explicitly unknown. Publication is structurally held; absence is explicit; no risk score, policy recommendation, executor or publish route exists in this shape. KNOWN-TIME SEMANTICS (atomic batch): a subject's and an authority's `known_at` is the ATOMIC BATCH-INGESTION COMPLETION time of this frozen reference set \u2014 the instant the whole batch became believed. No fact is visible before the batch is complete (a known-time query earlier than it returns nothing for these subjects). It does NOT claim that every evidence artifact was acquired at that instant: per-artifact acquisition time is preserved separately and unchanged as evidence_refs[].acquired_at.",
+        "description": "Evidence-backed, temporal answer about who controls a governed on-chain object, through which authority, since/until when, on what evidence, and what remains explicitly unknown. Publication is structurally held; absence is explicit; no risk score, policy recommendation, executor or publish route exists in this shape. KNOWN-TIME SEMANTICS (atomic batch): a subject's and an authority's `known_at` is the ATOMIC BATCH-INGESTION COMPLETION time of this frozen reference set — the instant the whole batch became believed. No fact is visible before the batch is complete (a known-time query earlier than it returns nothing for these subjects). It does NOT claim that every evidence artifact was acquired at that instant: per-artifact acquisition time is preserved separately and unchanged as evidence_refs[].acquired_at.",
         "type": "object",
         "required": [
           "schema_version",
@@ -1083,7 +1083,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           }
         ],
         "responses": {
@@ -1232,7 +1232,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           }
         ],
         "responses": {
@@ -1371,7 +1371,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           }
         ],
         "responses": {
@@ -1986,7 +1986,7 @@
     },
     "/v0/research/ethereum/contract": {
       "get": {
-        "summary": "Any Ethereum contract: proxy implementation/admin slots, the owner() getter as an observation and whether each named address holds code, at one finalized block (at most eleven read-only calls), then, for at most two named addresses that hold code, a second exchange asking the multisig interface getOwners() and getThreshold() at the same block: an interface answer, not proof of who holds keys (at most fifteen calls so far), then a third exchange asking supportsInterface for the AccessControl enumerable interface and, only when it is declared, the DEFAULT_ADMIN_ROLE member count and up to four members: an interface answer at the block; member accounts, other roles and role admins are not read (at most 26 calls within 60 s per request since schema /4, 30 October 2026). Provider failures are recorded as research records (X-EXIT-Research-Record).",
+        "summary": "Inspect an Ethereum contract at a finalized block or retrieve retained evidence",
         "security": [
           {
             "bearer": []
@@ -1996,21 +1996,22 @@
           {
             "name": "address",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "pattern": "^0x[0-9a-fA-F]{40}$"
-            }
+            },
+            "description": "Required for default and compact. "
           },
           {
             "name": "X-EXIT-Request-Id",
             "in": "header",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Required for default and compact. Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           },
           {
             "name": "X-EXIT-Log-Bind",
@@ -2023,15 +2024,154 @@
                 "1"
               ]
             }
+          },
+          {
+            "name": "view",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "evidence"
+              ]
+            },
+            "in": "query"
+          },
+          {
+            "name": "request_id",
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,64}(?![\\s\\S])"
+            },
+            "description": "Original request ID. Required only with view=evidence.",
+            "in": "query"
           }
         ],
         "responses": {
           "200": {
-            "description": "exit.ethereum-contract-research/5 since 4 November 2026: a reverted owner() or issuer-role getter (masterMinter, pauser, blacklister, rescuer) is recorded as CALL_REVERTED and an invalid-opcode failure of those getters as CALL_FAILED_INVALID_OPCODE (any other provider error is an incomplete read, never an observation); for one reviewed issuer runtime pair the issuer roles are read; every code read carries its designation. A replay of an earlier request returns its stored body, which can be /1, /2, /3 or /4.",
+            "description": "Default /12, compact view, or account-scoped evidence envelope.",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "schema"
+                      ],
+                      "properties": {
+                        "schema": {
+                          "const": "exit.ethereum-contract-research/12"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "schema",
+                        "rpc_attempts",
+                        "aragon_status",
+                        "credits_charged",
+                        "evidence"
+                      ],
+                      "properties": {
+                        "schema": {
+                          "const": "exit.authority-view/1"
+                        },
+                        "rpc_attempts": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 103
+                        },
+                        "aragon_status": {
+                          "enum": [
+                            "MATCHED",
+                            "OUT_OF_SCOPE",
+                            "UNAVAILABLE",
+                            "BUDGET",
+                            "RUNTIME_CHANGED",
+                            "UNVERIFIED",
+                            "SIZE_LIMIT"
+                          ]
+                        },
+                        "credits_charged": {
+                          "const": 0
+                        },
+                        "evidence": {
+                          "type": "object",
+                          "required": [
+                            "sha256",
+                            "path",
+                            "retention"
+                          ],
+                          "properties": {
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            },
+                            "path": {
+                              "type": "string",
+                              "format": "uri-reference"
+                            },
+                            "retention": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "schema",
+                        "rpc_attempts",
+                        "aragon_status",
+                        "credits_charged",
+                        "answer",
+                        "sources"
+                      ],
+                      "properties": {
+                        "schema": {
+                          "const": "exit.authority-bundle/1"
+                        },
+                        "rpc_attempts": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 103
+                        },
+                        "aragon_status": {
+                          "enum": [
+                            "MATCHED",
+                            "OUT_OF_SCOPE",
+                            "UNAVAILABLE",
+                            "BUDGET",
+                            "RUNTIME_CHANGED",
+                            "UNVERIFIED",
+                            "SIZE_LIMIT"
+                          ]
+                        },
+                        "credits_charged": {
+                          "const": 0
+                        },
+                        "answer": {
+                          "type": "object",
+                          "required": [
+                            "schema"
+                          ],
+                          "properties": {
+                            "schema": {
+                              "const": "exit.ethereum-contract-research/12"
+                            }
+                          }
+                        },
+                        "sources": {
+                          "type": [
+                            "array",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             },
@@ -2044,6 +2184,19 @@
               },
               "X-EXIT-Request-Id": {
                 "$ref": "#/components/headers/RequestId"
+              },
+              "X-EXIT-Evidence-SHA256": {
+                "schema": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "description": "SHA-256 of full envelope bytes."
+              },
+              "X-EXIT-Evidence-Cache": {
+                "schema": {
+                  "const": "not-stored"
+                },
+                "description": "Save the full envelope now."
               }
             }
           },
@@ -2078,7 +2231,7 @@
             }
           },
           "400": {
-            "description": "Request-shape refusal: a missing or malformed required request id is REQUEST_ID_REQUIRED. JSON_REFUSED and DUPLICATE_JSON_KEY are also 400 for routes accepting JSON; other route-specific shape errors remain possible. Missing or malformed required id: REQUEST_ID_REQUIRED (400).",
+            "description": "Request-shape refusal: a missing or malformed required request id is REQUEST_ID_REQUIRED. JSON_REFUSED and DUPLICATE_JSON_KEY are also 400 for routes accepting JSON; other route-specific shape errors remain possible. Missing or malformed required id: REQUEST_ID_REQUIRED (400). A view cannot be bound to the log.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2093,7 +2246,7 @@
             }
           },
           "409": {
-            "description": "State conflict, including REQUEST_ID_REUSED_FOR_DIFFERENT_WORK. A request-id shape error is 400, not 409.",
+            "description": "State conflict, including REQUEST_ID_REUSED_FOR_DIFFERENT_WORK. A request-id shape error is 400, not 409. Evidence can be expired, unavailable, or inconsistent.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2127,8 +2280,15 @@
               "ADDRESS_HAS_NO_CONTRACT_CODE",
               "ETHEREUM_ADDRESS_CHECKSUM_INVALID"
             ]
+          },
+          "404": {
+            "description": "No retained request for this account and route."
+          },
+          "503": {
+            "description": "Base reader or view source unavailable. No credits charged."
           }
-        }
+        },
+        "description": "Default: address and X-EXIT-Request-Id return the /12 answer. Use view=compact with both for the authority view. Only the supported stETH runtime can receive the two-source Aragon check. The base and optional calls share 103 attempts and 60 seconds of RPC time. Only MATCHED indicates agreement. Other states leave authority unresolved. A successful fresh request uses one free attempt and answer. Use the returned evidence.path under the same account without an address to fetch the full envelope at no extra research charge. Verify the evidence SHA-256 over the exact full response bytes including the final newline. If the cache cannot retain the answer the first request returns the full envelope instead. X-EXIT-Log-Bind applies only to the default view."
       }
     },
     "/v0/research/ethereum/freeze": {
@@ -2362,7 +2522,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           },
           {
             "name": "X-EXIT-Log-Bind",
@@ -2986,7 +3146,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           }
         ],
         "responses": {
@@ -3137,7 +3297,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           },
           {
             "name": "X-EXIT-Log-Bind",
@@ -3469,7 +3629,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           },
           {
             "name": "X-EXIT-Log-Bind",
@@ -3674,7 +3834,7 @@
               "type": "string",
               "pattern": "^[!-~]{1,64}(?![\\s\\S])"
             },
-            "description": "Printable ASCII, 1\u201364 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
+            "description": "Printable ASCII, 1–64 characters. On research queries, the same account/id/query replays a stored response when available. Explicit record/watch checks also enforce lifecycle and cadence guards; a repeat can be refused as not due."
           }
         ],
         "responses": {
