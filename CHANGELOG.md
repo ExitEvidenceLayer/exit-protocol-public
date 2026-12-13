@@ -1,5 +1,24 @@
 # Public documentation changelog
 
+## 13 December 2026 · Repository brought to the live state of 13 December 2026
+
+- [openapi.json](openapi.json) (changed 13 December 2026): replaced by the live API description, version 2026-11-19.reference-scope.1. It lists the
+  same 31 routes as version 2026-11-16.1; the entries of 29 of them are longer. [docs/API.md](docs/API.md) names the new version
+  and lists 7 answer schemas of the description that it does not describe.
+- [exit_evidence.py](exit_evidence.py) and [tools/exit_log_verify.py](tools/exit_log_verify.py) (changed 13 December 2026): the files of
+  tools release 2026-12-12.1 at https://exit-protocol.io/tools/ . The verifier has a new mode, `ots`, for the OpenTimestamps proofs of
+  the anchor memos (log specification 1.6). exit_client.py and exit_mcp.py are unchanged in that release. The hashes in
+  [README.md](README.md) changed in the same commit.
+- [STATUS.md](STATUS.md) (changed 13 December 2026): a new section, "13 December 2026 update", with the figures read that day: the
+  Control Map page built from the nightly read of 12 December 2026 (74 of 74 rows, anchored tree size 3976), 41 daily runs
+  with 2 changes recorded, 49 anchors of the evidence log, and 45 of 1,000 keys registered. Two row sentences now
+  name the description version and log specification 1.6.
+- [TODAY.md](TODAY.md) (changed 13 December 2026): checked again on 13 December 2026; the Control Map line now counts 74 rows (72 token
+  deployments and 2 Solana programs).
+- [tools/claims_check.py](tools/claims_check.py) (changed 13 December 2026): the client-row check reads a description version with a
+  name part, such as 2026-11-19.reference-scope.1.
+- Rows about what the service answers to a key were not checked in this update.
+
 ## 6 December 2026 · TODAY.md checked again against the live service
 
 - [TODAY.md](TODAY.md) (changed 6 December 2026): every line was checked again on 6 December 2026 (UTC). Three things changed in

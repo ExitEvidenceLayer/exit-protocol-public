@@ -101,11 +101,11 @@ files published here.
 |---|---|
 | `exit_client.py` | `21ea0dfaf72410a966b26244b8f5261bd926eefd10f172af513d36e0bc8f2fba` |
 | `exit_mcp.py` | `a7b7d49e9b8411801adfb15d2eb31440858ea5526fe23e55e70382311e9ca9f0` |
-| `exit_evidence.py` | `34bdfb3992f94b5c31547aab0d14763c841380b0f0416b323f4af0b08ea3b029` |
+| `exit_evidence.py` | `abf918271c1029dfa62b4357b6b0e4cadff5ad8636b0a3e173c5ba14e6974cad` |
 
 On macOS or Linux, `shasum -a 256 exit_client.py exit_mcp.py exit_evidence.py` must print these values; on Windows PowerShell,
 `Get-FileHash -Algorithm SHA256 exit_client.py, exit_mcp.py, exit_evidence.py`. A copy with any other value is not the published file.
-exit_evidence.py pins the SHA-256 of `tools/exit_log_verify.py` (`f213e655a72185a6d40263cddad3f0cafdbf637b870835a9d1c234cfc04c4d57`)
+exit_evidence.py pins the SHA-256 of `tools/exit_log_verify.py` (`92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256`)
 and refuses to use any other copy, so checking exit_evidence.py also covers the verifier. These values are to change in the same
 commit as the files; the commits of 2 and 10 November (caff9534, f16e1d49, 84ed9680) did not update them (corrected 10 November). Corrected 21 November 2026: the table and
 the four tool files in this repository (exit_client.py, exit_mcp.py, exit_evidence.py, tools/exit_log_verify.py) are those of tools release 2026-11-18.2 (https://exit-protocol.io/tools/ , dated 18 November 2026
