@@ -103,7 +103,7 @@ For Token-2022 mints the reader also interprets the pause authority and the scal
 `solana-finalized-mint-pair-hop/2` since 1 November 2026) and reports the state facts behind them (paused, multiplier) without
 following them as authorities; an answer stored under policy `/1` replays unchanged.
 
-For scripts and agents, use [AGENT-TOOLS.md](../AGENT-TOOLS.md), [exit_client.py](../exit_client.py), [exit_mcp.py](../exit_mcp.py) and [openapi.json](../openapi.json). The repository openapi.json is a copy of the live API document, version 2026-11-19.reference-scope.1 (copied on 13 December 2026), which lists the same 31 routes as 2026-11-16.1. That description also names 9 answer schemas that this page does not describe (exit.answer-log-binding/1, exit.authority-bundle/1, exit.authority-view/1, exit.free-usage/2, exit.layerzero-path-service/1, exit.layerzero-peer-research/1, exit.reference-scope-refusal/1, exit.solana-governance-proposals-research/1, exit.solana-governance-research/1); for those, the description is the reference. exit_client.py and exit_mcp.py cover the research routes of that version except receiver registration (POST /v0/research/webhook), and also the recorded-view control reads (control state, as of, change), usage, freshness and status reads; the keyless evidence tools (exit_evidence.py) read the log files and proof bundles they check from the /v0/log/ routes. Not wrapped: the account routes under /early-access/ (challenge, enrollment, rotation, revocation, feedback), GET /v0/subjects, GET /v0/corroboration and GET /v0/contract. The client and MCP methods for the routes added after version 2026-10-26.2 (governance, layerzero, freeze, proposals, peer, graph, compare, evidence, log binding, contract watches, webhooks) were checked against a loopback stub of the description, not against the live service with a key. Some of those routes were also called with a key on the live service by the question-bank run of 3 November 2026, before the 6 November Ethereum provider release: freeze, governance, LayerZero pathway and peer, graph, compare, evidence view and log binding each answered 200 at least once (docs/q1-result-20261103T000505Z.json), and the proposals route answered 503. Contract-watch creation and the webhook routes were not called in that run. The live API document at https://api.exit-protocol.io/openapi.json is the reference for every route, parameter and limit. Requests are not retried automatically. Status, usage and freshness reads do not spend research attempts; transport rate limits still apply.
+For scripts and agents, use [AGENT-TOOLS.md](../AGENT-TOOLS.md), [exit_client.py](../exit_client.py), [exit_mcp.py](../exit_mcp.py) and [openapi.json](../openapi.json). The repository openapi.json is a copy of the live API document, version 2026-11-19.reference-scope.1 (copied on 13 December 2026), which lists the same 31 routes as 2026-11-16.1. That description also names 7 answer schemas that this page does not describe (exit.answer-log-binding/1, exit.free-usage/2, exit.layerzero-path-service/1, exit.layerzero-peer-research/1, exit.reference-scope-refusal/1, exit.solana-governance-proposals-research/1, exit.solana-governance-research/1); for those, the description is the reference. exit_client.py and exit_mcp.py cover the research routes of that version except receiver registration (POST /v0/research/webhook), and also the recorded-view control reads (control state, as of, change), usage, freshness and status reads; the keyless evidence tools (exit_evidence.py) read the log files and proof bundles they check from the /v0/log/ routes. Not wrapped: the account routes under /early-access/ (challenge, enrollment, rotation, revocation, feedback), GET /v0/subjects, GET /v0/corroboration and GET /v0/contract. The client and MCP methods for the routes added after version 2026-10-26.2 (governance, layerzero, freeze, proposals, peer, graph, compare, evidence, log binding, contract watches, webhooks) were checked against a loopback stub of the description, not against the live service with a key. Some of those routes were also called with a key on the live service by the question-bank run of 3 November 2026, before the 6 November Ethereum provider release: freeze, governance, LayerZero pathway and peer, graph, compare, evidence view and log binding each answered 200 at least once (docs/q1-result-20261103T000505Z.json), and the proposals route answered 503. Contract-watch creation and the webhook routes were not called in that run. The live API document at https://api.exit-protocol.io/openapi.json is the reference for every route, parameter and limit. Requests are not retried automatically. Status, usage and freshness reads do not spend research attempts; transport rate limits still apply.
 
 Known differences between exit_client.py and the API description (added 18 November 2026). The service checks the formats of the API description: a request id is 1 to 64 printable ASCII characters (0x21 to 0x7e), a receiver id is `hook-` and 24 hex characters, and a delivery id is a decimal number of 1 to 18 digits without a leading zero. Until tools release 2026-11-18.2, exit_client.py checked other formats before it sent: the request ids given to `evidence_view`, `log_binding`, `research_graph` and `compare_answers` had to be 8 to 128 letters, digits or `._:-`, and the ids given to `webhooks(delivery=)` and `delete_webhook` 8 to 64 letters, digits, `_` or `-`. So that client refused a delivery id of fewer than eight digits and a request id shorter than eight characters or with other printable characters, and it sent request ids of 65 to 128 characters that the service refuses. Corrected 21 November 2026: the exit_client.py of release 2026-11-18.2, in this repository since 21 November 2026, checks the formats of the API description before it sends; in the words of that release's AGENT-TOOLS.md: "Request ids are 1 to 64 printable ASCII characters (spaces excluded); webhook delivery ids are positive ASCII decimal strings of at most 18 digits; receiver ids are `hook-` followed by 24 lowercase hexadecimal digits. Invalid input is refused locally before a request." The request ids that the client creates itself (UUIDs, 36 characters) fit both. exit_client.py and exit_mcp.py never send `X-EXIT-Log-Bind`: to ask for an answer binding, send that header yourself (the example under "Answer bindings" below).
 
@@ -138,34 +138,123 @@ active owned receiver is also read on the radar's own schedule (see the receiver
 
 ## Ethereum contract research
 
-`GET /v0/research/ethereum/contract?address=0x…` (bearer + request id) reads, at one provider-reported finalized block, the proxy
-implementation and admin slots, the `owner()` getter as an observation and whether each named address holds code (at most eleven
-read-only calls). When the contract's code is the canonical EIP-1167 minimal-proxy clone, the implementation is read from that
-code itself and the admin is reported as not applicable (no extra call; other clone variants are not recognised and stay
-NOT_OBSERVED). For at most two named addresses that hold code, it then asks the multisig interface `getOwners()` and
-`getThreshold()`. Then it asks `supportsInterface` for the AccessControl enumerable interface and, only when it is declared, reads
-the `DEFAULT_ADMIN_ROLE` member count and up to four members.
-Since 30 October 2026 (schema `/4`), for one reviewed smart-account runtime pair (ERC1967Proxy with SingleOwnerMSCA),
-it compares `getNativeOwner()` with its storage slot. Since 4 November 2026 (schema `/5`), for one reviewed issuer runtime
-pair (USDC's proxy and implementation code, matched byte for byte), it reads `masterMinter()`, `pauser()`, `blacklister()`
-and `rescuer()`; other contracts are `NOT_IN_MODEL` and the role holders' account types are not read. That is at most 26
-read-only calls within 60 seconds in all. These are interface
-answers at that block, not proof of who holds keys; member accounts, other roles and role admins are not read. An empty admin slot
-is unknown, not "no admin"; what an address may do is not established without the published source; an address without code or an
-EIP-7702 delegated account is refused (422) without spending the answer allowance. The live API description read on
-13 December 2026 names `exit.ethereum-contract-research/12` as the default answer of this route, a compact view (`view=compact`)
-and a retained evidence envelope (`view=evidence`); this page describes the answer up to schema `/5`, and for what later schema
-numbers and the two views add, the description is the reference. Schema `/5` (since 4 November 2026): a reverted `owner()` or issuer-getter call is recorded as
-`CALL_REVERTED` (what the call did; it names no holder), an invalid-opcode failure of those calls (two provider wordings) as
-`CALL_FAILED_INVALID_OPCODE`, and a provider error that is neither makes the read incomplete; every code read carries its
-designation (`no_code`, `contract` or `eip7702`). Schema `/4` was used from 30 October (the canonical EIP-1167 clone is
-recognised since 1 November). A replay of an earlier request returns its stored body, which can be `/1` to `/4`.
+Use `GET /v0/research/ethereum/contract` with your bearer key. For a new read, send
+`X-EXIT-Request-Id` and the contract address. A fresh successful read uses one free
+attempt and one free answer. Choose a different request ID when you change the query.
 
-Getters the route calls (added 18 November 2026). Every contract call (`eth_call`) the route makes is one of these: on the contract asked about, `owner()`; `supportsInterface(bytes4)` for the AccessControl enumerable interface and, only when it is declared, `getRoleMemberCount(bytes32)` and `getRoleMember(bytes32,uint256)` for `DEFAULT_ADMIN_ROLE` only; `getNativeOwner()`, only for the one reviewed smart-account pair; `masterMinter()`, `pauser()`, `blacklister()` and `rescuer()`, only for the one reviewed USDC pair; and, on at most two named addresses that hold code, `getOwners()` and `getThreshold()`. No other getter is called (for example `minter()`, `admin()` or `governance()`), and no AccessControl role other than `DEFAULT_ADMIN_ROLE` is read. A party that can act through another getter or role, or behind a timelock, is not shown and not followed, so an answer that names no minter does not show that nobody can mint.
+| What you need | Query | What to save |
+|---|---|---|
+| The full default read | `?address=0x…` | `exit.ethereum-contract-research/12` and its `artifacts` |
+| A shorter view of control | `?address=0x…&view=compact` | `exit.authority-view/1`, including `evidence.path` and `evidence.sha256` |
+| The evidence behind that shorter view | Use the returned path with the same account, without an address | The exact bytes of `exit.authority-bundle/1` |
+
+A request ID can replay an older stored answer. Check its schema before interpreting
+the fields. A fresh default or compact read has a shared limit of 103 RPC attempts
+and 60 seconds of RPC time, including any extra Aragon calls. Only the default
+query accepts `X-EXIT-Log-Bind`.
+
+### Reading the result
+
+1. Check `subject.address`, `observation.finalized_block` and `observation.block_hash`.
+   The observation is a snapshot at the provider-reported finalized block.
+2. Inspect `proxy`, `proxy_slots` and `upgrade_authority` in the full answer.
+   Depending on the contract, `beacon` and `diamond` may provide additional detail.
+   Empty standard slots leave other upgrade mechanisms unresolved.
+3. For issuer control, check `issuer_roles`, `issuer_entry_points` and `issuer_depth`.
+   For example, a supported USDC implementation can expose a pauser and a master
+   minter. Check the model status and whether the holder accounts were examined.
+   A getter value alone cannot establish who can execute an action.
+   In a compact response, inspect each signature and its status in
+   `observed_getters`. Examples include `owner()` and `pauser()`. For supported
+   USDC code, look for `masterMinter()` and `blacklister()` as well.
+   The calls vary with the observed code. For route parameters and limits, see
+   the [API description](https://api.exit-protocol.io/openapi.json).
+4. Read `not_read` and the status on each path. A missing observation or a reverted
+   call leaves a gap. An empty list cannot establish that nobody can act.
+
+### Example: checking the stETH upgrade path
+
+For `0xae7ab96520de3a18e5e111b5eaab095312d7fe84`, request `view=compact`.
+On the supported runtime, `aragon_status` of `MATCHED` means two sources agreed at
+the same block on the Aragon proxy path, including the implementation returned by
+the proxy and the kernel mapping. Inspect `proxy.implementation`, `proxy.kernel`
+and `proxy.acl_contract`. The permission holders behind the ACL remain
+`NOT_READ`. Other statuses leave this extra check unresolved. `OUT_OF_SCOPE`
+on a different contract refers only to this Aragon check.
+
+### Keeping the evidence
+
+Fetch the returned relative `evidence.path` from the same API origin while the
+answer is cached. This read costs no additional research attempt. Compare SHA-256
+of the exact response body, including the final newline, with the saved
+`evidence.sha256` and the original `X-EXIT-Evidence-SHA256` header. Reformatting JSON
+changes the digest. The envelope contains the default answer in `answer` and, for
+a matched extension, both captured exchanges in `sources`. Compare
+`answer.result_sha256` with the short view's `source_result_sha256`. This connects
+the two responses. It does not independently authenticate a provider.
+
+If `X-EXIT-Evidence-Cache` says `not-stored`, the initial response already contains
+the full envelope. Save it immediately and verify it against the response header.
+A later lookup can return 409 when evidence is unavailable.
+
+### Replay a saved Ethereum answer offline
+
+[Download the Python reader and follow the steps on the verification page](https://exit-protocol.io/verify/#ethereum).
+The reader checks a saved `exit.authority-bundle/1` containing the supported
+`exit.ethereum-contract-research/12` revision. A default answer by itself lacks this
+envelope. The browser form on that page checks the evidence log separately.
+
+Before executing the downloaded file, run `shasum -a 256 exit-proof-fc85a450.pyz`.
+Compare the result with this **program SHA-256** from a trusted revision of this guide.
+Stop if it differs.
+
+```text
+fc85a4509f38fae226d9f23142e0eedaf5393e372c79ee49c15bfa5364c53a29
+```
+
+Save the exact evidence body as `evidence.json` and the original compact response
+as `compact.json`. In the same folder, run these lines in a macOS or Linux shell.
+Use the **evidence SHA-256** from the original response at the second prompt.
+Keep the files private. Never enter an API key.
+
+```sh
+printf 'Expected Ethereum contract > '
+read -r contract
+printf 'Evidence SHA-256 > '
+read -r digest
+printf 'Original request ID > '
+read -r rid
+python3 -IBS exit-proof-fc85a450.pyz evidence.json \
+  --contract "$contract" --sha256 "$digest" \
+  --compact compact.json --request-id "$rid"
+```
+
+For a `not-stored` response, save the envelope as `evidence.json` and use the
+original header digest. Run this shorter check without a compact response.
+
+```sh
+printf 'Expected Ethereum contract > '
+read -r contract
+printf 'Evidence SHA-256 > '
+read -r digest
+python3 -IBS exit-proof-fc85a450.pyz evidence.json \
+  --contract "$contract" --sha256 "$digest"
+```
+
+Add `--json` for machine-readable output. Exit code 0 with `PAIR_REPLAYED` means the
+saved answer, evidence and request link agree. `ENVELOPE_REPLAYED` covers only
+the evidence. Exit code 1 means verification failed. Exit code 2 means the command
+or interpreter options need correction.
+
+Check the printed block number and hash. A successful replay can still report
+`UNKNOWN` or `NOT_READ`. It cannot prove who controls a contract today, validate
+the providers' identities or detect replacement of both a capture and its trusted digest.
+
+### Input errors
 
 Refusals with status 422 on the two research routes (added 18 November 2026; the API description does not name them for these routes yet). Each such answer carries `credits_charged` 0.
 - `GET /v0/research/solana/mint`: `SOLANA_MINT_ADDRESS_REQUIRED` (the query is not exactly one `mint` parameter holding a valid Solana address; refused before any read), `MINT_ACCOUNT_NOT_FOUND` (no account exists at that address in the read) and `ACCOUNT_IS_NOT_A_SUPPORTED_MINT` (the account is not owned by a supported token program).
-- `GET /v0/research/ethereum/contract`: `ETHEREUM_CONTRACT_ADDRESS_REQUIRED` (the query is not exactly one `address` parameter holding 0x and 40 hex characters; refused before any read), `ETHEREUM_ADDRESS_CHECKSUM_INVALID` (a mixed-case address whose EIP-55 checksum is wrong; refused before any read), `ADDRESS_HAS_NO_CONTRACT_CODE` (the address holds no code at the read block) and `ADDRESS_IS_A_DELEGATED_ACCOUNT` (the address is an EIP-7702 delegated account).
+- `GET /v0/research/ethereum/contract`: `ETHEREUM_CONTRACT_ADDRESS_REQUIRED` (for the default view, the query is not exactly one `address` parameter holding 0x and 40 hex characters; refused before any read), `ETHEREUM_ADDRESS_CHECKSUM_INVALID` (a mixed-case address whose EIP-55 checksum is wrong; refused before any read), `ADDRESS_HAS_NO_CONTRACT_CODE` (the address holds no code at the read block) and `ADDRESS_IS_A_DELEGATED_ACCOUNT` (the address is an EIP-7702 delegated account).
 
 ## Ethereum issuer freeze research
 
@@ -351,7 +440,7 @@ Example dates above are historical. No arbitrary-wallet, price, prose-investigat
 | `POST /early-access/enroll` | `accept_terms`, `accept_minimal_metrics` and `proof` (`challenge`, `nonce`) as above; returns one private key |
 | `GET /v0/subjects`, `/v0/contract`, `/v0/freshness`, `/v0/corroboration` | Bearer key; inspect scope and contract |
 | `GET /v0/research/solana/mint` | Bearer + request ID + mint; one bounded current authority read |
-| `GET /v0/research/ethereum/contract` | Bearer + request ID + address; one bounded finalized-block contract read |
+| `GET /v0/research/ethereum/contract` | Bearer + request ID + address for default or compact reads. Use the returned path and the same account for cached evidence |
 | `GET /v0/research/records`, `GET /v0/research/record?id=` | Bearer; your research records (reading spends no attempt) |
 | `POST /v0/research/record?id=` | Bearer + request ID; explicit re-check of an OPEN provider-failure record |
 | `GET`, `POST`, `DELETE /v0/research/watch` | Bearer; list / create (`?mint=` or `?contract=`) or re-read (`?id=` + request ID) / stop (`?id=`) |
