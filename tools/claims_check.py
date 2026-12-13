@@ -275,7 +275,7 @@ def main(argv):
         crow = [(l, st, b) for l, st, b in rows if 'script/agent client' in l.lower()]
         if not crow: miss('status_client_row_version', 'no STATUS row names the public script/agent client')
         else:
-            cell = crow[0][2]; m = re.search(r'version (\d{4}-\d{2}-\d{2}\.\d+)', cell)
+            cell = crow[0][2]; m = re.search(r'version (\d{4}-\d{2}-\d{2}\.(?:[a-z][a-z-]*\.)?\d+)', cell)
             out['client_row'] = {'version_in_row': m.group(1) if m else None, 'repository_openapi_version': repo_v, 'files_checked': False}
             out['checks']['status_client_row_version'] = True
             if len(crow) > 1:                           # 10 Nov (L-528): one client row; a second one (a commented-out copy included) is never left unread
