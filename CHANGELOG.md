@@ -1,5 +1,17 @@
 # Public documentation changelog
 
+## 13 December 2026 · Offline reader for a saved Ethereum contract answer
+
+- [docs/API.md](docs/API.md) (changed 13 December 2026): the part on `GET /v0/research/ethereum/contract` is rewritten as steps: which
+  query returns which answer and what to save, how to read the result, an example on the stETH upgrade path, and how to keep the
+  evidence envelope. A new section, "Replay a saved Ethereum answer offline", gives the commands for the Python reader published
+  on 13 December 2026 at https://exit-protocol.io/verify/ (file `exit-proof-fc85a450.pyz`, 218,176 bytes, SHA-256
+  fc85a4509f38fae226d9f23142e0eedaf5393e372c79ee49c15bfa5364c53a29). The reader checks a saved `exit.authority-bundle/1` envelope
+  that holds an `exit.ethereum-contract-research/12` answer, and can check the saved compact answer and its request ID against it.
+- What the reader does not show, as the guide says: who controls a contract today, the identity of the providers, or a replacement
+  of both a saved capture and the digest it is compared with.
+- This entry was added in a later commit than the guide change.
+
 ## 13 December 2026 · API description copied again after a service release
 
 - [openapi.json](openapi.json) (changed 13 December 2026): replaced by the live API description as read on 13 December 2026 after a
