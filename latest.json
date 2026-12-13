@@ -8,25 +8,25 @@
  },
  "claims": {
   "api_description": {
-   "live": "2026-11-16.1",
-   "repository": "2026-11-16.1"
+   "live": "2026-11-19.reference-scope.1",
+   "repository": "2026-11-19.reference-scope.1"
   },
   "checks": {
    "api_description_version": true,
-   "api_md_schema_ids": true,
+   "api_md_schema_ids": false,
    "free_period_wording": true,
    "live_rows_match_flags": true,
    "readme_hash_table": true,
    "reanchor_wording": true,
-   "sitemap_not_behind_pages": false,
-   "spec_version_matches": false,
+   "sitemap_not_behind_pages": true,
+   "spec_version_matches": true,
    "status_client_row_version": true
   },
   "client_row": {
    "files_checked": true,
    "mcp_server_version": "1.3.2",
    "mcp_tools": 30,
-   "repository_openapi_version": "2026-11-16.1",
+   "repository_openapi_version": "2026-11-19.reference-scope.1",
    "row_server": "1.3.2",
    "row_servers_named": [
     "1.3.2"
@@ -35,49 +35,29 @@
     "30"
    ],
    "row_tools": 30,
-   "version_in_row": "2026-11-16.1"
+   "version_in_row": "2026-11-19.reference-scope.1"
   },
   "mismatches": [
    {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/ changed 2026-12-10 but the sitemap says 2026-12-09"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/EXIT-OFFLINE.html changed 2026-12-10 but the sitemap says 2026-12-09"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/ROADMAP.html changed 2026-12-10 but the sitemap says 2026-12-09"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/verify/ changed 2026-12-11 but the sitemap says 2026-11-16"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/docs/ changed 2026-12-10 but the sitemap says 2026-12-09"
-   },
-   {
-    "check": "spec_version_matches",
-    "detail": "STATUS.md says 1.5; SPEC.txt is 1.6"
+    "check": "api_md_schema_ids",
+    "detail": "docs/API.md line 156 says exit.ethereum-contract-research/5; the live API description names exit.ethereum-contract-research/12"
    }
   ]
  },
- "commit": "c46f4acb8e3aeccf145736a0339cbc978678461c",
+ "commit": "c6df3df524d2ebcfaebcb5703fa359c77f79e425",
  "format": "exit.log-sentinel/3",
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 14.61,
-  "block_time_utc": "2026-12-12T00:30:03+00:00",
+  "age_hours": 13.4,
+  "block_time_utc": "2026-12-13T00:30:10+00:00",
   "confirmed_on_chain": true,
-  "signature": "4CArPdnvU5n59HRmjUws69f5oE7rGr5HUvZ4ZaEfQvjQQnJ3rF1HHYA5qKqSWo28BrhYWVuSYbFxSWLbSYdrAuC9",
-  "size": 3830
+  "signature": "3Yjojg58PEnoHg1YCziaiiEUDDjcJw72A4sYZunapMnV2JpFbgVg1WZT4DGqt6aQkW63sLgq4YPFiVfQzkHKV966",
+  "size": 3976
  },
  "newest_run": {
-  "age_hours": 14.61,
-  "at": "2026-12-12T00:30:06.790339+00:00",
+  "age_hours": 13.4,
+  "at": "2026-12-13T00:30:13.817999+00:00",
   "outcome": "ANCHORED"
  },
  "ok": false,
@@ -89,16 +69,16 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-12T15:06:34.981276+00:00",
+ "run_at": "2026-12-13T13:54:15.177088+00:00",
  "snapshot_sha256": {
-  "anchors.json": "3bbbaabd1dcc3392ce16a378c3f65bf8c31773867e7c7dadf2d7d2f7437c9687",
-  "leaves.json": "30cdc952a21e0a2e0cf38364ada945502f792e8017d8e5bfa8aa2659d0792733",
-  "notaries.json": "aa6bf486daa2888c606026671996724d5c8be593b0777e12e73f4e4872a92b89",
-  "roots.json": "dea2e2c99ba10ce11dac79cad4e720752974dbda4e6d046ad93b9015d0959db6",
-  "runs.json": "0e8b7d93ec4b878228f6b6abc92dd0f698b243039933224d6dc0bb098c3559bc"
+  "anchors.json": "ca9faf88ff5aae3080b7264e0aea5feee20c3ffe3046b7c4463564fc0b1dc073",
+  "leaves.json": "40b999e269d19ef401c3943bc59601911d82fc89b8069f0419ec8af129ade959",
+  "notaries.json": "196dfac71e41b638e9b47b13241105b5df95e2780004ede44a2d0e2df810908b",
+  "roots.json": "cbf100aec4a0c88418a6364ebf729b8eb335755b7ad8e76c110bf6060ae80a84",
+  "runs.json": "5522f9fd8253ae14bc3946171bbdced43d529e6526482c6cda2a0ede6884efbd"
  },
  "status": "DOCS_DRIFT",
- "verifier_sha256": "f213e655a72185a6d40263cddad3f0cafdbf637b870835a9d1c234cfc04c4d57",
+ "verifier_sha256": "92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256",
  "verify": {
   "anchors_fetched": [
    {
@@ -388,13 +368,19 @@
     "memo": "EXIT-ROOT-v1 3830 62e461eaa28b6258f3d789af916a587442c4d352f9b731b1812158ce46c29c64 2026-12-12 3684",
     "size": 3830,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 3976 0c07f10dd804aa682e3524faeba49725f70463d3af986edb851e0850e6544849 2026-12-13 3830",
+    "size": 3976,
+    "why": null
    }
   ],
-  "anchors_listed": 48,
-  "leaves": 3830,
+  "anchors_listed": 49,
+  "leaves": 3976,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 47,
+  "roots_checked": 48,
   "verified": true
  }
 }
