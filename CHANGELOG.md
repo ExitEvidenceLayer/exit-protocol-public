@@ -1,5 +1,13 @@
 # Public documentation changelog
 
+## 13 December 2026 · Ethereum contract reader update
+
+- The [offline reader](https://exit-protocol.io/verify/) now checks saved Ethereum contract answers in both /12 and /13.
+  The default answers for stETH and SKY use /13. A valid envelope can still report unread permissions.
+  See [the API guide](docs/API.md) for what the check covers.
+  File exit-proof-58b2c5df.pyz (227,547 bytes). SHA-256
+  58b2c5df136622825a8c047adcc178d98d788879e9d9227260c4e90a6739dee3.
+
 ## 13 December 2026 · Offline reader for a saved Ethereum contract answer
 
 - [docs/API.md](docs/API.md) (changed 13 December 2026): the part on `GET /v0/research/ethereum/contract` is rewritten as steps: which
