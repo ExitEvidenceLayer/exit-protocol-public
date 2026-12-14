@@ -8,25 +8,25 @@
  },
  "claims": {
   "api_description": {
-   "live": "2026-11-19.reference-scope.1",
-   "repository": "2026-11-19.reference-scope.1"
+   "live": "2026-12-13.authority-default.1",
+   "repository": "2026-12-13.authority-default.1"
   },
   "checks": {
    "api_description_version": true,
-   "api_md_schema_ids": false,
+   "api_md_schema_ids": true,
    "free_period_wording": true,
    "live_rows_match_flags": true,
    "readme_hash_table": true,
    "reanchor_wording": true,
    "sitemap_not_behind_pages": true,
    "spec_version_matches": true,
-   "status_client_row_version": true
+   "status_client_row_version": false
   },
   "client_row": {
    "files_checked": true,
    "mcp_server_version": "1.3.2",
    "mcp_tools": 30,
-   "repository_openapi_version": "2026-11-19.reference-scope.1",
+   "repository_openapi_version": "2026-12-13.authority-default.1",
    "row_server": "1.3.2",
    "row_servers_named": [
     "1.3.2"
@@ -39,25 +39,25 @@
   },
   "mismatches": [
    {
-    "check": "api_md_schema_ids",
-    "detail": "docs/API.md line 156 says exit.ethereum-contract-research/5; the live API description names exit.ethereum-contract-research/12"
+    "check": "status_client_row_version",
+    "detail": "the client row says version 2026-11-19.reference-scope.1; the repository copy is 2026-12-13.authority-default.1"
    }
   ]
  },
- "commit": "c6df3df524d2ebcfaebcb5703fa359c77f79e425",
+ "commit": "42b1fe8b396f3b909ae3557e62fb340ff072f61d",
  "format": "exit.log-sentinel/3",
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 13.4,
-  "block_time_utc": "2026-12-13T00:30:10+00:00",
+  "age_hours": 14.43,
+  "block_time_utc": "2026-12-14T00:30:01+00:00",
   "confirmed_on_chain": true,
-  "signature": "3Yjojg58PEnoHg1YCziaiiEUDDjcJw72A4sYZunapMnV2JpFbgVg1WZT4DGqt6aQkW63sLgq4YPFiVfQzkHKV966",
-  "size": 3976
+  "signature": "3STMaFzRBcobxTc9aXfK4mTYTm9HT8QeKgJeCzM6A4aKeCsXN3TfP6KJmuXUH1h5gMekE4Wkgu4tRYhRdnfeb6HG",
+  "size": 4123
  },
  "newest_run": {
-  "age_hours": 13.4,
-  "at": "2026-12-13T00:30:13.817999+00:00",
+  "age_hours": 14.43,
+  "at": "2026-12-14T00:30:05.018298+00:00",
   "outcome": "ANCHORED"
  },
  "ok": false,
@@ -69,13 +69,13 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-13T13:54:15.177088+00:00",
+ "run_at": "2026-12-14T14:55:43.755769+00:00",
  "snapshot_sha256": {
-  "anchors.json": "ca9faf88ff5aae3080b7264e0aea5feee20c3ffe3046b7c4463564fc0b1dc073",
-  "leaves.json": "40b999e269d19ef401c3943bc59601911d82fc89b8069f0419ec8af129ade959",
-  "notaries.json": "196dfac71e41b638e9b47b13241105b5df95e2780004ede44a2d0e2df810908b",
-  "roots.json": "cbf100aec4a0c88418a6364ebf729b8eb335755b7ad8e76c110bf6060ae80a84",
-  "runs.json": "5522f9fd8253ae14bc3946171bbdced43d529e6526482c6cda2a0ede6884efbd"
+  "anchors.json": "e55da2c605a5910963c9d3a3b0f9c195341c236fb3ab5c50e49684e0a4d68c44",
+  "leaves.json": "15d3eb7564dcd08184151ac3f4716799e5797ac80da0883fc0ef320601395fcf",
+  "notaries.json": "c8c522d0973c50bcf36634e9cdb4d041637b3596560665cd1fef1ef0cc8dcfb2",
+  "roots.json": "d717fa15e3359feb764f217a55517b051ac5cb3bd94ea89a726fb38c9ad13be4",
+  "runs.json": "a73c216b47a54d70c4392a3d1aaf4e298b95e629b57c821b26f1cb293b351fec"
  },
  "status": "DOCS_DRIFT",
  "verifier_sha256": "92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256",
@@ -374,13 +374,19 @@
     "memo": "EXIT-ROOT-v1 3976 0c07f10dd804aa682e3524faeba49725f70463d3af986edb851e0850e6544849 2026-12-13 3830",
     "size": 3976,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 4123 7555b7d16d8dd6153428a6f781b507e39b099bc75a46d0f4c31b53f519558b9d 2026-12-14 3976",
+    "size": 4123,
+    "why": null
    }
   ],
-  "anchors_listed": 49,
-  "leaves": 3976,
+  "anchors_listed": 50,
+  "leaves": 4123,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 48,
+  "roots_checked": 49,
   "verified": true
  }
 }
