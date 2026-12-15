@@ -1,5 +1,12 @@
 # Public documentation changelog
 
+## 15 December 2026 · Service check and response headers
+
+- [docs/API.md](docs/API.md) (changed 15 December 2026) describes `GET /health`. It needs no key, takes no query string and
+  answers `{"status":"ok"}` while the API is answering.
+- The site and the API send `Strict-Transport-Security: max-age=31536000; includeSubDomains` (read on 15 December 2026).
+- [TODAY.md](TODAY.md) was checked again against the live service on 15 December 2026.
+
 ## 13 December 2026 · Ethereum contract reader update
 
 - The [offline reader](https://exit-protocol.io/verify/) now checks saved Ethereum contract answers in both /12 and /13.

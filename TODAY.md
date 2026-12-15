@@ -1,6 +1,6 @@
 # What you can use today
 
-Checked live on 13 December 2026 (UTC). Each line works now and has its link. Limits and
+Checked live on 15 December 2026 (UTC). Each line works now and has its link. Limits and
 boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Without a key
@@ -8,9 +8,9 @@ boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Chang
 - **Control Map**, https://exit-protocol.io/control-map/ : which addresses hold the control roles of 72 token deployments on
   Ethereum and Solana and the upgrade authority of 2 Solana programs (74 rows), each row at one finalized block or slot. The page is rebuilt every night after the daily anchor and
   its first line names the night it shows; "if a build fails, the page of the last good night stays" (live since 19 November 2026, as corrected on
-  21 November 2026; read on 13 December 2026, the page named the nightly read of 12 December 2026). What
+  21 November 2026; read on 15 December 2026, the page named the nightly read of 14 December 2026). What
   each nightly read found against the read before it is on the daily re-read page,
-  https://exit-protocol.io/control-map/daily/ (41 daily runs from 1 November 2026 to 12 December 2026, 2 changes recorded; the note on
+  https://exit-protocol.io/control-map/daily/ (43 daily runs from 1 November 2026 to 14 December 2026, 2 changes recorded; the note on
   those changes: [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md)). The 27 and 28 October 2026
   snapshot by holder address:
   https://exit-protocol.io/control-map/by-controller/ .
