@@ -86,6 +86,25 @@ Revoking stops the key at once and removes its alert receivers and alert data. I
 research records, watches or feedback early: they expire on their normal windows (24 hours for answer copies, 7 days for request
 details, record details, watch changes and feedback). Public log leaves are never removed (see below).
 
+## Service check (GET /health)
+
+`GET /health` tells you whether the API is answering. It needs no key and takes no query string.
+
+```sh
+curl --silent --show-error https://api.exit-protocol.io/health
+```
+
+| Status | Body | Meaning |
+|---|---|---|
+| `200` | `{"status":"ok"}` | The API root answered with HTTP 200. |
+| `503` | `{"status":"unavailable"}` | The gateway received a non-200 response from the API root. |
+
+Other gateway or connection errors may have a different body.
+A request with a query string, such as `/health?x=1`, is answered `404`.
+A `200` says nothing about chain freshness, watch coverage or alert delivery.
+The response is sent with `Cache-Control: no-store`.
+The same contract is in [openapi.json](https://api.exit-protocol.io/openapi.json) under `/health`.
+
 ## Live token authority research
 
 `GET /v0/research/solana/mint` accepts a Solana token **mint address**, a bearer key and an `X-EXIT-Request-Id`. It makes one finalized read of at most five read-only RPC calls. Three calls cover current mint/freeze and supported Token-2022 authority fields and the supported holder-account structures. Only when a holder is a multisig or program-owned does the read go one hop behind it: the kind of each signer account, and the owner program with its upgrade authority or the absence of one. Deeper paths are not investigated. It does not scan all wallet activity or infer who owns a private key.
