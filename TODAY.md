@@ -1,6 +1,6 @@
 # What you can use today
 
-Checked live on 15 December 2026 (UTC). Each line works now and has its link. Limits and
+Checked live on 17 December 2026 (UTC). Each line works now and has its link. Limits and
 boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Without a key
@@ -8,9 +8,9 @@ boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Chang
 - **Control Map**, https://exit-protocol.io/control-map/ : which addresses hold the control roles of 72 token deployments on
   Ethereum and Solana and the upgrade authority of 2 Solana programs (74 rows), each row at one finalized block or slot. The page is rebuilt every night after the daily anchor and
   its first line names the night it shows; "if a build fails, the page of the last good night stays" (live since 19 November 2026, as corrected on
-  21 November 2026; read on 15 December 2026, the page named the nightly read of 14 December 2026). What
+  21 November 2026; read on 17 December 2026, the page named the nightly read of 16 December 2026). What
   each nightly read found against the read before it is on the daily re-read page,
-  https://exit-protocol.io/control-map/daily/ (43 daily runs from 1 November 2026 to 14 December 2026, 2 changes recorded; the note on
+  https://exit-protocol.io/control-map/daily/ (45 daily runs from 1 November 2026 to 16 December 2026, 2 changes recorded; the note on
   those changes: [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md)). The 27 and 28 October 2026
   snapshot by holder address:
   https://exit-protocol.io/control-map/by-controller/ .
@@ -58,9 +58,15 @@ is used, requests that need a research attempt are refused and no new key is iss
   exit_verify need no key), see [AGENT-TOOLS.md](AGENT-TOOLS.md) and [docs/CONNECT-AN-AGENT.md](docs/CONNECT-AN-AGENT.md);
   package and hashes: https://exit-protocol.io/tools/ .
 
+## Watch pilot
+
+On 17 December, the Ethereum timelock and Solana USDG pilots both had an active receiver
+and a completed scheduled read. A completed read alone does not prove that an alert reached a person.
+Public watches still use on-request reads. See [the API guide](docs/API.md) for pilot limits.
+
 ## Not available today, and planned
 
-No paid API Pass (a private prototype), no continuous monitoring (watches are re-read on request; a limited receiver pilot is in
+No paid API Pass (a private prototype), no general continuous monitoring (watches are re-read on request; a limited receiver pilot is in
 [docs/API.md](docs/API.md)), no all-wallet tracing. Planned work, written as undated direction since 23 November 2026:
 [ROADMAP.md](ROADMAP.md) and
 https://exit-protocol.io/ROADMAP.html . Questions: [SUPPORT.md](SUPPORT.md).
