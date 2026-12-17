@@ -64,6 +64,18 @@ On 17 December, the Ethereum timelock and Solana USDG pilots both had an active 
 and a completed scheduled read. A completed read alone does not prove that an alert reached a person.
 Public watches still use on-request reads. See [the API guide](docs/API.md) for pilot limits.
 
+### What was checked on 17 December 2026
+
+These are operator observations. The links explain the interfaces and public evidence.
+Account records and receiver receipts stay private.
+
+| Pilot | Observed scope | Reference |
+| --- | --- | --- |
+| G1 · Scheduled reads | The Ethereum timelock pilot completed a scheduled read. The public watch endpoint still requires a request. | [Watch API](docs/API.md) |
+| S5 · Event intake | The Solana provider listed 64 addresses. An independent Ethereum check covered blocks 26,642,453 through 26,649,952 and found zero matching events. An empty interval cannot demonstrate webhook delivery. | [Control Map](https://exit-protocol.io/control-map/) |
+| S6 · Private delivery | Both receivers were active. The Solana USDG pilot's first complete read included [slot 482487642](https://explorer.solana.com/block/482487642). No human delivery time was measured from that read. | [Receiver interface](openapi.json) |
+| S7 · Coverage measurement | Ethereum cohort collection is running for measurement. Solana observations cover selected activity. Neither provides a public alert feed for every token. | [Coverage and release goals](ROADMAP.md) |
+
 ## Not available today, and planned
 
 No paid API Pass (a private prototype), no general continuous monitoring (watches are re-read on request; a limited receiver pilot is in
