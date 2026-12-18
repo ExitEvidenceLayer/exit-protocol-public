@@ -2,7 +2,7 @@
  "checks": {
   "anchor_within_26h": true,
   "log_verified": true,
-  "public_claims_match_live": false,
+  "public_claims_match_live": true,
   "run_outcome_ok": true,
   "run_within_26h": true
  },
@@ -20,7 +20,7 @@
    "reanchor_wording": true,
    "sitemap_not_behind_pages": true,
    "spec_version_matches": true,
-   "status_client_row_version": false
+   "status_client_row_version": true
   },
   "client_row": {
    "files_checked": true,
@@ -35,32 +35,27 @@
     "30"
    ],
    "row_tools": 30,
-   "version_in_row": "2026-11-19.reference-scope.1"
+   "version_in_row": "2026-12-13.authority-default.1"
   },
-  "mismatches": [
-   {
-    "check": "status_client_row_version",
-    "detail": "the client row says version 2026-11-19.reference-scope.1; the repository copy is 2026-12-13.authority-default.1"
-   }
-  ]
+  "mismatches": []
  },
- "commit": "af74fda41ba357df330bf00032b9dcfe0417a778",
+ "commit": "796024ad31cf99055bfeda7cd8b47938e234f99e",
  "format": "exit.log-sentinel/3",
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 6.14,
-  "block_time_utc": "2026-12-17T00:30:01+00:00",
+  "age_hours": 5.43,
+  "block_time_utc": "2026-12-18T00:30:02+00:00",
   "confirmed_on_chain": true,
-  "signature": "4842GJHQAugV1JCVkvuhoP7pZAf6diKhqofs2GPKoMCzBijYN1sVMw6RKvpboMR7qpZZMwS7FJpZQBPX3rRxiEYR",
-  "size": 4389
+  "signature": "2pe2esLxbchUXpZhUfRNaVKytb24jHNqDmpAHSBNJDe4aVyPBoJrvYezANXjZbed4Te7YiU8iRQ5PEihuBwBNrXq",
+  "size": 4600
  },
  "newest_run": {
-  "age_hours": 6.14,
-  "at": "2026-12-17T00:30:05.416890+00:00",
+  "age_hours": 5.43,
+  "at": "2026-12-18T00:30:05.768649+00:00",
   "outcome": "ANCHORED"
  },
- "ok": false,
+ "ok": true,
  "rpc": "https://api.mainnet-beta.solana.com",
  "rpc_attempts": [
   {
@@ -69,15 +64,15 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-17T06:38:33.769662+00:00",
+ "run_at": "2026-12-18T05:55:55.652690+00:00",
  "snapshot_sha256": {
-  "anchors.json": "9c88931661abcd58e2f8f0e9144a9571f15211aeccda64aec039d80b1e4aedfa",
-  "leaves.json": "cbb7a145a2ea2a9ad09c0b3d7a1508db91d29e0903c57946c3844377d1854fbf",
-  "notaries.json": "b4b51e4e8a0e940b96140338e5452224c4d20e7ca208db131eb5a7f9aa397bbd",
-  "roots.json": "185f4a946029b7a7351a20a2660a1f0734c59df14b63183025e685879ba9f18b",
-  "runs.json": "dd3f7ceacb483510ec462b017a73e48b9e0409de1e528a4ef514e6c82fa9dae3"
+  "anchors.json": "219fac84bb16ffdd9b1a673f00562b8ecf54693a7179f0f0c37954ee7fbaba51",
+  "leaves.json": "611f38be198ef637ae29331454ca3d17fc0310e72f6d76c4f8fc51d7d340505d",
+  "notaries.json": "242ae49662e0af11c2bb9f17a0244e98cba06bfeefe4243f4feebbc6fe8a475f",
+  "roots.json": "d7ce1c7b0f8c2e749d7b1bad8562949cc2668c5eb4c30efd82074a34845b513d",
+  "runs.json": "da854cb7a4a893e91a5f290f61c6b748258e6de7e1b1a4d4d4f797e2b838b31b"
  },
- "status": "DOCS_DRIFT",
+ "status": "OK",
  "verifier_sha256": "92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256",
  "verify": {
   "anchors_fetched": [
@@ -398,13 +393,19 @@
     "memo": "EXIT-ROOT-v1 4389 1d39655a94a332148821da8b56a8e052a4a8eb9fb83b431753b28db76c5026eb 2026-12-17 4303",
     "size": 4389,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 4600 137f2014c87fde776ee8b68ba3a66e416c24d4bf23ff9bc331a9e9e74d7121f0 2026-12-18 4389",
+    "size": 4600,
+    "why": null
    }
   ],
-  "anchors_listed": 53,
-  "leaves": 4389,
+  "anchors_listed": 54,
+  "leaves": 4600,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 52,
+  "roots_checked": 53,
   "verified": true
  }
 }
