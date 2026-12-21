@@ -44,15 +44,15 @@
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 5.17,
-  "block_time_utc": "2026-12-20T00:30:01+00:00",
+  "age_hours": 5.87,
+  "block_time_utc": "2026-12-21T00:30:01+00:00",
   "confirmed_on_chain": true,
-  "signature": "4qU5WpsKbbD6pSK3zUrbWdPvpLh6KZ8t4t7uPFuWeYgFuxeysYWMg1LAkvEwU4tcQDxFxZQwXcHAL8XzRMgVCJDE",
-  "size": 4894
+  "signature": "4ZSHnY4ogYrGXFVtphcYzcrZ3i1z78vksuV6Usx4KFuhJqpU29pnAYJZztjKuDaBR4vzTbTQi1AmcTMabtsmLViR",
+  "size": 5043
  },
  "newest_run": {
-  "age_hours": 5.17,
-  "at": "2026-12-20T00:30:05.547362+00:00",
+  "age_hours": 5.87,
+  "at": "2026-12-21T00:30:05.635056+00:00",
   "outcome": "ANCHORED"
  },
  "ok": true,
@@ -64,13 +64,13 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-20T05:40:17.385279+00:00",
+ "run_at": "2026-12-21T06:22:15.146847+00:00",
  "snapshot_sha256": {
-  "anchors.json": "2161fc547b7bfb034c86b1f98c144b3a5ada51561d2823e3c5682d9c221aa9e2",
-  "leaves.json": "f558308abf43ef33a67218ce4e954a8d0197b19af30ff28f100d166166072bb9",
-  "notaries.json": "84d99fc2bcd979061e315a0d1ee6983cbada8aa6c43c55c5535911677985a938",
-  "roots.json": "eaae4441e64cc12a63e9140862efb4707913fc3f1bb1f2fc5612dfcf207c2833",
-  "runs.json": "5d32b78e589f20b550066e6b8f899a4faa669822aa51b5804e5a328cb5ef5fc7"
+  "anchors.json": "9cd7a8f68986daf1938c97b50ee45ff19ae0e1d06718bf9e66858e6660b09b0a",
+  "leaves.json": "dc52556807c6e50aecab3d6ec8314160e380d9ba0ff4cbba28b17b525dd54b56",
+  "notaries.json": "092d3cab497988ce9004f9dbcddc2eae29a3d3bb3e121be4b779d85c319005d8",
+  "roots.json": "b4770d4bbbffdf50b693a734a98ece080fe97bced810341d0f01a7e496f7cd4f",
+  "runs.json": "8735ffcf8512f908a8cbd8ee5707f7ad2f4d25577f48da2d049c981db6348948"
  },
  "status": "OK",
  "verifier_sha256": "92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256",
@@ -411,13 +411,19 @@
     "memo": "EXIT-ROOT-v1 4894 1b2032768fe5c6f9af15d546ef187f8d3883110c12d18f8f922d38107c89843d 2026-12-20 4748",
     "size": 4894,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 5043 f77ed258eb76a1880248217e368571f0ed73a1c3991e5bafbe92fe760b463551 2026-12-21 4894",
+    "size": 5043,
+    "why": null
    }
   ],
-  "anchors_listed": 56,
-  "leaves": 4894,
+  "anchors_listed": 57,
+  "leaves": 5043,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 55,
+  "roots_checked": 56,
   "verified": true
  }
 }
