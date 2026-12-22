@@ -2,20 +2,20 @@
  "checks": {
   "anchor_within_26h": true,
   "log_verified": true,
-  "public_claims_match_live": true,
+  "public_claims_match_live": false,
   "run_outcome_ok": true,
   "run_within_26h": true
  },
  "claims": {
   "api_description": {
-   "live": "2026-12-13.authority-default.1",
+   "live": "2026-12-13.authority-default.1.launch-preview.1",
    "repository": "2026-12-13.authority-default.1"
   },
   "checks": {
-   "api_description_version": true,
+   "api_description_version": false,
    "api_md_schema_ids": true,
    "free_period_wording": true,
-   "live_rows_match_flags": true,
+   "live_rows_match_flags": false,
    "readme_hash_table": true,
    "reanchor_wording": true,
    "sitemap_not_behind_pages": true,
@@ -37,25 +37,34 @@
    "row_tools": 30,
    "version_in_row": "2026-12-13.authority-default.1"
   },
-  "mismatches": []
+  "mismatches": [
+   {
+    "check": "api_description_version",
+    "detail": "repository 2026-12-13.authority-default.1, live 2026-12-13.authority-default.1.launch-preview.1"
+   },
+   {
+    "check": "live_rows_match_flags",
+    "detail": "live flag live_launch_facts true but no STATUS row documents it"
+   }
+  ]
  },
  "commit": "796024ad31cf99055bfeda7cd8b47938e234f99e",
  "format": "exit.log-sentinel/3",
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 5.87,
-  "block_time_utc": "2026-12-21T00:30:01+00:00",
+  "age_hours": 6.55,
+  "block_time_utc": "2026-12-22T00:30:01+00:00",
   "confirmed_on_chain": true,
-  "signature": "4ZSHnY4ogYrGXFVtphcYzcrZ3i1z78vksuV6Usx4KFuhJqpU29pnAYJZztjKuDaBR4vzTbTQi1AmcTMabtsmLViR",
-  "size": 5043
+  "signature": "mGddMQWzTjJ5pCtRF2mh27Wssf8iwtkwWcRMpQbtNU6tcWmoesuJNx3gX7Ur8sntutiLAUqRGf6gCQcZenWGES5",
+  "size": 5190
  },
  "newest_run": {
-  "age_hours": 5.87,
-  "at": "2026-12-21T00:30:05.635056+00:00",
+  "age_hours": 6.55,
+  "at": "2026-12-22T00:30:05.600884+00:00",
   "outcome": "ANCHORED"
  },
- "ok": true,
+ "ok": false,
  "rpc": "https://api.mainnet-beta.solana.com",
  "rpc_attempts": [
   {
@@ -64,15 +73,15 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-21T06:22:15.146847+00:00",
+ "run_at": "2026-12-22T07:03:02.702759+00:00",
  "snapshot_sha256": {
-  "anchors.json": "9cd7a8f68986daf1938c97b50ee45ff19ae0e1d06718bf9e66858e6660b09b0a",
-  "leaves.json": "dc52556807c6e50aecab3d6ec8314160e380d9ba0ff4cbba28b17b525dd54b56",
-  "notaries.json": "092d3cab497988ce9004f9dbcddc2eae29a3d3bb3e121be4b779d85c319005d8",
-  "roots.json": "b4770d4bbbffdf50b693a734a98ece080fe97bced810341d0f01a7e496f7cd4f",
-  "runs.json": "8735ffcf8512f908a8cbd8ee5707f7ad2f4d25577f48da2d049c981db6348948"
+  "anchors.json": "8405d4cd264e34ef496d8738d56f8e294a1720ab9a620c0e764341a9ab540453",
+  "leaves.json": "015fb798079749cd8e22fe485796a6435a5268e7131d04f5e9055b9ebd7c6811",
+  "notaries.json": "f7c9fb999e18522b255f742512b3feb1e5e8fb2577e28ffae2e4c1c36486c0a3",
+  "roots.json": "7e858aac021c4f0a29075be323a3819ef76ffdcbd1b1d1b7bd230c63f0bea92d",
+  "runs.json": "5486e657264661e77f7a5cc9ffdbd898df151ef2b44cdeb807eb5882a3b9a861"
  },
- "status": "OK",
+ "status": "DOCS_DRIFT",
  "verifier_sha256": "92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256",
  "verify": {
   "anchors_fetched": [
@@ -417,13 +426,19 @@
     "memo": "EXIT-ROOT-v1 5043 f77ed258eb76a1880248217e368571f0ed73a1c3991e5bafbe92fe760b463551 2026-12-21 4894",
     "size": 5043,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 5190 e7692ede25789aa29af3d3b0047641452d0835fc5e52cc055b97508ec00b796e 2026-12-22 5043",
+    "size": 5190,
+    "why": null
    }
   ],
-  "anchors_listed": 57,
-  "leaves": 5043,
+  "anchors_listed": 58,
+  "leaves": 5190,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 56,
+  "roots_checked": 57,
   "verified": true
  }
 }
