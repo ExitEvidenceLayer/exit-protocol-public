@@ -9,19 +9,19 @@ On 13 November 2026 the file check of section 1 and the terminal test of section
 
 ## 1. Download and check the files
 
-The tools are published at https://exit-protocol.io/tools/. Release `2026-11-13.2` is in the archive `exit-agent-tools-20261113.zip`; [RELEASE.json](https://exit-protocol.io/tools/RELEASE.json) names the current release and lists its archive's SHA-256. If RELEASE.json names a newer release, use the archive name it lists in the commands below. Added 21 November 2026: RELEASE.json now names release `2026-11-18.2` in the archive `exit-agent-tools-20261118.zip`, and since 21 November 2026 the commands below use that archive. Checked on 21 November 2026 with that archive, on Python 3.12.14: the file check prints `OK` for each of 13 files, the terminal test of section 2 prints `30`, and `initialize` answers server version 1.3.2. The table in the README lists the hashes of that release; the files of the 13 November archive do not match that table. Added 23 December 2026: RELEASE.json now names release `2026-12-17.1` in the archive `exit-agent-tools-20261217.zip`, and the commands below use that archive; its file check prints `OK` for each of 13 files, and the README table lists the hashes of that release. The 13 November archive stays available with its original bytes; the checks of 11 and 13 November 2026 on this page were made with the earlier files. The tools are written for Python 3.10 or later, tested on 3.12, and need no package installation.
+The tools are published at https://exit-protocol.io/tools/. Release `2026-11-13.2` is in the archive `exit-agent-tools-20261113.zip`; [RELEASE.json](https://exit-protocol.io/tools/RELEASE.json) names the current release and lists its archive's SHA-256. If RELEASE.json names a newer release, use the archive name it lists in the commands below. Added 21 November 2026: RELEASE.json now names release `2026-11-18.2` in the archive `exit-agent-tools-20261118.zip`, and since 21 November 2026 the commands below use that archive. Checked on 21 November 2026 with that archive, on Python 3.12.14: the file check prints `OK` for each of 13 files, the terminal test of section 2 prints `30`, and `initialize` answers server version 1.3.2. The table in the README lists the hashes of that release; the files of the 13 November archive do not match that table. Added 23 December 2026: RELEASE.json now names release `2026-12-17.1` in the archive `exit-agent-tools-20261217.zip`; its file check prints `OK` for each of 13 files. Added 23 December 2026: RELEASE.json now names release `2026-12-23.1` in the archive `exit-agent-tools-20261223.zip`, and the commands below use that archive. Checked that day with that archive: the file check prints `OK` for each of 13 files, the terminal test of section 2 prints `31`, and `initialize` answers server version 1.4.0. The README table lists the hashes of that release. The 13 November archive stays available with its original bytes; the checks of 11 and 13 November 2026 on this page were made with the earlier files. The tools are written for Python 3.10 or later, tested on 3.12, and need no package installation.
 
 On macOS or Linux:
 
 ```sh
 mkdir exit-agent-tools && cd exit-agent-tools
-curl -O https://exit-protocol.io/tools/exit-agent-tools-20261217.zip
-shasum -a 256 exit-agent-tools-20261217.zip
-unzip exit-agent-tools-20261217.zip
+curl -O https://exit-protocol.io/tools/exit-agent-tools-20261223.zip
+shasum -a 256 exit-agent-tools-20261223.zip
+unzip exit-agent-tools-20261223.zip
 shasum -a 256 -c SHA256SUMS
 ```
 
-The archive's hash must equal its entry in RELEASE.json, and the last command must print `OK` for each of the 13 files. On Linux without `shasum`, use `sha256sum` instead: `sha256sum exit-agent-tools-20261217.zip` and `sha256sum -c SHA256SUMS`. On Windows, extract the archive and compare `Get-FileHash -Algorithm SHA256 exit_client.py, exit_mcp.py, exit_evidence.py` with the table in [the README](../README.md#verify-the-client-files).
+The archive's hash must equal its entry in RELEASE.json, and the last command must print `OK` for each of the 13 files. On Linux without `shasum`, use `sha256sum` instead: `sha256sum exit-agent-tools-20261223.zip` and `sha256sum -c SHA256SUMS`. On Windows, extract the archive and compare `Get-FileHash -Algorithm SHA256 exit_client.py, exit_mcp.py, exit_evidence.py` with the table in [the README](../README.md#verify-the-client-files).
 
 Keep these files together. The three public log tools need `exit_evidence.py` and `tools/exit_log_verify.py`, and `exit_evidence.py` pins the SHA-256 of `tools/exit_log_verify.py` and refuses any other copy.
 
@@ -42,7 +42,7 @@ python3 --version
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 -B exit_mcp.py | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["result"]["tools"]))'
 ```
 
-The first command should show Python 3.10 or later. On macOS, `/usr/bin/python3` can be older than 3.10; then use a newer Python. The second command sends one `tools/list` request and prints `30`, the number of tools. These two lines were not run on Windows for this page.
+The first command should show Python 3.10 or later. On macOS, `/usr/bin/python3` can be older than 3.10; then use a newer Python. The second command sends one `tools/list` request and prints `31`, the number of tools (30 up to server 1.3.2). These two lines were not run on Windows for this page.
 
 Then note two absolute paths for the client settings: the Python you used (`which python3` on macOS or Linux, `where python` on Windows) and the full path of `exit_mcp.py` (`pwd` on macOS or Linux, or `cd` in the Windows Command Prompt, prints its folder).
 
@@ -50,7 +50,7 @@ Then note two absolute paths for the client settings: the Python you used (`whic
 
 Research tools need an EXIT access key in `EXIT_API_KEY`. A person gets it in a browser at https://api.exit-protocol.io (**Get free access**); account actions stay in the browser. The key is private: do not share it, and never put it in a chat, a prompt, a screenshot, an issue or a file you commit or publish.
 
-`exit_service_status` and the three public log tools need no key. Without a key, the other tools refuse a valid call with `EXIT refused or failed: 0 EXIT_API_KEY is missing or not an EXIT access key`; here status 0 means EXIT refused the call before sending your key or question. `exit_contract_controls`, `exit_research_records`, `exit_research_record`, `exit_research_record_check`, `exit_watch_list`, `exit_watch_add`, `exit_watch_check` and `exit_watch_stop` first read the public status route, so without a network they answer `EXIT refused or failed: URLError` instead. Their answer can also come from that status read, for example when the service reports the feature as not enabled.
+`exit_service_status` and the three public log tools need no key. Without a key, the other tools refuse a valid call with `EXIT refused or failed: 0 EXIT_API_KEY is missing or not an EXIT access key`; here status 0 means EXIT refused the call before sending your key or question. `exit_contract_controls`, `exit_research_records`, `exit_research_record`, `exit_research_record_check`, `exit_watch_list`, `exit_watch_add`, `exit_watch_check` and `exit_watch_stop` first read the public status route, so without a network they answer `EXIT refused or failed: 0 SERVICE_NOT_REACHED` instead (`URLError` up to server 1.3.2). Their answer can also come from that status read, for example when the service reports the feature as not enabled.
 
 ## 4. Claude Desktop
 
@@ -130,8 +130,8 @@ The server answered with one line for each request that has an `id`; the notific
 {"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": "{\"scope\": \"published_log_consistency_only\", \"consistency_ok\": true, \"anchor_verified\": false, \"leaves\": 1051, \"roots\": […], \"anchors_listed\": […], \"log_url\": \"https://api.exit-protocol.io/v0/log/\", \"requests\": 4, \"does_not_prove\": [\"that the chain state described by the evidence is true: check the evidence at its own slot or block\", …], \"note\": \"Published roots match these leaves and consistency paths. Chain transactions were not fetched.\"}"}], "isError": false}}
 ```
 
-- `initialize`: the server is `exit-research` 1.3.1 and answers protocol version `2025-06-18` (added 21 November 2026: this is the record of 11 November 2026; release `2026-11-18.2` answers 1.3.2).
-- `tools/list` returned 30 tools: `exit_mint_controls`, `exit_contract_controls`, `exit_control_state`, `exit_control_as_of`, `exit_control_change`, `exit_research_records`, `exit_research_record`, `exit_research_record_check`, `exit_watch_list`, `exit_watch_add`, `exit_watch_check`, `exit_watch_stop`, `exit_freeze_status`, `exit_governance`, `exit_governance_proposals`, `exit_layerzero_path`, `exit_layerzero_peer`, `exit_research_graph`, `exit_compare_answers`, `exit_evidence_view`, `exit_log_binding`, `exit_watch_add_contract`, `exit_webhooks`, `exit_webhook_delete`, `exit_freshness`, `exit_usage`, `exit_service_status`, `exit_history`, `exit_cite`, `exit_verify`.
+- `initialize`: the server is `exit-research` 1.3.1 and answers protocol version `2025-06-18` (added 21 November 2026: this is the record of 11 November 2026; release `2026-11-18.2` answers 1.3.2, release `2026-12-23.1` answers 1.4.0).
+- `tools/list` returned 30 tools (server 1.4.0 adds `exit_launch_facts`): `exit_mint_controls`, `exit_contract_controls`, `exit_control_state`, `exit_control_as_of`, `exit_control_change`, `exit_research_records`, `exit_research_record`, `exit_research_record_check`, `exit_watch_list`, `exit_watch_add`, `exit_watch_check`, `exit_watch_stop`, `exit_freeze_status`, `exit_governance`, `exit_governance_proposals`, `exit_layerzero_path`, `exit_layerzero_peer`, `exit_research_graph`, `exit_compare_answers`, `exit_evidence_view`, `exit_log_binding`, `exit_watch_add_contract`, `exit_webhooks`, `exit_webhook_delete`, `exit_freshness`, `exit_usage`, `exit_service_status`, `exit_history`, `exit_cite`, `exit_verify`.
 - `exit_history` checked the public log's published roots and append consistency and listed its anchors: `consistency_ok` true, 1051 leaves (tree size 1051), 16 roots, 17 listed anchors, 4 requests to `api.exit-protocol.io`. It fetched no chain transaction, so `anchor_verified` is false; `exit_verify` is the tool that fetches the Solana anchor. The reply also lists what the check does not prove, such as that the chain state described by the evidence is true, or that nothing was left out of the log.
 
 The newest anchor in that reply, as the log lists it (decoded from the `text` field and indented here):
@@ -221,7 +221,7 @@ Excerpt, indented here; `…` marks cut lines:
 }
 ```
 
-The cut parts include `artifacts`: the 3 raw replies of the public Solana RPC node, each with its SHA-256, to which the `evidence_refs` point.
+The cut parts include `artifacts`: the 3 raw replies of the public Solana RPC node, each with its SHA-256, to which the `evidence_refs` point. Since server 1.4.0 an answer through MCP names their number and size instead; `include_artifacts` true returns them.
 
 ## 8. Limits
 
@@ -248,7 +248,9 @@ Free early access: no payment, no wallet and no automatic paid conversion; answe
 |---|---|
 | `exit-research` does not appear | The file is valid JSON and both paths are absolute; quit and reopen the app completely; read the logs named above. |
 | `EXIT refused or failed: 0 EXIT_API_KEY is missing or not an EXIT access key` | The key is missing from `env` (in Cursor: `EXIT_API_KEY` is not available to Cursor) or incomplete. Your key and question were not sent. |
+| `EXIT refused or failed: -1 REPLY_NOT_RECEIVED` with a request id | The reply did not arrive in time; the read may have finished. Ask again with the same arguments and that `request_id`: the service counts one id once and returns the finished answer. |
+| `EXIT refused or failed: 409 REQUEST_PENDING` | The read with this request id is still running. Wait some seconds and ask again with the same `request_id`. |
 | A public log tool answers `PUBLIC_FETCH_UNAVAILABLE_NO_RETRY` | The three public log tools connect directly to `api.exit-protocol.io` (`exit_verify` also to `solana-rpc.publicnode.com`). They ignore proxy settings, so a network that allows only a proxy blocks them. They do not retry. |
-| The app cannot start a session with the server | The server uses MCP's `initialize` handshake, protocol versions 2025-06-18, 2025-03-26 and 2024-11-05. The current MCP version is 2026-07-28. Its specification says that a client supporting both kinds falls back to `initialize` and works, and that a client supporting only the newer kind fails. |
+| The app cannot start a session with the server | Check the server version: since 1.4.0 the server speaks the current MCP version 2026-07-28 (`server/discover`, no handshake) and the `initialize` handshake of 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05. Up to 1.3.2 it knew only the handshake, up to 2025-06-18, and an app that supports only the newer kind could not use it: install the current tools release. |
 
 More: [AGENT-TOOLS.md](../AGENT-TOOLS.md) (tools and scope), [API quick start](API.md), [tools release](https://exit-protocol.io/tools/).
