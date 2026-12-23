@@ -126,7 +126,7 @@ class AgentRecords(unittest.TestCase):
         self.assertIn(RID, out["result"]["content"][0]["text"])
         self.assertNotIn(KEY, json.dumps(out))
         bad = m.handle(self.client, {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "exit_watch_stop", "arguments": {}}})
-        self.assertIn("error", bad)
+        self.assertEqual(bad["result"], {"content": [{"type": "text", "text": "EXIT was not asked: watch_id is missing"}], "isError": True})
 
     def test_mcp_each_new_tool_reaches_its_route(self):
         plan = [("exit_research_records", {}, ("GET", "/v0/research/records")), ("exit_research_record", {"record_id": RID}, ("GET", "/v0/research/record")),

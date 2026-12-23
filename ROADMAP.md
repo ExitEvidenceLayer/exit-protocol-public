@@ -119,9 +119,8 @@ October, were not part of it. Since 27 October a limited
 radar pilot reads pending-authority scopes once an hour for watches that have an owned webhook
 receiver (one watch service-wide; EXIT's own test used that slot from 28 October, and on 11 November 2026 the slot was free); it is not continuous
 monitoring, and pull checks remain the general monitoring scope. The script client
-and MCP wrapper (server 1.3.2 in this repository since 21 November 2026, the files of tools release 2026-11-18.2, corrected
-21 November 2026; server 1.3.1 from 10 November 01:04 UTC, hub
-commit 84ed9680) cover the research routes of API version 2026-11-16.1 (the same routes as 2026-11-04.1) except
+and MCP wrapper (server 1.4.0 in this repository since 23 December 2026, the files of tools release 2026-12-23.1; server 1.3.2 from
+21 November 2026) cover the research routes except
 receiver registration; the account routes under
 /early-access/ (challenge, enrollment, rotation, revocation, feedback), /v0/subjects,
 /v0/corroboration and /v0/contract are not wrapped (AGENT-TOOLS.md lists the wrapped

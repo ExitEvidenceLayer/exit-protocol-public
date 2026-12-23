@@ -99,8 +99,8 @@ files published here.
 
 | File | SHA-256 |
 |---|---|
-| `exit_client.py` | `21ea0dfaf72410a966b26244b8f5261bd926eefd10f172af513d36e0bc8f2fba` |
-| `exit_mcp.py` | `a7b7d49e9b8411801adfb15d2eb31440858ea5526fe23e55e70382311e9ca9f0` |
+| `exit_client.py` | `9702e215f5d1ceeac612b861a15e5dfdbb5b730357a0baa7823ef826efeee867` |
+| `exit_mcp.py` | `4d36bf03ab00631ada699967803a4271f4e229ea6ad5eebd0fbf7aa660f51a49` |
 | `exit_evidence.py` | `12af521fb18f69eae55cbc6f937c83049e101c5ca5affe2de4f3c7c2958165d5` |
 
 On macOS or Linux, `shasum -a 256 exit_client.py exit_mcp.py exit_evidence.py` must print these values; on Windows PowerShell,
@@ -114,6 +114,8 @@ held the files of release 2026-11-13.2, so a file downloaded from the site did n
 Corrected 23 December 2026: exit_evidence.py and tools/exit_log_verify.py are now the files of tools release 2026-12-17.1; exit_client.py and
 exit_mcp.py did not change in it. From 17 December 2026 until this correction this repository held the two files of release 2026-12-12.1, so
 the verifier downloaded from the site did not match the value above.
+23 December 2026: exit_client.py and exit_mcp.py are the files of tools release 2026-12-23.1 (archive exit-agent-tools-20261223.zip); exit_evidence.py and
+tools/exit_log_verify.py did not change in it.
 
 ## Project record
 

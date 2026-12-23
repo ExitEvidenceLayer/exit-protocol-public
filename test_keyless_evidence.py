@@ -228,7 +228,7 @@ class EvidenceTests(unittest.TestCase):
             with patch.object(e, 'EvidenceClient') as client:
                 out = m.handle(Mock(), {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call',
                                 'params': {'name': 'exit_cite', 'arguments': args}})
-                self.assertIn('error', out); client.assert_not_called()
+                self.assertTrue(out['result']['isError']); client.assert_not_called()
 
 
 class TransportTests(unittest.TestCase):

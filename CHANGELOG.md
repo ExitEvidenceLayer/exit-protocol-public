@@ -1,5 +1,22 @@
 # Public documentation changelog
 
+## 23 December 2026 · Agent tools 1.4.0: slow answers, log binding, shorter replies, launch facts as a tool
+
+- [exit_client.py](exit_client.py) (SHA-256 9702e215f5d1ceeac612b861a15e5dfdbb5b730357a0baa7823ef826efeee867) and
+  [exit_mcp.py](exit_mcp.py) (SHA-256 4d36bf03ab00631ada699967803a4271f4e229ea6ad5eebd0fbf7aa660f51a49) are the files of tools release
+  2026-12-23.1 at https://exit-protocol.io/tools/ .
+- Correction of a fault up to 1.3.2: when an answer took longer than the client waited, the caller saw only `timeout`; the attempt was counted and the
+  answer was not shown. The error now names the request id, and the same id returns the finished answer without a second attempt.
+- Correction of a fault up to 1.3.2: `exit_log_binding` could only answer `NOT_REQUESTED`, because the wrapper had no way to ask for a binding.
+  `bind_to_log` asks for one.
+- The MCP server leaves the raw provider replies out of an answer and names their number and size; `include_artifacts` returns them.
+- The MCP server speaks the current protocol version 2026-07-28 and the older handshake versions; up to 1.3.2 an application that supports only the
+  current version could not use it. A wrong argument is named in a tool error the model can read. Tool calls run side by side, and each tool says
+  whether it only reads, spends an attempt, changes the account or deletes something.
+- New tool: `exit_launch_facts` (31 in all). Correction: [docs/API.md](docs/API.md) and [STATUS.md](STATUS.md) said that the client covers every research
+  route except receiver registration; from 22 December 2026 until this release it did not cover the launch route. [AGENT-TOOLS.md](AGENT-TOOLS.md) and
+  [docs/CONNECT-AN-AGENT.md](docs/CONNECT-AN-AGENT.md) describe the change.
+
 ## 23 December 2026 · Whole answers of the research API
 
 - New folder [answers/](answers/README.md): five complete answers read on 23 December 2026 (USDC on Solana, one SPL Governance account and its proposals,

@@ -58,7 +58,7 @@ is used, requests that need a research attempt are refused and no new key is iss
   evidence read on 1 August 2026, not a current read; a holder may have changed since (the PYUSD mint authority has). For
   the current authorities of the USDC or PYUSD mint use `GET /v0/research/solana/mint`; no route of this service reads the
   Pump program's upgrade authority directly.
-- Scripts and agents: `exit_client.py` and the stdio MCP server `exit_mcp.py` (30 tools; exit_history, exit_cite and
+- Scripts and agents: `exit_client.py` and the stdio MCP server `exit_mcp.py` (31 tools; exit_history, exit_cite and
   exit_verify need no key), see [AGENT-TOOLS.md](AGENT-TOOLS.md) and [docs/CONNECT-AN-AGENT.md](docs/CONNECT-AN-AGENT.md);
   package and hashes: https://exit-protocol.io/tools/ .
 
