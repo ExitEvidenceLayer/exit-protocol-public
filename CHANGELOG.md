@@ -1,5 +1,20 @@
 # Public documentation changelog
 
+## 23 December 2026 (evening) · Offline reader for Ethereum answers renewed, and an outage of the short view
+
+- Correction of a fault in `exit-proof-58b2c5df.pyz`, the offline reader offered at https://exit-protocol.io/verify/ since 13 December 2026. It refused
+  Ethereum answers given since 22 December 2026, 04:38 UTC, with `REPLAY_FAILED`. An answer names the reader that made it. The service changed that
+  reader twice on 22 December (04:38 and 13:38 UTC), and the offline file held only the older one. The fault was in that file, not in the answers.
+- `exit-proof-e6b195ad.pyz` (SHA-256 e6b195ad12982171b7c6d9a068ffc6caefa2ce9bdaf8d1077ce4d2bd08683ae0) holds the readers in service since
+  10 December 2026. The code that replays an answer is the same as before. An answer of any other reader now ends with `READER_NOT_INCLUDED` and a hint.
+  The two earlier files stay at their addresses.
+- [docs/API.md](docs/API.md) names the new file, its digest and the commands.
+- [STATUS.md](STATUS.md): the row of the Ethereum contract reader gave at most 26 read-only calls, the limit until schema /5. The limit of today's
+  answer is 103 calls within 60 seconds. The row now also names the schemas in use, /12 and /13.
+- An outage that was not recorded here: from 22 December 2026, 04:38 UTC, to 23 December 2026, 10:24 UTC, `GET /v0/research/ethereum/contract` answered
+  503 `VIEW_SOURCE_UNAVAILABLE` for `view=compact` and `view=evidence`, and for stETH and SKY without a view. A release of ours caused it. These
+  refusals charged nothing. Other contracts were answered.
+
 ## 23 December 2026 (later) · Evidence log sentinel: the second provider is tried, and a failed run leaves a result
 
 - Correction of a fault in `.github/workflows/log-sentinel.yml` since its version of 3 November 2026. When the verifier failed at the first Solana
