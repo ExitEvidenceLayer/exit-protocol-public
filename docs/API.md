@@ -17,6 +17,8 @@ inspect freshness, read evidence-linked answers and see usage. Do not enter secr
 
 ## 2. Integrate the API
 
+Whole answers to look at first, with an offline check: [answers/](../answers/README.md).
+
 The following uses a private shell variable. Do not use `set -x`, print the key,
 put it in a URL, or include it in screenshots and reports. Requires curl and Python 3.
 Reading the notices and running enrollment expresses the two indicated consents.
