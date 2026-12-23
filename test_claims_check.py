@@ -404,5 +404,18 @@ class ThisCheckoutApiMd(unittest.TestCase):
         self.assertGreaterEqual(len(r['rows']), 1)
 
 
+
+class ClientRowVersion(unittest.TestCase):
+    def test_whole_version_name_is_read(self):
+        for v in ('2026-11-16.1', '2026-11-19.reference-scope.1', '2026-12-13.authority-default.1.launch-preview.1'):
+            for tail in ('.', ', checked on 23 December 2026', '. It lists 33 paths'):
+                self.assertEqual(cc.ROW_VERSION.search('matches the live description, version ' + v + tail).group(1), v)
+
+    def test_status_row_names_the_repository_copy(self):
+        cell = [l for l in (HERE / 'STATUS.md').read_text(encoding='utf-8').splitlines() if 'script/agent client' in l.lower()]
+        self.assertEqual(len(cell), 1)
+        self.assertEqual(cc.ROW_VERSION.search(cell[0]).group(1), json.loads((HERE / 'openapi.json').read_text(encoding='utf-8'))['info']['version'])
+
+
 if __name__ == '__main__':
     unittest.main()

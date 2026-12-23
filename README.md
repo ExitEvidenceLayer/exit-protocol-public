@@ -101,16 +101,19 @@ files published here.
 |---|---|
 | `exit_client.py` | `21ea0dfaf72410a966b26244b8f5261bd926eefd10f172af513d36e0bc8f2fba` |
 | `exit_mcp.py` | `a7b7d49e9b8411801adfb15d2eb31440858ea5526fe23e55e70382311e9ca9f0` |
-| `exit_evidence.py` | `abf918271c1029dfa62b4357b6b0e4cadff5ad8636b0a3e173c5ba14e6974cad` |
+| `exit_evidence.py` | `12af521fb18f69eae55cbc6f937c83049e101c5ca5affe2de4f3c7c2958165d5` |
 
 On macOS or Linux, `shasum -a 256 exit_client.py exit_mcp.py exit_evidence.py` must print these values; on Windows PowerShell,
 `Get-FileHash -Algorithm SHA256 exit_client.py, exit_mcp.py, exit_evidence.py`. A copy with any other value is not the published file.
-exit_evidence.py pins the SHA-256 of `tools/exit_log_verify.py` (`92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256`)
+exit_evidence.py pins the SHA-256 of `tools/exit_log_verify.py` (`e994f57c77fa5cd4e85115cb2215f19fbbce61fe3033983a04630402ce547644`)
 and refuses to use any other copy, so checking exit_evidence.py also covers the verifier. These values are to change in the same
 commit as the files; the commits of 2 and 10 November (caff9534, f16e1d49, 84ed9680) did not update them (corrected 10 November). Corrected 21 November 2026: the table and
 the four tool files in this repository (exit_client.py, exit_mcp.py, exit_evidence.py, tools/exit_log_verify.py) are those of tools release 2026-11-18.2 (https://exit-protocol.io/tools/ , dated 18 November 2026
 there; archive exit-agent-tools-20261118.zip). From 18 November 2026 until the commits of 21 November 2026 this repository still
 held the files of release 2026-11-13.2, so a file downloaded from the site did not match this table.
+Corrected 23 December 2026: exit_evidence.py and tools/exit_log_verify.py are now the files of tools release 2026-12-17.1; exit_client.py and
+exit_mcp.py did not change in it. From 17 December 2026 until this correction this repository held the two files of release 2026-12-12.1, so
+the verifier downloaded from the site did not match the value above.
 
 ## Project record
 

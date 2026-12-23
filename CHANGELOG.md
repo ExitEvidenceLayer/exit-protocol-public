@@ -1,5 +1,21 @@
 # Public documentation changelog
 
+## 23 December 2026 · Launch facts of a pump.fun mint; correction of the verifier files
+
+- `GET /v0/research/solana/launch` is live since 22 December 2026. [docs/API.md](docs/API.md) has a new section with the request, the limits and
+  the refusals; [TODAY.md](TODAY.md) and [STATUS.md](STATUS.md) name the route.
+- [openapi.json](openapi.json) is the live API description as read on 23 December 2026: version 2026-12-13.authority-default.1.launch-preview.1,
+  33 paths, one more than the copy before. SHA-256 9e67ab3079a96be6dea0b969d205c0e0c6e6476190b46592f063c01b70fd744a.
+- [TODAY.md](TODAY.md) was checked again against the live service on 23 December 2026. The daily re-read page counts 4 changes; the two after
+  20 November 2026 are changes of the mint authority of USDY on Solana, in the daily reads of 15 and 17 December 2026.
+- Correction: [exit_evidence.py](exit_evidence.py) and [tools/exit_log_verify.py](tools/exit_log_verify.py) are now the files of tools release
+  2026-12-17.1 at https://exit-protocol.io/tools/ . The site has served that release since 17 December 2026; this repository still held the files of
+  release 2026-12-12.1, so the check that TODAY.md describes (verifier against the value in [README.md](README.md)) failed from that day until
+  this commit. The release asks the Solana provider for transactions up to version 1. The README values and the archive name in
+  [docs/CONNECT-AN-AGENT.md](docs/CONNECT-AN-AGENT.md) change in the same commit.
+- [tools/claims_check.py](tools/claims_check.py) knows the launch facts row of STATUS.md and reads a version name with more than one suffix, such as
+  the one above; [test_claims_check.py](test_claims_check.py) has two more tests for this.
+
 ## 15 December 2026 · Service check and response headers
 
 - [docs/API.md](docs/API.md) (changed 15 December 2026) describes `GET /health`. It needs no key, takes no query string and

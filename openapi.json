@@ -626,9 +626,9 @@
     }
   },
   "info": {
-    "description": "Evidence-bound answers about who can control a token: sources, event time and knowledge time, and limits are kept. The initial 30-day free period is followed by the same quota-limited free service: no payment, no wallet, no automatic paid plan. Existing keys, daily quotas and lifetime capacity limits carry over without a reset; no fixed end date is set. A reduction of the offer or an announced end of free access requires at least 30 days' notice. The service-wide lifetime totals of research attempts and of keys (GET /v0/early-access, service_capacity.lifetime) are never reset: once the attempt total is used, requests that need a research attempt are refused and no new key is issued; daily limits still reset at 00:00 UTC. Get a key in a browser at https://api.exit-protocol.io; keep it private. Daily limits per key apply; unsupported or unresolved questions are never presented as completed answers. Not a safety verdict, price prediction or identification of people. Refusals answer JSON {error} and charge 0 credits. A malformed JSON request body (JSON_REFUSED) or a duplicate JSON key (DUPLICATE_JSON_KEY) answers 400. Of the routes the service itself answers, only the console page / answers a HEAD request: sent without a query string and without a request body, it gets the GET status and headers and no response body. A HEAD request for any other service route answers 405 METHOD_REFUSED. The files under /v0/log/ and /openapi.json are static files served by the web server and answer HEAD like GET. Common codes: TARGET_REFUSED (the method, query or body does not match the route; fix the request), CURRENT_AUTH_REQUIRED (missing, invalid or revoked key), RATE_LIMITED (retry after the Retry-After header), FREE_RESOURCE_LIMIT_REACHED (this key's daily attempts, the service's daily attempts or the service's lifetime attempt total is used; daily limits reset at 00:00 UTC, the lifetime total does not), FREE_ANSWER_LIMIT_REACHED (this key's daily answer limit is reached; it resets at 00:00 UTC), ENROLLMENT_CAP_REACHED (no free key can be issued: the daily or the total registration limit is reached, or the service's lifetime attempt total is used), ENROLLMENT_NETWORK_LIMIT_REACHED (this network has used its free keys for today; try again after 00:00 UTC), SUBJECT_OUTSIDE_SERVICE_SCOPE, EXPLICIT_TIMEZONE_REQUIRED, LIVE_RESEARCH_NOT_ENABLED, and PAYMENTS_DISABLED_DURING_FREE_EARLY_ACCESS (paid routes are off during the free period). Every route listed here is available to a free key. Private evidence submissions start as PENDING_ADMISSION. A service binding is not operator-authored public research. Full-event digests exclude only log and delivery-only webhook_id; multipart baselines must be reassembled first. Watch rows carry log_admissions and radar event metadata carries log_admission, as side metadata only (the bound changes and delivery bodies never change): PENDING_ADMISSION, DEFERRED_RUN_CAP, DEFERRED_DAILY_CAP, NOT_ADMITTED_LIFETIME_CAP, NOT_ADMITTED_EXPIRED, PRIVATE_DROP_DISABLED, ADMISSION_STATUS_UNAVAILABLE, ADMITTED_NOT_ANCHORED, ADMITTED_ANCHORED, NOT_BOUND (no binding was made; the log field gives the reason, for example ADMISSION_CAPACITY, ADMISSION_STATUS_UNAVAILABLE, PRIVATE_DROP_DISABLED or BINDING_TOO_LARGE) or INVALID_BINDING. The notary takes radar events first, then watch changes; radar events keep a reserved share of each run's capacity, so a watch change can be NOT_BOUND ADMISSION_CAPACITY while radar events are still bound. ADMITTED_ANCHORED is EXIT's status note; only an inclusion proof checked against the anchor transaction establishes anchoring. New roots carry ordering=append-sequence/2: a late stated known_at does not backdate insertion or prove earlier knowledge. Private bindings share one service-wide intake: at most 128 new private leaves per UTC day, within a fixed lifetime total. Public leaves expose timing and activity; a hash does not prove possession of the raw evidence bytes. Answer bindings (opt-in): a 200 ANSWERED response of any of the seven live read routes (/v0/research/solana/mint, /v0/research/ethereum/contract, /v0/research/ethereum/freeze, /v0/research/solana/governance, /v0/research/solana/governance/proposals, /v0/research/ethereum/layerzero and /v0/research/ethereum/layerzero/peer) carries X-EXIT-Log-Binding only when its request sent X-EXIT-Log-Bind: 1 (never refusals, errors or NEEDS_RESEARCH; research-record re-checks, watch checks, the /v0/control_* routes and the evidence, compare and graph views are not bound). Each key can bind at most 5 answers per UTC day; reads and answers are not limited by this, and an answer over the limit is still delivered with NOT_BOUND {reason: ACCOUNT_DAILY_BINDING_LIMIT, limit, limit_scope, resets_at (Unix seconds)}. NOT_BOUND reasons: ACCOUNT_DAILY_BINDING_LIMIT, ADMISSION_CAPACITY, ADMISSION_STATUS_UNAVAILABLE, PRIVATE_DROP_DISABLED, BINDING_TOO_LARGE, LOGBOX_UNAVAILABLE, ANSWER_NOT_BINDABLE, ANSWER_WITHOUT_EVIDENCE and the record checks RECORD_*, SALT and BINDING_INCONSISTENT; a NOT_BOUND answer is never bound later. A binding is usually admitted by the next 00:30 UTC run when it is at least 10 minutes old, but that is not guaranteed: within the shared intake, the notary takes radar events first, then watch changes, then answers; one not admitted within seven days is discarded. The public log shows each admitted answer's salted leaf, its known_at to the second, its position and the night it was appended; salting does not prevent correlation by time, and that timing is permanent. Verify: save the header value and the exact body bytes, then exit_log_verify.py leaf <header-value-file> --log https://exit-protocol.io/log/ --answer <body-file> --rpc <any Solana RPC> after the anchor that includes the leaf. A missing or malformed required request id answers 400 REQUEST_ID_REQUIRED, not 409. Reusing a valid id for different work remains 409 REQUEST_ID_REUSED_FOR_DIFFERENT_WORK. Application responses echo X-EXIT-Request-Id only when exactly one syntactically valid header was supplied (printable ASCII, 1-64 characters); absent, invalid or duplicate id headers are not echoed. This is a client correlation value, not authentication, an evidence id or proof of completion. Static web-server routes under /v0/log/ and /openapi.json are outside this response-header contract.",
+    "description": "Evidence-bound answers about who can control a token: sources, event time and knowledge time, and limits are kept. The initial 30-day free period is followed by the same quota-limited free service: no payment, no wallet, no automatic paid plan. Existing keys, daily quotas and lifetime capacity limits carry over without a reset; no fixed end date is set. A reduction of the offer or an announced end of free access requires at least 30 days' notice. The service-wide lifetime totals of research attempts and of keys (GET /v0/early-access, service_capacity.lifetime) are never reset: once the attempt total is used, requests that need a research attempt are refused and no new key is issued; daily limits still reset at 00:00 UTC. Get a key in a browser at https://api.exit-protocol.io; keep it private. Daily limits per key apply; unsupported or unresolved questions are never presented as completed answers. Not a safety verdict, price prediction or identification of people. Refusals answer JSON {error} and charge 0 credits. A malformed JSON request body (JSON_REFUSED) or a duplicate JSON key (DUPLICATE_JSON_KEY) answers 400. Of the routes the service itself answers, only the console page / answers a HEAD request: sent without a query string and without a request body, it gets the GET status and headers and no response body. A HEAD request for any other service route answers 405 METHOD_REFUSED. The files under /v0/log/ and /openapi.json are static files served by the web server and answer HEAD like GET. Common codes: TARGET_REFUSED (the method, query or body does not match the route; fix the request), CURRENT_AUTH_REQUIRED (missing, invalid or revoked key), RATE_LIMITED (retry after the Retry-After header), FREE_RESOURCE_LIMIT_REACHED (this key's daily attempts, the service's daily attempts or the service's lifetime attempt total is used; daily limits reset at 00:00 UTC, the lifetime total does not), FREE_ANSWER_LIMIT_REACHED (this key's daily answer limit is reached; it resets at 00:00 UTC), ENROLLMENT_CAP_REACHED (no free key can be issued: the daily or the total registration limit is reached, or the service's lifetime attempt total is used), ENROLLMENT_NETWORK_LIMIT_REACHED (this network has used its free keys for today; try again after 00:00 UTC), SUBJECT_OUTSIDE_SERVICE_SCOPE, EXPLICIT_TIMEZONE_REQUIRED, LIVE_RESEARCH_NOT_ENABLED, and PAYMENTS_DISABLED_DURING_FREE_EARLY_ACCESS (paid routes are off during the free period). Every route listed here is available to a free key. Private evidence submissions start as PENDING_ADMISSION. A service binding is not operator-authored public research. Full-event digests exclude only log and delivery-only webhook_id; multipart baselines must be reassembled first. Watch rows carry log_admissions and radar event metadata carries log_admission, as side metadata only (the bound changes and delivery bodies never change): PENDING_ADMISSION, DEFERRED_RUN_CAP, DEFERRED_DAILY_CAP, NOT_ADMITTED_LIFETIME_CAP, NOT_ADMITTED_EXPIRED, PRIVATE_DROP_DISABLED, ADMISSION_STATUS_UNAVAILABLE, ADMITTED_NOT_ANCHORED, ADMITTED_ANCHORED, NOT_BOUND (no binding was made; the log field gives the reason, for example ADMISSION_CAPACITY, ADMISSION_STATUS_UNAVAILABLE, PRIVATE_DROP_DISABLED or BINDING_TOO_LARGE) or INVALID_BINDING. The notary takes radar events first, then watch changes; radar events keep a reserved share of each run's capacity, so a watch change can be NOT_BOUND ADMISSION_CAPACITY while radar events are still bound. ADMITTED_ANCHORED is EXIT's status note; only an inclusion proof checked against the anchor transaction establishes anchoring. New roots carry ordering=append-sequence/2: a late stated known_at does not backdate insertion or prove earlier knowledge. Private bindings share one service-wide intake: at most 128 new private leaves per UTC day, within a fixed lifetime total. Public leaves expose timing and activity; a hash does not prove possession of the raw evidence bytes. Answer bindings (opt-in): a 200 ANSWERED response of any of the eight live read routes (/v0/research/solana/mint, /v0/research/ethereum/contract, /v0/research/ethereum/freeze, /v0/research/solana/governance, /v0/research/solana/governance/proposals, /v0/research/ethereum/layerzero, /v0/research/ethereum/layerzero/peer and /v0/research/solana/launch) carries X-EXIT-Log-Binding only when its request sent X-EXIT-Log-Bind: 1 (never refusals, errors or NEEDS_RESEARCH; research-record re-checks, watch checks, the /v0/control_* routes and the evidence, compare and graph views are not bound). Each key can bind at most 5 answers per UTC day; reads and answers are not limited by this, and an answer over the limit is still delivered with NOT_BOUND {reason: ACCOUNT_DAILY_BINDING_LIMIT, limit, limit_scope, resets_at (Unix seconds)}. NOT_BOUND reasons: ACCOUNT_DAILY_BINDING_LIMIT, ADMISSION_CAPACITY, ADMISSION_STATUS_UNAVAILABLE, PRIVATE_DROP_DISABLED, BINDING_TOO_LARGE, LOGBOX_UNAVAILABLE, ANSWER_NOT_BINDABLE, ANSWER_WITHOUT_EVIDENCE and the record checks RECORD_*, SALT and BINDING_INCONSISTENT; a NOT_BOUND answer is never bound later. A binding is usually admitted by the next 00:30 UTC run when it is at least 10 minutes old, but that is not guaranteed: within the shared intake, the notary takes radar events first, then watch changes, then answers; one not admitted within seven days is discarded. The public log shows each admitted answer's salted leaf, its known_at to the second, its position and the night it was appended; salting does not prevent correlation by time, and that timing is permanent. Verify: save the header value and the exact body bytes, then exit_log_verify.py leaf <header-value-file> --log https://exit-protocol.io/log/ --answer <body-file> --rpc <any Solana RPC> after the anchor that includes the leaf. A missing or malformed required request id answers 400 REQUEST_ID_REQUIRED, not 409. Reusing a valid id for different work remains 409 REQUEST_ID_REUSED_FOR_DIFFERENT_WORK. Application responses echo X-EXIT-Request-Id only when exactly one syntactically valid header was supplied (printable ASCII, 1-64 characters); absent, invalid or duplicate id headers are not echoed. This is a client correlation value, not authentication, an evidence id or proof of completion. Static web-server routes under /v0/log/ and /openapi.json are outside this response-header contract.",
     "title": "EXIT free research API (early access)",
-    "version": "2026-12-13.authority-default.1",
+    "version": "2026-12-13.authority-default.1.launch-preview.1",
     "x-exit-review-revision": "2026-10-27-r2"
   },
   "openapi": "3.1.0",
@@ -4743,6 +4743,577 @@
           },
           "default": {
             "description": "Other gateway or connection errors may have a different body."
+          }
+        }
+      }
+    },
+    "/v0/research/solana/launch": {
+      "get": {
+        "summary": "pump.fun launch facts of one Solana mint: the creation transaction and the creation signer's buys, the bonding curve, AMM pool and fee-sharing configuration, the undistributed creator fee vaults and the first movements of the creation signer's token account for this mint (at most 39 read-only RPC calls, 45 s).",
+        "description": "Chain facts only: no identity, no person attribution, no intent, no USD value, no verdict. One provider per answer (the keyed history provider, or https://api.mainnet-beta.solana.com as its failover; never a provider that prunes history). The answer is ANSWERED_WITHIN_DECLARED_SCOPE, or ANSWERED_PARTIAL with partial_reasons when a declared bound was reached or a part was not interpreted (for example the 1.9 MiB evidence size bound, EVIDENCE_SIZE_BOUND_REACHED, which keeps every answer under the 2 MiB response cap); a partial answer is still an answer and is counted. A relation is TRANSFER_RECIPIENT_IS_FEE_SHAREHOLDER by address equality only. Quota (free, 0 credits): at most 5 answered or pending launch facts requests per key and UTC day (LAUNCH_ANSWER_LIMIT_REACHED, 429), inside the key's general daily limits; a share of 195 provider calls per key and UTC day, counted for every launch request whatever its outcome (LAUNCH_KEY_CALL_LIMIT_REACHED, 429); and a route budget of 600 provider calls per UTC day for all keys: a request starts only when its worst case (39 calls) fits (ROUTE_DAILY_BUDGET_EXHAUSTED, 503, nothing reserved). Evidence, compare and graph views do not take launch facts answers (WORKFLOW_ROUTE_NOT_SUPPORTED); the answer carries every raw reply inline.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+            },
+            "description": "One Solana token mint created through pump.fun (base58)."
+          },
+          {
+            "name": "create_signature",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$"
+            },
+            "description": "Optional: the creation transaction signature, verified against the mint (saves the discovery pages)."
+          },
+          {
+            "name": "X-EXIT-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,64}$"
+            },
+            "description": "Printable ASCII, 1-64 characters; the same account/id/query replays a stored response when available."
+          },
+          {
+            "name": "X-EXIT-Log-Bind",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "description": "Send 1 to bind a 200 answer to the evidence log (opt-in), as for the other research routes."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "exit.solana-launch-facts/1: creation (instruction, signers, call path, balance changes, share of the minted supply), creation buys, curve, pool and fee-sharing state with their account owners, creator fee vaults, up to 24 movement rows of the creation signer's token account, address-equality relations, coverage, eight limits, evidence references and every raw artifact.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "adapter_source_sha256",
+                    "artifacts",
+                    "core_source_identity",
+                    "coverage",
+                    "creation",
+                    "creator_fee_vaults",
+                    "creator_token_flows",
+                    "credits_charged",
+                    "curve",
+                    "discovery",
+                    "evidence_refs",
+                    "fee_sharing",
+                    "limits",
+                    "mint_state",
+                    "observation",
+                    "outcome",
+                    "partial_details",
+                    "partial_reasons",
+                    "policy",
+                    "pool",
+                    "programs",
+                    "question",
+                    "relations",
+                    "result_sha256",
+                    "schema",
+                    "subject"
+                  ],
+                  "properties": {
+                    "schema": {
+                      "const": "exit.solana-launch-facts/1"
+                    },
+                    "policy": {
+                      "const": "pumpfun-launch-facts/1"
+                    },
+                    "core_source_identity": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "adapter_source_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "credits_charged": {
+                      "const": 0
+                    },
+                    "question": {
+                      "type": "string"
+                    },
+                    "subject": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "chain",
+                        "create_signature_hint",
+                        "mint",
+                        "token_program"
+                      ],
+                      "properties": {
+                        "chain": {
+                          "const": "solana-mainnet"
+                        },
+                        "mint": {
+                          "type": "string",
+                          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                        },
+                        "token_program": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "create_signature_hint": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$"
+                        }
+                      }
+                    },
+                    "outcome": {
+                      "enum": [
+                        "ANSWERED_WITHIN_DECLARED_SCOPE",
+                        "ANSWERED_PARTIAL"
+                      ]
+                    },
+                    "partial_reasons": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "CREATION_NOT_REACHED_WITHIN_BUDGET",
+                          "CREATE_INSTRUCTION_NOT_IDENTIFIED",
+                          "CREATOR_ACCOUNT_HISTORY_OVER_BOUND",
+                          "LAYOUT_NOT_RECOGNISED",
+                          "FLOW_READS_STOPPED_AT_TIME_BOUND",
+                          "CREATOR_TOKEN_ACCOUNT_NOT_THE_RECEIVING_ACCOUNT",
+                          "EVIDENCE_SIZE_BOUND_REACHED"
+                        ]
+                      },
+                      "uniqueItems": true
+                    },
+                    "partial_details": {
+                      "type": "object",
+                      "propertyNames": {
+                        "enum": [
+                          "CREATION_NOT_REACHED_WITHIN_BUDGET",
+                          "CREATE_INSTRUCTION_NOT_IDENTIFIED",
+                          "CREATOR_ACCOUNT_HISTORY_OVER_BOUND",
+                          "LAYOUT_NOT_RECOGNISED",
+                          "FLOW_READS_STOPPED_AT_TIME_BOUND",
+                          "CREATOR_TOKEN_ACCOUNT_NOT_THE_RECEIVING_ACCOUNT",
+                          "EVIDENCE_SIZE_BOUND_REACHED"
+                        ]
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "observation": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "creation_block_time",
+                        "finalized_slot",
+                        "freshness",
+                        "known_at",
+                        "vaults_and_owners_slot"
+                      ],
+                      "properties": {
+                        "finalized_slot": {
+                          "type": "integer"
+                        },
+                        "vaults_and_owners_slot": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "known_at": {
+                          "type": "string"
+                        },
+                        "creation_block_time": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "freshness": {
+                          "const": "snapshot_at_acquisition_not_continuous_monitoring"
+                        }
+                      }
+                    },
+                    "programs": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "idl_commit",
+                        "idl_sha256",
+                        "pump",
+                        "pump_amm",
+                        "pump_fees"
+                      ],
+                      "properties": {
+                        "pump": {
+                          "const": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+                        },
+                        "pump_amm": {
+                          "const": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+                        },
+                        "pump_fees": {
+                          "const": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+                        },
+                        "idl_commit": {
+                          "const": "639b87fb45c3adeffa6f7c4a1bf0cb85e392bf22"
+                        },
+                        "idl_sha256": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      }
+                    },
+                    "mint_state": {
+                      "type": "object",
+                      "required": [
+                        "supply_raw",
+                        "decimals",
+                        "source"
+                      ],
+                      "properties": {
+                        "supply_raw": {
+                          "type": "string",
+                          "pattern": "^[0-9]{1,20}$"
+                        },
+                        "decimals": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "creation": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "discovery": {
+                      "type": "object",
+                      "required": [
+                        "associated_bonding_curve",
+                        "pages",
+                        "signatures_listed",
+                        "candidates_read"
+                      ]
+                    },
+                    "curve": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "pool": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "fee_sharing": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "creator_fee_vaults": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "creator_token_flows": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "required": [
+                        "read",
+                        "read_limit",
+                        "rows",
+                        "page_limit",
+                        "stopped_at_time_bound"
+                      ],
+                      "properties": {
+                        "read": {
+                          "type": "integer"
+                        },
+                        "read_limit": {
+                          "type": "integer"
+                        },
+                        "page_limit": {
+                          "type": "integer"
+                        },
+                        "stopped_at_time_bound": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "maxItems": 24,
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "signature",
+                              "slot",
+                              "kind",
+                              "token_change_raw"
+                            ],
+                            "properties": {
+                              "signature": {
+                                "type": "string",
+                                "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$"
+                              },
+                              "slot": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "enum": [
+                                  "SELL_BY_RULE",
+                                  "BUY_BY_RULE",
+                                  "TRANSFER_OUT",
+                                  "PROGRAM_ACCOUNT_IN_BY_RULE",
+                                  "TRANSFER_IN",
+                                  "OTHER"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "relations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "address",
+                          "config",
+                          "fact",
+                          "meaning",
+                          "rows"
+                        ],
+                        "properties": {
+                          "fact": {
+                            "const": "TRANSFER_RECIPIENT_IS_FEE_SHAREHOLDER"
+                          },
+                          "address": {
+                            "type": "string",
+                            "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                          },
+                          "config": {
+                            "type": "string",
+                            "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+                          },
+                          "meaning": {
+                            "const": "address equality only"
+                          },
+                          "rows": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[1-9A-HJ-NP-Za-km-z]{64,88}$"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "coverage": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "discovery_pages",
+                        "flow_page_limit",
+                        "flow_read_limit",
+                        "flows_followed",
+                        "history_scanned",
+                        "identity",
+                        "not_interpreted",
+                        "principal_attribution"
+                      ],
+                      "properties": {
+                        "history_scanned": {
+                          "const": "BOUNDED"
+                        },
+                        "discovery_pages": {
+                          "type": "integer"
+                        },
+                        "flow_read_limit": {
+                          "type": "integer"
+                        },
+                        "flow_page_limit": {
+                          "type": "integer"
+                        },
+                        "flows_followed": {
+                          "const": "CREATION_SIGNER_TOKEN_ACCOUNT_FOR_THIS_MINT_ONLY"
+                        },
+                        "not_interpreted": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "principal_attribution": {
+                          "const": "WITHHELD"
+                        },
+                        "identity": {
+                          "const": "NOT_IN_SCOPE"
+                        }
+                      }
+                    },
+                    "limits": {
+                      "type": "array",
+                      "minItems": 8,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence_refs": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 39,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "artifact",
+                          "method",
+                          "content_sha256",
+                          "acquired_at",
+                          "bytes"
+                        ],
+                        "properties": {
+                          "artifact": {
+                            "type": "string",
+                            "pattern": "^[1-9][0-9]?$"
+                          },
+                          "method": {
+                            "enum": [
+                              "getGenesisHash",
+                              "getMultipleAccounts",
+                              "getSignaturesForAddress",
+                              "getTransaction"
+                            ]
+                          },
+                          "content_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "acquired_at": {
+                            "type": "string"
+                          },
+                          "bytes": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "artifacts": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 39,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "acquired_at",
+                          "content_sha256",
+                          "endpoint",
+                          "method",
+                          "params",
+                          "raw_response"
+                        ],
+                        "properties": {
+                          "endpoint": {
+                            "enum": [
+                              "https://api.mainnet-beta.solana.com",
+                              "https://mainnet.helius-rpc.com"
+                            ]
+                          },
+                          "method": {
+                            "enum": [
+                              "getGenesisHash",
+                              "getMultipleAccounts",
+                              "getSignaturesForAddress",
+                              "getTransaction"
+                            ]
+                          },
+                          "params": {
+                            "type": "array"
+                          },
+                          "acquired_at": {
+                            "type": "string"
+                          },
+                          "content_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          },
+                          "raw_response": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "result_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "description": "exit.solana-launch-facts/1, policy pumpfun-launch-facts/1. Chain facts of one pump.fun-created mint; every value comes from an artifact of this answer, and derive() replays the artifacts with no network."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "LOG_BIND_VALUE_REFUSED."
+          },
+          "401": {
+            "description": "Missing or invalid key."
+          },
+          "405": {
+            "description": "METHOD_REFUSED: GET only, without a body."
+          },
+          "409": {
+            "description": "REQUEST_ID_REUSED_FOR_DIFFERENT_WORK, REQUEST_PENDING, REQUEST_ID_REQUIRED, REPLAY_BODY_UNAVAILABLE (the stored answer was not kept in the replay cache), or RESPONSE_TOO_LARGE (a body over the 2 MiB cap; the evidence size bound keeps answers under it)."
+          },
+          "422": {
+            "description": "SOLANA_MINT_ADDRESS_REQUIRED, CREATE_SIGNATURE_FORMAT_REFUSED (no reservation); MINT_ACCOUNT_NOT_FOUND, ACCOUNT_IS_NOT_A_SUPPORTED_MINT, MINT_NOT_PUMP_FUN_CREATED, CREATE_SIGNATURE_NOT_FOR_MINT (after the reads, no charge)."
+          },
+          "429": {
+            "description": "LAUNCH_ANSWER_LIMIT_REACHED (5 launch facts answers per key and UTC day), LAUNCH_KEY_CALL_LIMIT_REACHED (the key's share of 195 provider calls per UTC day), or the daily or lifetime allowance of the key or the service (FREE_ANSWER_LIMIT_REACHED, FREE_RESOURCE_LIMIT_REACHED)."
+          },
+          "503": {
+            "description": "LIVE_RESEARCH_NOT_ENABLED; ROUTE_DAILY_BUDGET_EXHAUSTED (nothing reserved); HISTORY_PROVIDER_NOT_SERVING; or an incomplete read named by its code (RPC_BUDGET_EXHAUSTED, RESEARCH_DEADLINE_EXCEEDED, RPC_RESPONSE_TOO_LARGE, RPC_RESPONSE_INVALID, RPC_CONTEXT_INVALID, RPC_UNAVAILABLE_NO_AUTOMATIC_RETRY, SOLANA_MAINNET_IDENTITY_MISMATCH, RESEARCH_INCOMPLETE, RESEARCH_INCOMPLETE_NO_CHARGE, EVIDENCE_BUNDLE_INCOMPLETE, EVIDENCE_HASH_MISMATCH, EVIDENCE_SOURCE_MISMATCH, EVIDENCE_SUBJECT_MISMATCH, EVIDENCE_TIME_INVALID, MINT_PARSER_UNAVAILABLE, MINT_RESPONSE_INCOMPLETE); no charge, no automatic retry."
           }
         }
       }

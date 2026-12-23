@@ -19,7 +19,7 @@ API_HOST = 'api.exit-protocol.io'
 LOG_PATH = '/v0/log/'
 RPC_HOST = 'solana-rpc.publicnode.com'
 GENESIS = '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d'
-VERIFIER_SHA256 = '92102a547bb70c989cf1bc9ccd017909819057c1dc4c15a6eb2f1de3c38a8256'
+VERIFIER_SHA256 = 'e994f57c77fa5cd4e85115cb2215f19fbbce61fe3033983a04630402ce547644'
 MAX_BYTES = 2 * 1024 * 1024
 MAX_LEAVES, MAX_ROOTS, MAX_ANCHORS = 8192, 128, 256
 MAX_SECONDS, MAX_CALLS = 20, 7
@@ -288,7 +288,7 @@ class EvidenceClient:
                 refuse('PUBLIC_CHAIN_IDENTITY_MISMATCH')
             out['chain_identity_verified'] = True
             tx = s.rpc('getTransaction', [anchor['signature'], {'encoding': 'jsonParsed', 'commitment': 'finalized',
-                                                               'maxSupportedTransactionVersion': 0}])
+                                                               'maxSupportedTransactionVersion': 1}])
             check = self.v.check_anchor(tx, anchor, out['tree_size'], out['root'], notaries)
             out.update(anchor_check=check, anchor_verified=check['anchor_ok'], verified=check['anchor_ok'])
             out['publisher_identity']['publisher_verified'] = bool(pinned and check['anchor_ok'])

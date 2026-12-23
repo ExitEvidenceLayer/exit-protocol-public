@@ -1,6 +1,6 @@
 # What you can use today
 
-Checked live on 17 December 2026 (UTC). Each line works now and has its link. Limits and
+Checked live on 23 December 2026 (UTC). Each line works now and has its link. Limits and
 boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Without a key
@@ -8,10 +8,10 @@ boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Chang
 - **Control Map**, https://exit-protocol.io/control-map/ : which addresses hold the control roles of 72 token deployments on
   Ethereum and Solana and the upgrade authority of 2 Solana programs (74 rows), each row at one finalized block or slot. The page is rebuilt every night after the daily anchor and
   its first line names the night it shows; "if a build fails, the page of the last good night stays" (live since 19 November 2026, as corrected on
-  21 November 2026; read on 17 December 2026, the page named the nightly read of 16 December 2026). What
+  21 November 2026; read on 23 December 2026, the page named the nightly read of 22 December 2026). What
   each nightly read found against the read before it is on the daily re-read page,
-  https://exit-protocol.io/control-map/daily/ (45 daily runs from 1 November 2026 to 16 December 2026, 2 changes recorded; the note on
-  those changes: [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md)). The 27 and 28 October 2026
+  https://exit-protocol.io/control-map/daily/ (51 daily runs from 1 November 2026 to 22 December 2026, 4 changes recorded; the note on
+  the first two: [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md)). The 27 and 28 October 2026
   snapshot by holder address:
   https://exit-protocol.io/control-map/by-controller/ .
 - **Case files**, https://exit-protocol.io/case-files/ : 3 case files, each with the SHA-256 of the evidence its claims rest on
@@ -40,6 +40,8 @@ is used, requests that need a research attempt are refused and no new key is iss
 ## With a key (live routes, https://api.exit-protocol.io/openapi.json )
 
 - Mint, freeze and supported Token-2022 authorities of any Solana token mint: `GET /v0/research/solana/mint`.
+- Launch facts of a Solana mint created on pump.fun (creation transaction, buys of the creation signer, curve, pool and
+  fee-sharing state, creator fee vaults): `GET /v0/research/solana/launch`, at most five answers per key and UTC day.
 - Control reads of any Ethereum contract (proxy slots, `owner()` as an observation, the multisig getOwners/getThreshold
   answer, not proof of who holds keys, and default-admin members, up to four, only when the AccessControl enumerable
   interface is declared): `GET /v0/research/ethereum/contract`.
