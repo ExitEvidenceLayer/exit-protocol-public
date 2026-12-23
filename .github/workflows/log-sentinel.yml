@@ -24,13 +24,17 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       LOG_URL: https://exit-protocol.io/log/
     steps:
       - name: Verify the published log from outside EXIT's server
         shell: bash
         run: |
+          # 2026-12-23: GitHub starts this shell with -e, so a verifier that failed at the first provider ended the step before the
+          # second provider was tried and before a result was written (seen on 23 December 2026). -e is switched off: each exit code is
+          # read below, and the last program decides the result of the step.
+          set +e
           set -uo pipefail
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/tools/exit_log_verify.py" -o exit_log_verify.py
           # One snapshot of the log documents. The verifier and the freshness checks below read these same bytes; nothing is
@@ -56,7 +60,8 @@ jobs:
           n=0
           for rpc in https://api.mainnet-beta.solana.com https://api.mainnet.solana.com https://solana-rpc.publicnode.com; do
             n=$((n+1))
-            python3 -I exit_log_verify.py log ./snapshot/ --rpc "$rpc" > "verify-$n.json" 2> "verify-$n.err"; rc=$?
+            # one provider gets at most 8 minutes, so a slow one leaves time for the others (exit 124: stopped by this limit)
+            timeout -k 10 "${ATTEMPT_SECONDS:-480}" python3 -I exit_log_verify.py log ./snapshot/ --rpc "$rpc" > "verify-$n.json" 2> "verify-$n.err"; rc=$?
             printf '%s\t%s\t%s\n' "$n" "$rpc" "$rc" >> rpc_attempts.tsv
             cp "verify-$n.json" verify.json; cp "verify-$n.err" verify.err; used="$rpc"
             if [ "$rc" -eq 0 ]; then break; fi
