@@ -62,7 +62,8 @@ SITE = 'https://exit-protocol.io'; API = 'https://api.exit-protocol.io'
 ROW_FLAGS = {                     # STATUS.md row label fragment -> live_* flags on /v0/early-access
     'Any Solana token mint': ('live_mint_research',), 'Ethereum own-contract reader': ('live_contract_research',),
     'Issuer freeze status': ('live_freeze_research',), 'SPL Governance realm and proposals': ('live_governance_research', 'live_governance_proposals'),
-    'LayerZero V2 pathway and peer': ('live_layerzero_research', 'live_layerzero_peer')}
+    'LayerZero V2 pathway and peer': ('live_layerzero_research', 'live_layerzero_peer'), 'Launch facts of a pump.fun mint': ('live_launch_facts',)}
+ROW_VERSION = re.compile(r'version (\d{4}-\d{2}-\d{2}\.(?:[a-z][a-z-]*\.)?\d+(?:\.[a-z][a-z-]*\.\d+)*)')
 UNDATED_OK = {'/log/': 'anchor_within_26h and run_within_26h of the log sentinel (the daily run rewrites /log/ at 00:30 UTC)'}
 UNDATED_FRESH = {'/control-map/': 26 * 3600}   # v4: rebuilt every night after the daily anchor; its own Last-Modified is checked here
 UNTIL = re.compile(r'(open|runs|available)\s+(until|to|through)\s+24\s+November\s+2026', re.I)
@@ -275,7 +276,7 @@ def main(argv):
         crow = [(l, st, b) for l, st, b in rows if 'script/agent client' in l.lower()]
         if not crow: miss('status_client_row_version', 'no STATUS row names the public script/agent client')
         else:
-            cell = crow[0][2]; m = re.search(r'version (\d{4}-\d{2}-\d{2}\.(?:[a-z][a-z-]*\.)?\d+)', cell)
+            cell = crow[0][2]; m = ROW_VERSION.search(cell)
             out['client_row'] = {'version_in_row': m.group(1) if m else None, 'repository_openapi_version': repo_v, 'files_checked': False}
             out['checks']['status_client_row_version'] = True
             if len(crow) > 1:                           # 10 Nov (L-528): one client row; a second one (a commented-out copy included) is never left unread

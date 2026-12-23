@@ -199,7 +199,7 @@ def fetch_tx(rpc, signature, attempts=5, sleep=time.sleep):
     reports it as not verified."""
     body = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'getTransaction',
                        'params': [signature, {'encoding': 'jsonParsed', 'commitment': 'finalized',
-                                              'maxSupportedTransactionVersion': 0}]}).encode()
+                                              'maxSupportedTransactionVersion': 1}]}).encode()
     last = 'no attempt'
     for i in range(attempts):
         req = urllib.request.Request(rpc, data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'exit-log-verify/1'})
