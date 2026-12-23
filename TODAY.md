@@ -24,6 +24,8 @@ boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Chang
   `python3 exit_log_verify.py proof https://exit-protocol.io/log/proofs/1640/00000000.json --rpc <Solana RPC URL> --notaries https://exit-protocol.io/log/notaries.json`
   (another record: `proofs/<size>/<8-digit leaf>.json`; `log https://exit-protocol.io/log/ --rpc <URL>` checks the whole log).
   A pass shows that the record was committed no later than the anchor's block time, not that it is true or complete.
+- **Whole answers of the research API**, [answers/](answers/README.md): five real answers with every provider reply they rest on, and a check that
+  runs offline (`python3 answers/check_answers.py`).
 - **Service state and capacity**: https://api.exit-protocol.io/v0/early-access .
 
 ## Get a free key

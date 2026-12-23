@@ -1,5 +1,12 @@
 # Public documentation changelog
 
+## 23 December 2026 · Whole answers of the research API
+
+- New folder [answers/](answers/README.md): five complete answers read on 23 December 2026 (USDC on Solana, one SPL Governance account and its proposals,
+  the PYUSD contract, the freeze state of one Ethereum address), each with every provider reply it rests on.
+- [answers/check_answers.py](answers/check_answers.py) checks a saved answer of these routes without a key and without a network.
+- [TODAY.md](TODAY.md) and [docs/API.md](docs/API.md) link to the folder.
+
 ## 23 December 2026 · Launch facts of a pump.fun mint; correction of the verifier files
 
 - `GET /v0/research/solana/launch` is live since 22 December 2026. [docs/API.md](docs/API.md) has a new section with the request, the limits and
