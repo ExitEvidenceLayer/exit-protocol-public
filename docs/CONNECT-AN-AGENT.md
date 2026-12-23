@@ -9,19 +9,19 @@ On 13 November 2026 the file check of section 1 and the terminal test of section
 
 ## 1. Download and check the files
 
-The tools are published at https://exit-protocol.io/tools/. Release `2026-11-13.2` is in the archive `exit-agent-tools-20261113.zip`; [RELEASE.json](https://exit-protocol.io/tools/RELEASE.json) names the current release and lists its archive's SHA-256. If RELEASE.json names a newer release, use the archive name it lists in the commands below. Added 21 November 2026: RELEASE.json now names release `2026-11-18.2` in the archive `exit-agent-tools-20261118.zip`, and since 21 November 2026 the commands below use that archive. Checked on 21 November 2026 with that archive, on Python 3.12.14: the file check prints `OK` for each of 13 files, the terminal test of section 2 prints `30`, and `initialize` answers server version 1.3.2. The table in the README lists the hashes of that release; the files of the 13 November archive do not match that table. The 13 November archive stays available with its original bytes; the checks of 11 and 13 November 2026 on this page were made with the earlier files. The tools are written for Python 3.10 or later, tested on 3.12, and need no package installation.
+The tools are published at https://exit-protocol.io/tools/. Release `2026-11-13.2` is in the archive `exit-agent-tools-20261113.zip`; [RELEASE.json](https://exit-protocol.io/tools/RELEASE.json) names the current release and lists its archive's SHA-256. If RELEASE.json names a newer release, use the archive name it lists in the commands below. Added 21 November 2026: RELEASE.json now names release `2026-11-18.2` in the archive `exit-agent-tools-20261118.zip`, and since 21 November 2026 the commands below use that archive. Checked on 21 November 2026 with that archive, on Python 3.12.14: the file check prints `OK` for each of 13 files, the terminal test of section 2 prints `30`, and `initialize` answers server version 1.3.2. The table in the README lists the hashes of that release; the files of the 13 November archive do not match that table. Added 23 December 2026: RELEASE.json now names release `2026-12-17.1` in the archive `exit-agent-tools-20261217.zip`, and the commands below use that archive; its file check prints `OK` for each of 13 files, and the README table lists the hashes of that release. The 13 November archive stays available with its original bytes; the checks of 11 and 13 November 2026 on this page were made with the earlier files. The tools are written for Python 3.10 or later, tested on 3.12, and need no package installation.
 
 On macOS or Linux:
 
 ```sh
 mkdir exit-agent-tools && cd exit-agent-tools
-curl -O https://exit-protocol.io/tools/exit-agent-tools-20261118.zip
-shasum -a 256 exit-agent-tools-20261118.zip
-unzip exit-agent-tools-20261118.zip
+curl -O https://exit-protocol.io/tools/exit-agent-tools-20261217.zip
+shasum -a 256 exit-agent-tools-20261217.zip
+unzip exit-agent-tools-20261217.zip
 shasum -a 256 -c SHA256SUMS
 ```
 
-The archive's hash must equal its entry in RELEASE.json, and the last command must print `OK` for each of the 13 files. On Linux without `shasum`, use `sha256sum` instead: `sha256sum exit-agent-tools-20261118.zip` and `sha256sum -c SHA256SUMS`. On Windows, extract the archive and compare `Get-FileHash -Algorithm SHA256 exit_client.py, exit_mcp.py, exit_evidence.py` with the table in [the README](../README.md#verify-the-client-files).
+The archive's hash must equal its entry in RELEASE.json, and the last command must print `OK` for each of the 13 files. On Linux without `shasum`, use `sha256sum` instead: `sha256sum exit-agent-tools-20261217.zip` and `sha256sum -c SHA256SUMS`. On Windows, extract the archive and compare `Get-FileHash -Algorithm SHA256 exit_client.py, exit_mcp.py, exit_evidence.py` with the table in [the README](../README.md#verify-the-client-files).
 
 Keep these files together. The three public log tools need `exit_evidence.py` and `tools/exit_log_verify.py`, and `exit_evidence.py` pins the SHA-256 of `tools/exit_log_verify.py` and refuses any other copy.
 
