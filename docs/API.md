@@ -252,15 +252,24 @@ Use the SHA-256 for the **exact filename** from a trusted revision of this guide
 The download contains executable Python code. In the download folder run
 `shasum -a 256` followed by the filename. Stop if the name or digest differs.
 
+- `exit-proof-e6b195ad.pyz` is the file the page offers. It checks default /13 and /12 responses
+  and compact evidence given since 10 December 2026.
+
+```text
+e6b195ad12982171b7c6d9a068ffc6caefa2ce9bdaf8d1077ce4d2bd08683ae0
+```
+
+Two earlier files stay at their addresses. They hold only the reader in service until
+22 December 2026, 04:38 UTC, and refuse later answers with `REPLAY_FAILED`. Use the
+file above for those answers.
+
 - `exit-proof-58b2c5df.pyz` checks default /13 and /12 responses and compact evidence.
 
 ```text
 58b2c5df136622825a8c047adcc178d98d788879e9d9227260c4e90a6739dee3
 ```
 
-- `exit-proof-fc85a450.pyz` checks compact evidence only. If the page still offers
-  this version, use the compact commands below with this older filename. Save
-  default responses unchanged until the page offers the reader above.
+- `exit-proof-fc85a450.pyz` checks compact evidence only.
 
 ```text
 fc85a4509f38fae226d9f23142e0eedaf5393e372c79ee49c15bfa5364c53a29
@@ -278,7 +287,7 @@ printf 'Expected Ethereum contract > '
 read -r contract
 printf 'Trusted body SHA-256 > '
 read -r digest
-python3 -IBS exit-proof-58b2c5df.pyz answer.json --contract "$contract" --sha256 "$digest"
+python3 -IBS exit-proof-e6b195ad.pyz answer.json --contract "$contract" --sha256 "$digest"
 ```
 
 Look for `Evidence replayed` in the terminal or `DEFAULT_REPLAYED` with `--json`.
@@ -306,7 +315,7 @@ printf 'Evidence SHA-256 > '
 read -r digest
 printf 'Original request ID > '
 read -r rid
-python3 -IBS exit-proof-58b2c5df.pyz evidence.json \
+python3 -IBS exit-proof-e6b195ad.pyz evidence.json \
   --contract "$contract" --sha256 "$digest" \
   --compact compact.json --request-id "$rid"
 ```
@@ -319,14 +328,15 @@ printf 'Expected Ethereum contract > '
 read -r contract
 printf 'Evidence SHA-256 > '
 read -r digest
-python3 -IBS exit-proof-58b2c5df.pyz evidence.json \
+python3 -IBS exit-proof-e6b195ad.pyz evidence.json \
   --contract "$contract" --sha256 "$digest"
 ```
 
 Add `--json` for machine-readable output. Exit code 0 with `PAIR_REPLAYED` means the
 saved answer, evidence and request link agree. `ENVELOPE_REPLAYED` covers only
-the evidence. Exit code 1 means verification failed. Exit code 2 means the command
-or interpreter options need correction.
+the evidence. Exit code 1 means verification failed. `READER_NOT_INCLUDED` means that
+your file does not hold the reader that made the answer: take the file the page offers
+today. Exit code 2 means the command or interpreter options need correction.
 
 Check the printed block number and hash. A successful replay can still report
 `UNKNOWN` or `NOT_READ`. It cannot prove who controls a contract today, validate
