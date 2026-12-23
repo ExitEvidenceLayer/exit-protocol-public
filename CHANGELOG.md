@@ -1,5 +1,13 @@
 # Public documentation changelog
 
+## 23 December 2026 (later) · Evidence log sentinel: the second provider is tried, and a failed run leaves a result
+
+- Correction of a fault in `.github/workflows/log-sentinel.yml` since its version of 3 November 2026. When the verifier failed at the first Solana
+  provider, the step ended there: the two other providers were not tried and no result was written. The jobs of 2, 15 and 23 December 2026 are red
+  for this reason and have no file in `results/`. Which answer the first provider gave on those days was not recorded.
+- The step now tries every provider, gives each at most 8 minutes, and writes a result in every case. The log itself was not changed.
+- 3 December 2026 has no file either: GitHub lists no run of this workflow for that day.
+
 ## 23 December 2026 · Agent tools 1.4.0: slow answers, log binding, shorter replies, launch facts as a tool
 
 - [exit_client.py](exit_client.py) (SHA-256 9702e215f5d1ceeac612b861a15e5dfdbb5b730357a0baa7823ef826efeee867) and
