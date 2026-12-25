@@ -1,5 +1,16 @@
 # Public documentation changelog
 
+## 25 December 2026 · Documents checked again, and a page that was public for one day
+
+- [TODAY.md](TODAY.md) was checked again against the live service on 25 December 2026. The Control Map page names the nightly read of 24 December 2026.
+  The daily re-read page counts 53 daily runs from 1 November 2026 to 24 December 2026 and 4 changes.
+- On 24 December 2026 a page at https://exit-protocol.io/control-map/roles/ was public from 07:20 to 23:13 UTC. It showed who holds the roles of six
+  Ethereum tokens of the Control Map. EXIT took it back the same day: the program that rebuilds the Control Map page each night accepts only the folders
+  it knows, and this folder was new to it. The Control Map page was rebuilt that night as on other nights. The address answers 404 on 25 December 2026, and the
+  page is not live.
+- [openapi.json](openapi.json) is the live API description as read on 25 December 2026: version 2026-12-13.authority-default.1.launch-preview.1, 33 paths, the same bytes as before.
+  SHA-256 9e67ab3079a96be6dea0b969d205c0e0c6e6476190b46592f063c01b70fd744a.
+
 ## 23 December 2026 (evening) · Offline reader for Ethereum answers renewed, and an outage of the short view
 
 - Correction of a fault in `exit-proof-58b2c5df.pyz`, the offline reader offered at https://exit-protocol.io/verify/ since 13 December 2026. It refused
