@@ -1,5 +1,16 @@
 # Public documentation changelog
 
+## 26 December 2026 · The page of role holders is public again
+
+- [TODAY.md](TODAY.md) was checked again against the live service on 26 December 2026. The Control Map page names the nightly read of 25 December 2026.
+  The daily re-read page counts 54 daily runs from 1 November 2026 to 25 December 2026 and 4 changes.
+- The page at https://exit-protocol.io/control-map/roles/ is public again since 26 December 2026, 05:34 UTC. It shows who holds the roles of six
+  Ethereum tokens of the Control Map, and [TODAY.md](TODAY.md) has a line for it. On 25 December 2026 the program that rebuilds the Control Map page each night
+  was changed: it now leaves this folder to the job that writes the page. No nightly rebuild of the Control Map page has run with the folder in place
+  when this entry was written.
+- [openapi.json](openapi.json) is the live API description as read on 26 December 2026: version 2026-12-13.authority-default.1.launch-preview.1, 33 paths, the same bytes as before.
+  SHA-256 9e67ab3079a96be6dea0b969d205c0e0c6e6476190b46592f063c01b70fd744a.
+
 ## 25 December 2026 · Documents checked again, and a page that was public for one day
 
 - [TODAY.md](TODAY.md) was checked again against the live service on 25 December 2026. The Control Map page names the nightly read of 24 December 2026.

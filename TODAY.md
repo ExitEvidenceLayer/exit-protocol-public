@@ -1,6 +1,6 @@
 # What you can use today
 
-Checked live on 25 December 2026 (UTC). Each line works now and has its link. Limits and
+Checked live on 26 December 2026 (UTC). Each line works now and has its link. Limits and
 boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Without a key
@@ -8,12 +8,17 @@ boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Chang
 - **Control Map**, https://exit-protocol.io/control-map/ : which addresses hold the control roles of 72 token deployments on
   Ethereum and Solana and the upgrade authority of 2 Solana programs (74 rows), each row at one finalized block or slot. The page is rebuilt every night after the daily anchor and
   its first line names the night it shows; "if a build fails, the page of the last good night stays" (live since 19 November 2026, as corrected on
-  21 November 2026; read on 25 December 2026, the page named the nightly read of 24 December 2026). What
+  21 November 2026; read on 26 December 2026, the page named the nightly read of 25 December 2026). What
   each nightly read found against the read before it is on the daily re-read page,
-  https://exit-protocol.io/control-map/daily/ (53 daily runs from 1 November 2026 to 24 December 2026, 4 changes recorded; the note on
+  https://exit-protocol.io/control-map/daily/ (54 daily runs from 1 November 2026 to 25 December 2026, 4 changes recorded; the note on
   the first two: [cases/control-changes-2026-11-20.md](cases/control-changes-2026-11-20.md)). The 27 and 28 October 2026
   snapshot by holder address:
   https://exit-protocol.io/control-map/by-controller/ .
+- **Who holds the roles of six Ethereum tokens**, https://exit-protocol.io/control-map/roles/ : six token contracts of the Control Map answer whether
+  one address holds a role, and they cannot list the holders. The page lists the holders of each role: EXIT searched the role logs of each contract from its beginning
+  and asked the contract about the addresses named there; each holder was confirmed by two providers. The page names the block it was read at and is made
+  again twice an hour between 03 and 22 UTC (public again since 26 December 2026, 05:34 UTC). The same content as data:
+  https://exit-protocol.io/control-map/roles/roles.json .
 - **Case files**, https://exit-protocol.io/case-files/ : 3 case files, each with the SHA-256 of the evidence its claims rest on
   and a leaf of the evidence log. Case notes: [cases/](cases/) and the research desk, https://exit-protocol.io/#research .
 - **Evidence log**, https://exit-protocol.io/log/ : EXIT's own records in an append-only Merkle log; its root is anchored on
