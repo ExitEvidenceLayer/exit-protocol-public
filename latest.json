@@ -2,23 +2,23 @@
  "checks": {
   "anchor_within_26h": true,
   "log_verified": true,
-  "public_claims_match_live": true,
+  "public_claims_match_live": false,
   "run_outcome_ok": true,
   "run_within_26h": true
  },
  "claims": {
   "api_description": {
-   "live": "2026-12-13.authority-default.1.launch-preview.1",
+   "live": "2026-12-28.running-code.1",
    "repository": "2026-12-13.authority-default.1.launch-preview.1"
   },
   "checks": {
-   "api_description_version": true,
-   "api_md_schema_ids": true,
+   "api_description_version": false,
+   "api_md_schema_ids": false,
    "free_period_wording": true,
    "live_rows_match_flags": true,
    "readme_hash_table": true,
    "reanchor_wording": true,
-   "sitemap_not_behind_pages": true,
+   "sitemap_not_behind_pages": false,
    "spec_version_matches": true,
    "status_client_row_version": true
   },
@@ -37,25 +37,62 @@
    "row_tools": 31,
    "version_in_row": "2026-12-13.authority-default.1.launch-preview.1"
   },
-  "mismatches": []
+  "mismatches": [
+   {
+    "check": "api_description_version",
+    "detail": "repository 2026-12-13.authority-default.1.launch-preview.1, live 2026-12-28.running-code.1"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/ changed 2026-12-27 but the sitemap says 2026-12-17"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/control-map/daily/ has no <lastmod> and no other check covers it"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/control-map/roles/ has no <lastmod> and no other check covers it"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/control-map/corrections/ has no <lastmod> and no other check covers it"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/control-map/by-controller/ has no <lastmod> and no other check covers it"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
+    "detail": "/tools/ has no <lastmod> and no other check covers it"
+   },
+   {
+    "check": "api_md_schema_ids",
+    "detail": "docs/API.md line 121 says exit.solana-mint-research/2; the live API description names exit.solana-mint-research/1, exit.solana-mint-research/2, exit.solana-mint-research/3, exit.solana-mint-research/4"
+   },
+   {
+    "check": "api_md_schema_ids",
+    "detail": "docs/API.md line 190 says exit.ethereum-contract-research/13; the live API description names exit.ethereum-contract-research/12, exit.ethereum-contract-research/13, exit.ethereum-contract-research/14"
+   }
+  ]
  },
  "commit": "727588e7122006c5abf573ebc754dc4720e7b939",
  "format": "exit.log-sentinel/3",
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 6.09,
-  "block_time_utc": "2026-12-27T00:30:01+00:00",
+  "age_hours": 6.93,
+  "block_time_utc": "2026-12-28T00:30:01+00:00",
   "confirmed_on_chain": true,
-  "signature": "2esf3uPCF3qg7Qo2nmq35uq92wo8SZsKz2JWFGbVBeYoQ5AWCr4eiivMFREaUUxaY7XP5SZQ6SNTDxR4akVaMnkB",
-  "size": 5929
+  "signature": "3mWw8jzvNQypkZkUduL1T9cVYU2tDEwSd4KS9kp8SMdnBcXJHoMNNncUQu5Ds6VXRKu6HYSXQX1xXZ62jgyswQVj",
+  "size": 6078
  },
  "newest_run": {
-  "age_hours": 6.09,
-  "at": "2026-12-27T00:30:05.494455+00:00",
+  "age_hours": 6.93,
+  "at": "2026-12-28T00:30:05.864936+00:00",
   "outcome": "ANCHORED"
  },
- "ok": true,
+ "ok": false,
  "rpc": "https://api.mainnet-beta.solana.com",
  "rpc_attempts": [
   {
@@ -64,15 +101,15 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-27T06:35:38.802325+00:00",
+ "run_at": "2026-12-28T07:25:55.313466+00:00",
  "snapshot_sha256": {
-  "anchors.json": "6cca0f61fb52f9f76d51f0856ee48d19135070fefb5e16ebb05f8c3f31c1e1a9",
-  "leaves.json": "a620a270d515081760e32b1e66c29e7f6db06653be6f1a8fa557d92a73c53ecc",
-  "notaries.json": "c478e506057e42158b0ecb0d8cace77aff8d51621ec0bda545a66d31ac488912",
-  "roots.json": "a93e1f27297af2ccbef2d95bff38f800d2ae875c638aa7e98252e829d88f17be",
-  "runs.json": "cd54476b603ebb7f7f6dce8b60048592d79ce69c3e19230e57146da3311461a0"
+  "anchors.json": "5c73a4d53bdc850b9760e9e47f16b20ef6361e62aff7096cad6f3d7fd58fef98",
+  "leaves.json": "280ee4a3adf2cb3dca011cea793b9c1d5b4dd0733432bc24af3b3744cffb0743",
+  "notaries.json": "d36edddd11c491d3c7ffa4cc5964bd04b48da2c6e93b2d183ed64d05006f9542",
+  "roots.json": "3fa7ae2be7a1262fa1dc5194ec623df08a2a925505f6c9935e0cc1ed2d8d9734",
+  "runs.json": "900e7c9deac629eb4a67ff8677cf88801f4c5cae11c5b6174bf81f23fcb4335f"
  },
- "status": "OK",
+ "status": "DOCS_DRIFT",
  "verifier_sha256": "e994f57c77fa5cd4e85115cb2215f19fbbce61fe3033983a04630402ce547644",
  "verify": {
   "anchors_fetched": [
@@ -453,13 +490,19 @@
     "memo": "EXIT-ROOT-v1 5929 5a060f7b4c1f7a55cd0beac4ca15c305f2e98b5482294b527bcd45b846d097d2 2026-12-27 5780",
     "size": 5929,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 6078 488d86c0562402c2590eaf2e9317a123c04c61921418781b06c65c460e6f3695 2026-12-28 5929",
+    "size": 6078,
+    "why": null
    }
   ],
-  "anchors_listed": 63,
-  "leaves": 5929,
+  "anchors_listed": 64,
+  "leaves": 6078,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 62,
+  "roots_checked": 63,
   "verified": true
  }
 }
