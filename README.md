@@ -4,6 +4,8 @@
 
 **Blockchain research. Grounded in evidence.**
 
+**Watch and alert scope · 29 December 2026 UTC.** The [console](https://api.exit-protocol.io/) accepts a Solana mint or an Ethereum mainnet contract for research. A saved watch starts without a read. Use Check now for an on-demand comparison. Where the console offers Telegram, pair privately and confirm token stream alerts separately with `/alerts`. Only eligible future changes after the baseline qualify. A saved watch alone does not subscribe a chat. `/stop` disconnects every watch in that chat. Neither chain has a published guarantee of gap-free, all-token delivery.
+
 EXIT is building a connected research infrastructure for understanding blockchain
 activity: **what happened, who could act, what changed and what evidence supports
 the conclusion**.

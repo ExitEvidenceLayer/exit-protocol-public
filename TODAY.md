@@ -1,5 +1,11 @@
 # What you can use today
 
+**Watch and alert scope · 29 December 2026 UTC.** The [console](https://api.exit-protocol.io/) accepts a Solana mint or an Ethereum mainnet contract for research. A saved watch starts without a read. Use Check now for an on-demand comparison. Where the console offers Telegram, pair privately and confirm token stream alerts separately with `/alerts`. Only eligible future changes after the baseline qualify. A saved watch alone does not subscribe a chat. `/stop` disconnects every watch in that chat. Neither chain has a published guarantee of gap-free, all-token delivery.
+
+The [weekly report](https://exit-protocol.io/control-diff/) for 19–26 December compares eight nightly snapshots and reports two differences. The [Control Map](https://exit-protocol.io/control-map/) showed 74 rows for the night of 28 December. These are scheduled observations. Changes between snapshots can be missed.
+
+## Earlier checks
+
 Checked live on 26 December 2026 (UTC). Each line works now and has its link. Limits and
 boundaries in full: [STATUS.md](STATUS.md) and [docs/API.md](docs/API.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 

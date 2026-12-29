@@ -1,5 +1,13 @@
 # Public documentation changelog
 
+## 29 December 2026 · Ethereum replay, watch scope and weekly reports
+
+The [API guide](docs/API.md#replay-a-saved-ethereum-answer-offline) now pins the reader for /14 and keeps the earlier digests for historical checks.
+
+The [weekly report](https://exit-protocol.io/control-diff/) for 19–26 December compares eight nightly snapshots and reports two differences. The [Control Map](https://exit-protocol.io/control-map/) showed 74 rows for the night of 28 December. These are scheduled observations. Changes between snapshots can be missed.
+
+The [OpenAPI snapshot](openapi.json) matches the served `2026-12-28.running-code.1` definition at the time of the check. The page distinguishes saved watches from opt-in Telegram alerts.
+
 ## 26 December 2026 · The page of role holders is public again
 
 - [TODAY.md](TODAY.md) was checked again against the live service on 26 December 2026. The Control Map page names the nightly read of 25 December 2026.
