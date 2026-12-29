@@ -124,7 +124,9 @@ For Token-2022 mints the reader also interprets the pause authority and the scal
 `solana-finalized-mint-pair-hop/2` since 1 November 2026) and reports the state facts behind them (paused, multiplier) without
 following them as authorities; an answer stored under policy `/1` replays unchanged.
 
-For scripts and agents, use [AGENT-TOOLS.md](../AGENT-TOOLS.md), [exit_client.py](../exit_client.py), [exit_mcp.py](../exit_mcp.py) and [openapi.json](../openapi.json). The repository openapi.json is a copy of the live API document, version 2026-12-13.authority-default.1.launch-preview.1 (copied on 23 December 2026), with 33 paths. That description also names 7 answer schemas that this page does not describe (exit.answer-log-binding/1, exit.free-usage/2, exit.layerzero-path-service/1, exit.layerzero-peer-research/1, exit.reference-scope-refusal/1, exit.solana-governance-proposals-research/1, exit.solana-governance-research/1); for those, the description is the reference. exit_client.py and exit_mcp.py (server 1.4.0; GET /v0/research/solana/launch since that version) cover the research routes of that version except receiver registration (POST /v0/research/webhook), and also the recorded-view control reads (control state, as of, change), usage, freshness and status reads; the keyless evidence tools (exit_evidence.py) read the log files and proof bundles they check from the /v0/log/ routes. Not wrapped: the account routes under /early-access/ (challenge, enrollment, rotation, revocation, feedback), GET /v0/subjects, GET /v0/corroboration and GET /v0/contract. The client and MCP methods for the routes added after version 2026-10-26.2 (governance, layerzero, freeze, proposals, peer, graph, compare, evidence, log binding, contract watches, webhooks) were checked against a loopback stub of the description, not against the live service with a key. Some of those routes were also called with a key on the live service by the question-bank run of 3 November 2026, before the 6 November Ethereum provider release: freeze, governance, LayerZero pathway and peer, graph, compare, evidence view and log binding each answered 200 at least once (docs/q1-result-20261103T000505Z.json), and the proposals route answered 503. Contract-watch creation and the webhook routes were not called in that run. The live API document at https://api.exit-protocol.io/openapi.json is the reference for every route, parameter and limit. Requests are not retried automatically. Status, usage and freshness reads do not spend research attempts; transport rate limits still apply.
+For scripts and agents, use [AGENT-TOOLS.md](../AGENT-TOOLS.md), [exit_client.py](../exit_client.py), [exit_mcp.py](../exit_mcp.py) and [openapi.json](../openapi.json). The [served OpenAPI definition](https://api.exit-protocol.io/openapi.json) was captured on 29 December 2026 UTC. The repository snapshot is `2026-12-28.running-code.1` with 33 paths and 39 component schemas. Both snapshots have the same path names, but 30 path definitions differ from the previous repository snapshot. Check the current parameter and response definitions before using the client. Matching route names do not prove that a client understands every new field.
+
+**Earlier client tests.** The client and MCP methods for the routes added after version 2026-10-26.2 (governance, layerzero, freeze, proposals, peer, graph, compare, evidence, log binding, contract watches, webhooks) were checked against a loopback stub of the description, not against the live service with a key. Some of those routes were also called with a key on the live service by the question-bank run of 3 November 2026, before the 6 November Ethereum provider release: freeze, governance, LayerZero pathway and peer, graph, compare, evidence view and log binding each answered 200 at least once (docs/q1-result-20261103T000505Z.json), and the proposals route answered 503. Contract-watch creation and the webhook routes were not called in that run. The live API document at https://api.exit-protocol.io/openapi.json is the reference for every route, parameter and limit. Requests are not retried automatically. Status, usage and freshness reads do not spend research attempts; transport rate limits still apply.
 
 Known differences between exit_client.py and the API description (added 18 November 2026). The service checks the formats of the API description: a request id is 1 to 64 printable ASCII characters (0x21 to 0x7e), a receiver id is `hook-` and 24 hex characters, and a delivery id is a decimal number of 1 to 18 digits without a leading zero. Until tools release 2026-11-18.2, exit_client.py checked other formats before it sent: the request ids given to `evidence_view`, `log_binding`, `research_graph` and `compare_answers` had to be 8 to 128 letters, digits or `._:-`, and the ids given to `webhooks(delivery=)` and `delete_webhook` 8 to 64 letters, digits, `_` or `-`. So that client refused a delivery id of fewer than eight digits and a request id shorter than eight characters or with other printable characters, and it sent request ids of 65 to 128 characters that the service refuses. Corrected 21 November 2026: the exit_client.py of release 2026-11-18.2, in this repository since 21 November 2026, checks the formats of the API description before it sends; in the words of that release's AGENT-TOOLS.md: "Request ids are 1 to 64 printable ASCII characters (spaces excluded); webhook delivery ids are positive ASCII decimal strings of at most 18 digits; receiver ids are `hook-` followed by 24 lowercase hexadecimal digits. Invalid input is refused locally before a request." The request ids that the client creates itself (UUIDs, 36 characters) fit both. exit_client.py and exit_mcp.py never send `X-EXIT-Log-Bind`: to ask for an answer binding, send that header yourself (the example under "Answer bindings" below).
 
@@ -166,6 +168,10 @@ curl --fail --silent --show-error -X POST 'https://api.exit-protocol.io/v0/resea
 
 ## Pull-model watches
 
+**Watch and alert scope · 29 December 2026 UTC.** The [console](https://api.exit-protocol.io/) accepts a Solana mint or an Ethereum mainnet contract for research. A saved watch starts without a read. Use Check now for an on-demand comparison. Where the console offers Telegram, pair privately and confirm token stream alerts separately with `/alerts`. Only eligible future changes after the baseline qualify. A saved watch alone does not subscribe a chat. `/stop` disconnects every watch in that chat. Neither chain has a published guarantee of gap-free, all-token delivery.
+
+The separate HTTPS receiver pilot is described below. Telegram pairing uses the console. The public REST definition does not expose a Telegram enrollment route.
+
 `POST /v0/research/watch?mint=` watches a Solana token mint and `POST /v0/research/watch?contract=0x…` an Ethereum mainnet
 contract (EIP-55 checked when mixed case; `409 WATCH_CHAIN_NOT_AVAILABLE` when no Ethereum interpreter is configured). At most
 three watches per key and 300 in total across both chains; a watch ends after seven days; adding reads nothing. Nothing is read
@@ -187,7 +193,7 @@ attempt and one free answer. Choose a different request ID when you change the q
 
 | What you need | Query | What to save |
 |---|---|---|
-| The full default read | `?address=0x…` | `exit.ethereum-contract-research/13` for stETH and SKY, `/12` elsewhere, with inline evidence |
+| The full default read | `?address=0x…` | `exit.ethereum-contract-research/14` or `/13`, with inline evidence. Read the returned schema |
 | A shorter view of control | `?address=0x…&view=compact` | `exit.authority-view/1`, including `evidence.path` and `evidence.sha256` |
 | The evidence behind that shorter view | Use the returned path with the same account, without an address | The exact bytes of `exit.authority-bundle/1` |
 
@@ -231,7 +237,7 @@ Fetch the returned relative `evidence.path` from the same API origin while the
 answer is cached. This read costs no additional research attempt. Compare SHA-256
 of the exact response body, including the final newline, with the saved
 `evidence.sha256` and the original `X-EXIT-Evidence-SHA256` header. Reformatting JSON
-changes the digest. The envelope contains the /12 base answer in `answer` and, for
+changes the digest. The envelope contains the original base answer in `answer` and, for
 a matched extension, both captured exchanges in `sources`. Compare
 `answer.result_sha256` with the short view's `source_result_sha256`. This connects
 the two responses. It does not independently authenticate a provider.
@@ -252,16 +258,20 @@ Use the SHA-256 for the **exact filename** from a trusted revision of this guide
 The download contains executable Python code. In the download folder run
 `shasum -a 256` followed by the filename. Stop if the name or digest differs.
 
-- `exit-proof-e6b195ad.pyz` is the file the page offers. It checks default /13 and /12 responses
-  and compact evidence given since 10 December 2026.
+The [verification page](https://exit-protocol.io/verify/#ethereum) offers `exit-proof-efbfc3b5.pyz` (273,820 bytes). It includes the readers for /12, /13 and /14 used since 10 December 2026.
+
+```text
+efbfc3b5ec8333dec06d904b61d2447b7ca61a1d70c7f8deed41c2ae44a3e58f
+```
+
+**Historical files.** Use the current file above for new checks. The older
+`exit-proof-e6b195ad.pyz` lacks the readers in use since 28 December 2026.
 
 ```text
 e6b195ad12982171b7c6d9a068ffc6caefa2ce9bdaf8d1077ce4d2bd08683ae0
 ```
 
-Two earlier files stay at their addresses. They hold only the reader in service until
-22 December 2026, 04:38 UTC, and refuse later answers with `REPLAY_FAILED`. Use the
-file above for those answers.
+The two files below predate the reader change on 22 December 2026 at 04:38 UTC.
 
 - `exit-proof-58b2c5df.pyz` checks default /13 and /12 responses and compact evidence.
 
@@ -287,12 +297,12 @@ printf 'Expected Ethereum contract > '
 read -r contract
 printf 'Trusted body SHA-256 > '
 read -r digest
-python3 -IBS exit-proof-e6b195ad.pyz answer.json --contract "$contract" --sha256 "$digest"
+python3 -IBS exit-proof-efbfc3b5.pyz answer.json --contract "$contract" --sha256 "$digest"
 ```
 
 Look for `Evidence replayed` in the terminal or `DEFAULT_REPLAYED` with `--json`.
 This means the saved evidence reproduces the recorded answer.
-Check the block number, block hash and status. For /13 stETH, `MATCHED` requires
+Check the block number, block hash and status. For a saved /13 stETH answer, `MATCHED` requires
 two agreeing captures of the upgrade path. The ACL members remain unknown.
 For SKY, `wards.status` can report selector bytes in runtime code even when
 `wards.members` is `NOT_READ`. Those bytes alone cannot establish who can act.
@@ -300,7 +310,7 @@ An incomplete list of holders leaves other control paths unresolved.
 
 #### Short answer and evidence
 
-Use the original `exit.authority-bundle/1` containing the /12 base answer.
+Keep the original `exit.authority-bundle/1` exactly as returned.
 A new default read at another block cannot replace that envelope.
 
 Save the exact evidence body as `evidence.json` and the original compact response
@@ -315,7 +325,7 @@ printf 'Evidence SHA-256 > '
 read -r digest
 printf 'Original request ID > '
 read -r rid
-python3 -IBS exit-proof-e6b195ad.pyz evidence.json \
+python3 -IBS exit-proof-efbfc3b5.pyz evidence.json \
   --contract "$contract" --sha256 "$digest" \
   --compact compact.json --request-id "$rid"
 ```
@@ -328,7 +338,7 @@ printf 'Expected Ethereum contract > '
 read -r contract
 printf 'Evidence SHA-256 > '
 read -r digest
-python3 -IBS exit-proof-e6b195ad.pyz evidence.json \
+python3 -IBS exit-proof-efbfc3b5.pyz evidence.json \
   --contract "$contract" --sha256 "$digest"
 ```
 
