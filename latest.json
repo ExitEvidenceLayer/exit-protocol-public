@@ -40,14 +40,6 @@
   "mismatches": [
    {
     "check": "sitemap_not_behind_pages",
-    "detail": "/ changed 2026-12-27 but the sitemap says 2026-12-17"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/docs/ changed 2026-12-29 but the sitemap says 2026-12-10"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
     "detail": "/control-map/daily/ has no <lastmod> and no other check covers it"
    },
    {
@@ -56,19 +48,7 @@
    },
    {
     "check": "sitemap_not_behind_pages",
-    "detail": "/control-map/corrections/ has no <lastmod> and no other check covers it"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/control-map/by-controller/ has no <lastmod> and no other check covers it"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
     "detail": "/control-diff/ has no <lastmod> and no other check covers it"
-   },
-   {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/tools/ has no <lastmod> and no other check covers it"
    }
   ]
  },
@@ -77,15 +57,15 @@
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 7.21,
-  "block_time_utc": "2026-12-29T00:30:01+00:00",
+  "age_hours": 6.82,
+  "block_time_utc": "2026-12-30T00:30:01+00:00",
   "confirmed_on_chain": true,
-  "signature": "oYFFYLmorYUuxoWeE3XFFR2W5nBygJyqZ6uh5faiQhxy3MqDq1yNucCHCpaFMbCcG4wa4pzXDdguymMiq16baAu",
-  "size": 6228
+  "signature": "2ekR4KNkBMVyD759KCbWcgr8KRHcExexsr36qEWodxnpgJiXov1eGFrEWyEEy9g1jXwfq38yGEp3MBP1chRLdEDe",
+  "size": 6375
  },
  "newest_run": {
-  "age_hours": 7.2,
-  "at": "2026-12-29T00:30:08.701534+00:00",
+  "age_hours": 6.82,
+  "at": "2026-12-30T00:30:05.548685+00:00",
   "outcome": "ANCHORED"
  },
  "ok": false,
@@ -97,13 +77,13 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2026-12-29T07:42:22.244498+00:00",
+ "run_at": "2026-12-30T07:19:11.616840+00:00",
  "snapshot_sha256": {
-  "anchors.json": "b401c79c25e8a84dde9cb5a77c243f65eaa1051c5d6fa96744df7c95e3370e6b",
-  "leaves.json": "a3cc68652f40ed9e705b128148a129f30f03c07fcfd4f098e86ff2d690294b26",
-  "notaries.json": "a6e50cf346fe5323f3eae6ffed42496f3edfa6d983a0797153315d3fee3321c0",
-  "roots.json": "728ebfec6f41be944d3e998c9531d98e6f1a2373a0d1b1cdb8383d6024b6b4f1",
-  "runs.json": "606170c7691a503b855e71f606ce16f77acef00c980305e3943ff82f0549c82d"
+  "anchors.json": "fc4393f175bdc8fa8a522151803e74196c2abf1d95badf117d990283bce32593",
+  "leaves.json": "c1b0a3f05fe5dcf235964d73f11388bdcfe7b3271ee164690169a0b30733809a",
+  "notaries.json": "3b681570e90b9e5e09b4bccae8c42179b288d7fc6138f8398fca9ce4e315902e",
+  "roots.json": "03e03b8cc56b5e04b4994bb9eebb34a895e8fb6f575e500bdb5bd3b1acd2284f",
+  "runs.json": "e226db1599d7dbd7c40172ab704930ddbf036f6fd4c9decdcbac606152dba448"
  },
  "status": "DOCS_DRIFT",
  "verifier_sha256": "e994f57c77fa5cd4e85115cb2215f19fbbce61fe3033983a04630402ce547644",
@@ -498,13 +478,19 @@
     "memo": "EXIT-ROOT-v1 6228 6cecff82a276074dd94f9e7d5e3ea1a8d3272f89966bb0b2123902b9fdd05296 2026-12-29 6078",
     "size": 6228,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 6375 2b55fdc7008078737d9cac6fd9638a1b1ce1260312bd8b47bb1b8c8783d99a1e 2026-12-30 6228",
+    "size": 6375,
+    "why": null
    }
   ],
-  "anchors_listed": 65,
-  "leaves": 6228,
+  "anchors_listed": 66,
+  "leaves": 6375,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 64,
+  "roots_checked": 65,
   "verified": true
  }
 }
