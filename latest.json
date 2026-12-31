@@ -48,6 +48,10 @@
    },
    {
     "check": "sitemap_not_behind_pages",
+    "detail": "/control-events/ has no <lastmod> and no other check covers it"
+   },
+   {
+    "check": "sitemap_not_behind_pages",
     "detail": "/control-diff/ has no <lastmod> and no other check covers it"
    }
   ]
@@ -57,33 +61,38 @@
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 6.82,
-  "block_time_utc": "2026-12-30T00:30:01+00:00",
+  "age_hours": 6.97,
+  "block_time_utc": "2026-12-31T00:30:07+00:00",
   "confirmed_on_chain": true,
-  "signature": "2ekR4KNkBMVyD759KCbWcgr8KRHcExexsr36qEWodxnpgJiXov1eGFrEWyEEy9g1jXwfq38yGEp3MBP1chRLdEDe",
-  "size": 6375
+  "signature": "4YS3nXNtApQA1zUr4TdZsEvpQaqmjAvttEyKAmohxwUMUYKgkZ62Rv4PQpHstGxPN2irherDFyYkVqaH5fB2eKXP",
+  "size": 6522
  },
  "newest_run": {
-  "age_hours": 6.82,
-  "at": "2026-12-30T00:30:05.548685+00:00",
+  "age_hours": 6.97,
+  "at": "2026-12-31T00:30:11.715434+00:00",
   "outcome": "ANCHORED"
  },
  "ok": false,
- "rpc": "https://api.mainnet-beta.solana.com",
+ "rpc": "https://api.mainnet.solana.com",
  "rpc_attempts": [
+  {
+   "exit": 1,
+   "first_problem": "anchor 2Ju7GrZ5YyLM: the provider returned no transaction (it may be missing, not finalized yet, or older than this provider keeps); check it with --rpc and a provider that keeps older transactions",
+   "provider": "https://api.mainnet-beta.solana.com"
+  },
   {
    "exit": 0,
    "first_problem": null,
-   "provider": "https://api.mainnet-beta.solana.com"
+   "provider": "https://api.mainnet.solana.com"
   }
  ],
- "run_at": "2026-12-30T07:19:11.616840+00:00",
+ "run_at": "2026-12-31T07:28:18.788001+00:00",
  "snapshot_sha256": {
-  "anchors.json": "fc4393f175bdc8fa8a522151803e74196c2abf1d95badf117d990283bce32593",
-  "leaves.json": "c1b0a3f05fe5dcf235964d73f11388bdcfe7b3271ee164690169a0b30733809a",
-  "notaries.json": "3b681570e90b9e5e09b4bccae8c42179b288d7fc6138f8398fca9ce4e315902e",
-  "roots.json": "03e03b8cc56b5e04b4994bb9eebb34a895e8fb6f575e500bdb5bd3b1acd2284f",
-  "runs.json": "e226db1599d7dbd7c40172ab704930ddbf036f6fd4c9decdcbac606152dba448"
+  "anchors.json": "b239d01be4ff151da49c9a7ac0c7ccef8ddcd3d34a2dee734cba55da7b2a1101",
+  "leaves.json": "cdf7bc128714fa625eb4e41c40b02ca410a0741127817776c82b9bfe5ddcfa9c",
+  "notaries.json": "93be3a5ccda8d910a38133196ea6344b52de8c29d139b648bffa4ba9dbbca671",
+  "roots.json": "e599aceba6a7f857eb670fc37d511c99437497c05453f80debe1475500520e36",
+  "runs.json": "31d5b3ee270e6981e73d1791636cec43b6ab74fd0685222a4ebb534c3e6bd5fd"
  },
  "status": "DOCS_DRIFT",
  "verifier_sha256": "e994f57c77fa5cd4e85115cb2215f19fbbce61fe3033983a04630402ce547644",
@@ -484,13 +493,19 @@
     "memo": "EXIT-ROOT-v1 6375 2b55fdc7008078737d9cac6fd9638a1b1ce1260312bd8b47bb1b8c8783d99a1e 2026-12-30 6228",
     "size": 6375,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 6522 865a9e5322452fd80accb56df9c8cbf4d8c1405c313454fb610c007bdf49fcea 2026-12-31 6375",
+    "size": 6522,
+    "why": null
    }
   ],
-  "anchors_listed": 66,
-  "leaves": 6375,
+  "anchors_listed": 67,
+  "leaves": 6522,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 65,
+  "roots_checked": 66,
   "verified": true
  }
 }
