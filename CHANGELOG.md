@@ -1,5 +1,25 @@
 # Public documentation changelog
 
+## 1 January 2027 · Founder wallet report of 1 January 2027
+
+- [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md): a new report on top, with every movement since 28 November 2026: the wallet bought 39,642,526.160882 EXITP in 4 swaps that it signed (2 paid in USDC, 2 in SOL), burned nothing and moved 36,502,480.074265 EXITP into 1 new lock contract of the Streamflow program (14 December 2026). No sales. [docs/founder-report-2027-01-01-v3.json](docs/founder-report-2027-01-01-v3.json) is the machine-readable report.
+- [TOKEN.md](TOKEN.md) and [TRANSPARENCY.md](TRANSPARENCY.md) get a dated update; the earlier lines stay as written.
+
+## 31 December 2026 · Corrections counted to 31 December 2026
+
+- [CORRECTIONS.md](CORRECTIONS.md) is counted to 31 December 2026. Two corrections of December are new, both on the [daily re-read page](https://exit-protocol.io/control-map/daily/) of the Control Map: for three tokens it had not shown changes that EXIT's reads had found. The page has shown them since 18 and 26 December.
+- The page lists four Control-Change Records now, two of them from December, and names two changes that have no record. No case output was corrected in December.
+
+## 31 December 2026 · The log checker follows the Bitcoin difficulty
+
+- On 27 December 2026 the real Bitcoin difficulty fell just below a fixed lower limit in [tools/exit_log_verify.py](tools/exit_log_verify.py). From then on the `ots` command with
+  `--bitcoin` refused good OpenTimestamps proofs, and EXIT's own job did not complete the proofs of the days after. The proofs were not wrong; the limit was. The log and its anchors on Solana do not depend on this check.
+- From Bitcoin height 981792 on, the limit gives way to a chain of block headers that starts at that block and follows Bitcoin's own retarget rule. The log carries the chain as
+  `ots-headers.bin` from its first publication after this release on. With `--bitcoin explorers` both explorers must name its end. The chain shows work and that rule. It does not show that the transactions of a block are valid; your own
+  Bitcoin node checks that (`--bitcoin <node URL>`).
+- exit_evidence.py pins the new checker. Both files are those of tools release 2026-12-31.1 at https://exit-protocol.io/tools/ ; the SHA-256 values in [README.md](README.md#verify-the-client-files) are renewed in the same commit.
+- [tools/claims_check.py](tools/claims_check.py) now knows six more pages that the sitemap lists without a date (the daily page, the role page, the control events page, the weekly report and the two network pages) and asks how old they are, with tests in [test_claims_check.py](test_claims_check.py).
+
 ## 29 December 2026 · Ethereum replay, watch scope and weekly reports
 
 The [API guide](docs/API.md#replay-a-saved-ethereum-answer-offline) now pins the reader for /14 and keeps the earlier digests for historical checks.

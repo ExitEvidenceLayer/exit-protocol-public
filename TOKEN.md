@@ -101,6 +101,8 @@ to an unselected allocation or lock product.
 
 Every signature is in the report of 28 November 2026 in [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md). The evidence-log record of that report had not been delivered to the log when this update was published.
 
+**Update, 1 January 2027.** Read on 2027-01-01 01:23 UTC (slot 488408625; the balances at two providers). Since the report of 28 November 2026 the wallet bought 39,642,526.160882 EXITP in 4 swaps that it signed (2 paid in USDC, 2 in SOL), burned nothing and moved 36,502,480.074265 EXITP into 1 new lock contract of the Streamflow program (14 December 2026). Sales: none. The new contract 2M8fmMJJ… names this wallet as sender and recipient and sets the net amount of 36,320,875.695787 EXITP to unlock on 10 December 2035; withdrawal is not automatic. The wallet's token account holds 3,140,046.086618 EXITP and the 3 lock accounts hold 139,059,635.968078 EXITP; together 21.0666% of the current supply of 675,000,000.000000. As of 1 January 2027 EXIT has received no statement of purpose from the founder; EXIT states none and infers none.
+
 The monthly report ([docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md)) lists every signature, and each report is also an evidence-log
 record. If tokens leave the wallet, the founder states the purpose and EXIT records that statement as the founder's statement. (See the update of 28 November 2026 above: no statement had been received by then.)
 

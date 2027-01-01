@@ -200,6 +200,35 @@ class MainReportsTheCheck(unittest.TestCase):
         self.assertIn({'check': 'readme_hash_table', 'detail': 'unreadable: FileNotFoundError'}, out['mismatches'])
 
 
+class MainReportsTheSitemap(unittest.TestCase):
+    """main() with a sitemap and the page dates only: sitemap_not_behind_pages is asserted. NOW is 13 Nov 2025, 02:13 UTC."""
+
+    def run_main(self, rows, dates):
+        t = Tree(); self.addCleanup(t.close)
+        with tempfile.TemporaryDirectory() as live:
+            xml = ''.join('<url><loc>https://exit-protocol.io%s</loc>%s</url>' % (p, '<lastmod>%s</lastmod>' % d if d else '') for p, d in rows)
+            with open(os.path.join(live, 'sitemap.xml'), 'w') as f: f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + xml + '</urlset>')
+            with open(os.path.join(live, 'headers.json'), 'w') as f: json.dump({'headers:' + p: {'last-modified': d} for p, d in dates.items()}, f)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): cc.main(['claims_check.py', '--repo', t.dir, '--live-dir', live, '--now', '1763000000'])
+        out = json.loads(buf.getvalue()); return out['checks']['sitemap_not_behind_pages'], [m['detail'] for m in out['mismatches'] if m['check'] == 'sitemap_not_behind_pages'], out['sitemap_coverage']
+
+    FIRST = ('/', '2025-11-12'); DATE = 'Wed, 12 Nov 2025 08:00:00 GMT'
+
+    def test_pages_that_a_job_writes_pass_while_they_are_fresh(self):
+        rows = [self.FIRST] + [(p, None) for p in ('/control-map/', '/control-map/daily/', '/control-map/roles/', '/control-events/', '/control-diff/', '/network-changes/', '/network-days/')]
+        dates = {p: self.DATE for p, _ in rows}; dates['/control-diff/'] = 'Thu, 06 Nov 2025 05:15:00 GMT'
+        ok, why, cover = self.run_main(rows, dates); self.assertEqual((ok, why), (True, [])); self.assertEqual((cover['dated_checked'], len(cover['undated_fresh'])), (1, 7))
+
+    def test_a_job_that_stopped_writing_its_page_is_named(self):
+        for path, date in (('/control-map/daily/', 'Tue, 11 Nov 2025 23:40:00 GMT'), ('/control-map/roles/', 'Tue, 11 Nov 2025 22:43:00 GMT'), ('/control-events/', 'Tue, 11 Nov 2025 22:41:30 GMT'), ('/control-diff/', 'Mon, 03 Nov 2025 05:15:00 GMT'), ('/network-changes/', 'Tue, 11 Nov 2025 22:59:00 GMT'), ('/network-days/', 'Tue, 11 Nov 2025 18:52:35 GMT')):
+            ok, why, _ = self.run_main([self.FIRST, (path, None)], {'/': self.DATE, path: date}); self.assertIs(ok, False); self.assertEqual(len(why), 1); self.assertIn(path + ' is undated and its page Last-Modified', why[0])
+
+    def test_a_date_behind_its_page_and_a_page_without_any_date_are_named(self):
+        ok, why, _ = self.run_main([('/', '2025-11-11'), ('/tools/', None)], {'/': self.DATE, '/tools/': self.DATE}); self.assertIs(ok, False)
+        self.assertEqual(why, ['/ changed 2025-11-12 but the sitemap says 2025-11-11', '/tools/ has no <lastmod> and no other check covers it'])
+
+
 class ThisCheckout(unittest.TestCase):
     """The checkout this test file is in: its README table must equal its own files (the release gate N3 asked for)."""
 
