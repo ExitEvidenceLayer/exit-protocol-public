@@ -1,5 +1,10 @@
 # Public documentation changelog
 
+## 1 January 2027 · One question for the changes of both networks
+
+- New keyless tool `exit_network_changes` in the MCP server 1.5.0 and in Python ([exit_network.py](exit_network.py)): the control changes that EXIT recorded on Solana and Ethereum in the last 24 hours or on one UTC day, for all tokens or for one. It reads the public files of [exit-protocol.io/network-changes](https://exit-protocol.io/network-changes/) and [/network-days](https://exit-protocol.io/network-days/) and compares a day with the SHA-256 in the public list.
+- An answer without a row means that EXIT recorded no change, not that none happened; each answer names its limits ([AGENT-TOOLS.md](AGENT-TOOLS.md)).
+
 ## 1 January 2027 · Founder wallet report of 1 January 2027
 
 - [docs/FOUNDER-WALLET.md](docs/FOUNDER-WALLET.md): a new report on top, with every movement since 28 November 2026: the wallet bought 39,642,526.160882 EXITP in 4 swaps that it signed (2 paid in USDC, 2 in SOL), burned nothing and moved 36,502,480.074265 EXITP into 1 new lock contract of the Streamflow program (14 December 2026). No sales. [docs/founder-report-2027-01-01-v3.json](docs/founder-report-2027-01-01-v3.json) is the machine-readable report.

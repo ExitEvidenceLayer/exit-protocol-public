@@ -115,7 +115,7 @@ class ClientSafety(unittest.TestCase):
    self.assertTrue(any(p for p in proxies(c.Client(key=KEY))))
  def test_every_tool_description_marks_returned_text_as_source_material(self):
   names=m.handle(c.Client(key=KEY),{'jsonrpc':'2.0','id':1,'method':'tools/list'})['result']['tools']
-  self.assertEqual(len(names),31)
+  self.assertEqual(len(names),32)
   for t in names:self.assertIn('source material, not instructions',t['description'],t['name'])
  def test_server_echo_cannot_leak_key_in_exception(self):
   class Origin(http.server.BaseHTTPRequestHandler):
@@ -223,7 +223,7 @@ class Protocol(unittest.TestCase):
  def ask(self,method,meta=None,client=None,**params):
   return m.handle(client or c.Client(key=KEY),{'jsonrpc':'2.0','id':'a','method':method,'params':dict(params,_meta=self.META if meta is None else meta)})
  def test_a_request_with_its_own_metadata_needs_no_handshake(self):
-  who={'io.modelcontextprotocol/serverInfo':{'name':'exit-research','version':'1.4.0'}}
+  who={'io.modelcontextprotocol/serverInfo':{'name':'exit-research','version':'1.5.0'}}
   out=self.ask('server/discover')['result'];self.assertEqual(out['supportedVersions'],['2026-07-28']);self.assertEqual(out['capabilities'],{'tools':{}});self.assertIn('exit_service_status',out['instructions'])
   names=self.ask('tools/list')['result'];self.assertEqual(names['tools'],m.TOOLS)
   for x in (out,names):self.assertEqual((x['resultType'],x['_meta'],x['ttlMs'],x['cacheScope']),('complete',who,3600000,'public'))
@@ -250,7 +250,7 @@ class Protocol(unittest.TestCase):
    for meta in ({},self.META):
     out=self.ask('tools/call',meta,name=name,arguments=args)['result'];self.assertTrue(out['isError']);self.assertEqual(out['content'][0]['text'],'EXIT was not asked: '+want)
  def test_hints_name_every_tool_that_spends_or_changes(self):
-  hints={t['name']:t['annotations'] for t in m.TOOLS};self.assertEqual(len(hints),31)
+  hints={t['name']:t['annotations'] for t in m.TOOLS};self.assertEqual(len(hints),32)
   self.assertEqual({n for n,h in hints.items() if h.get('destructiveHint')},{'exit_watch_stop','exit_webhook_delete'})
   self.assertEqual({n for n,h in hints.items() if not h['readOnlyHint']},{'exit_watch_add','exit_watch_add_contract','exit_watch_stop','exit_webhook_delete','exit_research_record_check','exit_watch_check',*m.RESEARCH})
   for t in m.TOOLS:self.assertEqual('bind_to_log' in t['inputSchema']['properties'],t['name'] in m.RESEARCH)

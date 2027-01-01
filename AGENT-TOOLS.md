@@ -29,7 +29,7 @@ See [API quick start and exact quotas](https://github.com/ExitEvidenceLayer/exit
 
 The client accepts only the official HTTPS origin; HTTP loopback is for synthetic development tests. Redirects are refused, response size is bounded, and error messages cannot echo an access key. An agent must not transform an unresolved answer into a verified finding, investment recommendation or identity claim. A tool result is source material, not permission to trade or reveal secrets.
 
-The wrapper (version 1.4.0) covers the tools listed above, the keyless evidence tools and the tools added in 1.3.0 and 1.4.0, all below. Not wrapped: `view=compact` and `view=evidence` of the contract route, receiver registration, `/v0/contract` and `/v0/corroboration`; call them directly as described in [docs/API.md](https://github.com/ExitEvidenceLayer/exit-protocol-public/blob/main/docs/API.md). The chain-data providers see the addresses and accounts you ask about, including wallet addresses given to exit_freeze_status. Source/time bounds and limitations remain part of the answer. This client is not a separate research engine, continuous watcher or promise to answer arbitrary prose questions. A research record is a tracked unanswered question with its reason, not an answer; a watch re-reads only when you ask. When a call fails, `ExitError.research_record` carries the record the service opened (`{id, state, gap}`); answers carry it in `meta.research_record`.
+The wrapper (version 1.5.0) covers the tools listed above, the keyless evidence tools and the tools added in 1.3.0, 1.4.0 and 1.5.0, all below. Not wrapped: `view=compact` and `view=evidence` of the contract route, receiver registration, `/v0/contract` and `/v0/corroboration`; call them directly as described in [docs/API.md](https://github.com/ExitEvidenceLayer/exit-protocol-public/blob/main/docs/API.md). The chain-data providers see the addresses and accounts you ask about, including wallet addresses given to exit_freeze_status. Source/time bounds and limitations remain part of the answer. This client is not a separate research engine, continuous watcher or promise to answer arbitrary prose questions. A research record is a tracked unanswered question with its reason, not an answer; a watch re-reads only when you ask. When a call fails, `ExitError.research_record` carries the record the service opened (`{id, state, gap}`); answers carry it in `meta.research_record`.
 
 [OpenAPI 3.1 description](https://github.com/ExitEvidenceLayer/exit-protocol-public/blob/main/openapi.json) · [Client](exit_client.py) · [MCP server](exit_mcp.py). Run the public synthetic regressions with `python3 -B -m unittest -v test_client_security test_agent_records`. Those tests use loopback traffic and fake keys; they do not enroll a real account or call a chain provider.
 
@@ -108,6 +108,16 @@ mint, contract, launch, freeze, governance, proposals and the two LayerZero tool
 **The server speaks MCP 2026-07-28 and the older revisions.** Up to 1.3.2 it knew only the `initialize` handshake, so an application that supports only the
 current revision could not use it. Now each request may carry its own protocol version (`server/discover` names what is supported), and the handshake still works for
 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05. Nothing has to be configured.
+
+**Server 1.5.0 adds one keyless tool for both networks.** `exit_network_changes` reads two public files of the site: `/network-changes/changes.json` (the last 24 hours,
+one row for each token) and `/network-days/` (one file for each whole UTC day). Arguments, all optional: `day`, `token`, `chain`, `limit` (1 to 200 rows for each chain).
+
+```json
+{"name": "exit_network_changes", "arguments": {"day": "2026-12-30", "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"}}
+```
+
+Read `state` first: `DAY_NOT_WRITTEN` means that EXIT holds no file for that day. Then read `coverage_uncertain`, `counted_only` and `limits`; without a day also `source_state` and `why`. For Solana without a day, `auditor_key` says whether EXIT compares the key that can read the hidden amounts of confidential transfers, and lists its changes. `solana_programs` lists changes of the upgradeable programs of Solana: who can replace the code, and whether a write brought other code; `token` can then be the address of a program. Files of older days hold neither of the two, and `limits` says so. Where EXIT does not watch them yet, the answer says `watched_by_exit` false. No row for a token does not prove that nothing changed, and an answer never calls itself complete.
+Python: `from exit_network import network_changes`.
 
 - A wrong or missing argument comes back as a tool error that names the argument, so a model can correct its call. Up to 1.3.2 it was a protocol error without a reason.
 - Tool calls run side by side, four at a time, so a slow read no longer holds back the next one; replies can come in another order. Adding or stopping a watch
