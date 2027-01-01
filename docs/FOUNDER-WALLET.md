@@ -1,3 +1,68 @@
+# EXITP founder wallet report: 1 January 2027
+
+EXIT reports the founder wallet's EXITP balance every month, read-only from public Solana RPC (no wallet connection, no signing), with every movement since the previous report. This report covers the time since the report of 28 November 2026.
+
+- Wallet: `9JL2gfGKaGJzJkY2vxjLq9kdiPTGqxHnPixaEfmUiiV7`
+- EXITP mint: `5vPz2s8NtkasmVRDz5ySz27V1E8UdSpzqc9xN678jups` (token account `J6Qmi6Kesrwgc2hWq7bQbcZMgjEksWgVUkxCtCFbh8KV`)
+- Balance: **3,140,046.086618 EXITP** at slot 488408625 (2027-01-01 01:23:20 UTC); a second provider matches (slot 488408627)
+- Supply read in the same run: **675,000,000.000000 EXITP** (slot 488408630). It was 1,000,000,000 at creation; the difference of 325,000,000.000000 is exactly the 4 burns on the wallet's account, listed in the reports of their time.
+- Since the previous report: bought **39,642,526.160882**; burned **0.000000**; moved into locks **36,502,480.074265**; sales: **none**; other outgoing transfers: **none**; other incoming transfers: **none**.
+- Paid for the purchases: 200.000000 USDC, and in the purchases paid in SOL the wallet's SOL fell by 8.000013106 SOL in total, which includes network fees and account rent.
+- In locks now: **139,059,635.968078 EXITP**. Wallet balance plus locks: 21.0666% of the current supply.
+
+| Time | Signature | EXITP | Paid | What happened on chain |
+|---|---|---|---|---|
+| 2026-12-11 22:02:39 UTC | `2MwBTMwq7yhMmSwR33DV69Nc7kWifJTHrbruPrk78HA31rwUvxJ4suXosnZYi3LU47o96QEFt4MLdDT44zByDn2X` | +6,356,615.540198 | 100.000000 USDC | purchase: USDC to EXITP swap |
+| 2026-12-12 18:08:22 UTC | `3di3W2PHYqxNA9PgxwhvfvhDyP3qzftv1bHdYDQzb57fyDS9Q7QUghrukb6rJxQ6c4WHXUhKXz8ZBdqb7tufeme9` | +6,225,621.847451 | 100.000000 USDC | purchase: USDC to EXITP swap |
+| 2026-12-14 15:29:55 UTC | `4m6NMRm5drKBF1H2uQVh1rr5yHMx4PTaNZBDVpdNrCUX5Qwa4CxR6WYF9jGQ8KWYZkKbM4tLtKsF55TGT52Q3tBr` | +23,920,242.686616 | SOL change -7.000006148 | purchase: SOL to EXITP swap |
+| 2026-12-14 15:49:43 UTC | `5xH1w431oWrdFWbYnnHwb6gL7q3HGpQs5jmt9zDNG6FFcbVZTuE29B2g4ECFXzipxCfGrjDFKXi9xjcEi8yFuux8` | -36,502,480.074265 | — | moved into a Streamflow lock (see below) |
+| 2026-12-14 18:07:18 UTC | `oyroZsD6mc23wVsPkxKeDqn5QbRsMR711oAmNJAYL5mmL36FQeHTDz2D88k6Q7ZjFKDcRYpMz7Jj5mBPvuFQ37s` | — | — | no EXITP moved on the wallet's account (the lock program collected its fee from a lock's escrow) |
+| 2026-12-16 03:00:17 UTC | `4NF6YKCdNo8BDWHZarBfipPz5RMegmPu4N8Xx7jeej5R2s9oeBpRSiDiD6pMZaUoeAv21sRYt7NTijzqXpCaUQuZ` | +3,140,046.086617 | SOL change -1.000006958 | purchase: SOL to EXITP swap |
+
+Previous balance plus these movements equals the balance above, to the last unit. Each signature can be checked on any Solana explorer.
+
+10 different transactions were read for this report at api.mainnet-beta.solana.com: the 6 in the table and every transaction on the 3 escrow accounts of the locks. The tool also asks public.rpc.solanavibestation.com and stops asking after two failures in a row; no transaction was returned there on the day of the report, so the transactions rest on one provider. The balances were read at two.
+
+## The locks
+
+Each lock is a contract of the Streamflow program (`strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m`). The sender and the recipient named in each contract are the founder wallet.
+
+- Contract `A3wDnbNCpKotNCR5Z3Hxu3son1A4k8aFqwG5zBgSbvXY`, created 2026-11-24 13:23:54 UTC in `3k2SZDkodDS9DNGT9T4hpjwCtZhs1yKQxtjdZYKWx2DcjgmCRfCYNz4izVpHn36mj1EsjCLTKmSickjB4p9D4sxP`.
+  - Moved in: 96,547,326.836376 EXITP. Taken out of the escrow account since: 480,334.959384 EXITP (the program's fee, step ClaimRoutedFee). In the escrow account `2BEpcsHTGDWaKHL16WYyrtdcUsTcfAQNx45j41HpTYVm` now: **96,066,991.876992 EXITP**; second provider: matches.
+  - Terms in the Create instruction: the whole net amount (96,066,991.876992 EXITP) unlocks at 2030-10-09 21:00:00 UTC; withdrawal is not automatic. Flags set to no: cancelable by sender, cancelable by recipient, transferable by sender, transferable by recipient, can topup, automatic withdrawal.
+- Contract `E7p5b3S79oiHwzNVqQrhepXxKBtRRKo5Bad1shfKPWpv`, created 2026-11-24 14:06:04 UTC in `4S8xagMfXLCqhVnnWLzsBJBqFNHoo2zwZjsBsdXVvrbYpigwvmsbWhWMr4AHTUR3rBeGJK4qPAsNpMuPL1zowBmw`.
+  - Moved in: 6,705,127.237275 EXITP. Taken out of the escrow account since: 33,358.841976 EXITP (the program's fee, step ClaimRoutedFee). In the escrow account `9hKvFLHX4poGtM3xKijvQCVv3vd1QcbZyMcD9jfrEo1r` now: **6,671,768.395299 EXITP**; second provider: matches.
+  - Terms in the Create instruction: the whole net amount (6,671,768.395299 EXITP) unlocks at 2033-11-09 21:00:00 UTC; withdrawal is not automatic. Flags set to no: cancelable by sender, cancelable by recipient, transferable by sender, transferable by recipient, can topup, automatic withdrawal.
+- Contract `2M8fmMJJ92aXQZaQhBhBb4ChWq3QphBETXfXaYjA73tW`, created 2026-12-14 15:49:43 UTC in `5xH1w431oWrdFWbYnnHwb6gL7q3HGpQs5jmt9zDNG6FFcbVZTuE29B2g4ECFXzipxCfGrjDFKXi9xjcEi8yFuux8`.
+  - Moved in: 36,502,480.074265 EXITP. Taken out of the escrow account since: 181,604.378478 EXITP (the program's fee, step ClaimRoutedFee). In the escrow account `C5fidx8YJyo7SsHhTg4BaemwDFzCr95ggtkFxRbwJVB8` now: **36,320,875.695787 EXITP**; second provider: matches.
+  - Terms in the Create instruction: the whole net amount (36,320,875.695787 EXITP) unlocks at 2035-12-10 21:00:00 UTC; withdrawal is not automatic. Flags set to no: cancelable by sender, cancelable by recipient, transferable by sender, transferable by recipient, can topup, automatic withdrawal.
+
+The terms are decoded with the instruction layout that the Streamflow SDK publishes. EXIT did not test whether the program enforces them as its documentation says.
+
+## Purpose (the founder's statement)
+
+The chain shows what happened, not why. The report of 3 November 2026 said that if tokens leave the wallet, the founder states the purpose and EXIT records it as the founder's statement.
+
+As of 1 January 2027 EXIT has received no statement of purpose from the founder for these movements. EXIT states none and infers none. If the founder gives one later, it is added here as a dated note and recorded as the founder's statement.
+
+## The pool-creator role
+
+Pool `J3mPv9st8YeBzWHbth4KcRn87BkMrAFniVYWy6xy5YU4` (not migrated). Creator trading fees not yet claimed: **41.985906 USDC**. Claims since the previous report: **none**. New transactions on the proxy account `dtsvMPr3mNMPfm4TGU9UeCQZkZy7iXjAwhYEz9HMYK7` since the previous report: 0.
+
+Limits:
+
+- Covers the wallet's current EXITP token account (every signature on it); a closed earlier token account, or EXITP held by another wallet of the same person, would not appear.
+- Kinds describe the on-chain action; the purpose of a burn, a lock or an outgoing transfer is stated by the founder and recorded as the founder's statement.
+- Lock terms are decoded from the Create instruction with the layout the Streamflow SDK publishes; whether the program enforces them as its documentation says was not tested.
+- The SOL change of a purchase includes network fees and account rent, so it is an upper bound on the price paid.
+- Who controls the wallet is not shown by the chain.
+
+Machine-readable report: [founder-report-2027-01-01-v3.json](founder-report-2027-01-01-v3.json) (format `exit.founder-wallet-report/3`, SHA-256 `453fd12b45a786370ecfa8293403091143dd6222ecc8346e8a78a24507a57680`). The JSON field named `purpose` holds the label of the on-chain action, not a purpose. Its evidence-log record had not been delivered to the log when this page was published.
+
+---
+
+The earlier reports follow unchanged.
+
 # EXITP founder wallet report: 28 November 2026
 
 EXIT reports the founder wallet's EXITP balance every month, read-only from public Solana RPC (no wallet connection, no signing), with every movement since the previous report. This report covers the time since the report of 3 November 2026. It is outside the monthly schedule.
