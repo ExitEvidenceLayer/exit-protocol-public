@@ -28,7 +28,9 @@ ots    Checks the OpenTimestamps proofs of the anchor memos (SPEC.txt section 4a
        lists. With --bitcoin it also checks every Bitcoin attestation against the block header at its height:
        "explorers" asks two public explorers (a convenience, not independent), an http(s) URL is your own Bitcoin Core
        node (--bitcoin-cookie FILE: its .cookie file), any other value is a file of "<height> <160 hex>" header lines you
-       trust. Without --bitcoin the Bitcoin part is reported NOT CHECKED. Pending proofs are counted, never passed.
+       trust. From Bitcoin height 981792 on the header must also stand in the header chain SOURCE/ots-headers.bin (or read from
+       the explorers), which is checked from a pinned block by Bitcoin's own retarget rule; your own node checks that itself.
+       Without --bitcoin the Bitcoin part is reported NOT CHECKED. Pending proofs are counted, never passed.
 --trust github,dns,site  First requires the notary keys to be the same in three copies kept apart, and refuses (exit 1) before any
        other check when one copy is missing, malformed or lists other keys: the log's notaries.json (SOURCE/notaries.json, or --notaries,
        or https://exit-protocol.io/log/notaries.json for proof without --notaries), NOTARIES.md in the public repository
@@ -708,8 +710,8 @@ MAX_HASH_WORK = 1 << 18         # bytes hashed by the ops of one parse (a crafte
 USER_AGENT = 'Mozilla/5.0 (compatible)'     # generic: names nobody to the explorers, nodes or calendars
 # Difficulty floor (DESIGN-OTS 7.1): the target of Bitcoin block 900000 (nBits 0x17023774, block hash
 # 000000000000000000010538edbfd2d5b809a33dd83f284aeea41c6d0d96968a, read from two explorers on 18 Nov 2026). A header whose own
-# target is easier than this is refused (NOT_CHECKED, never VERIFIED). If real difficulty ever fell below it, only a reviewed
-# successor may lower the floor.
+# target is easier than this is refused (NOT_CHECKED, never VERIFIED). Real difficulty fell below it on 27 Dec 2026 at height
+# 981792 (F-227). The floor was not lowered: from that height on the header chain below takes its place.
 FLOOR_BITS = 0x17023774
 EXPLORERS = ('https://blockstream.info/api', 'https://mempool.space/api')
 NET_TIMEOUT = 20
@@ -729,6 +731,10 @@ class OtsError(ValueError):
 
 class NetDeadline(OtsError):
     """No complete reply within the wall-clock limit of one network call."""
+
+
+class TooYoung(OtsError):
+    """The block has too few confirmations yet: wait, nothing is wrong."""
 
 
 class TooLarge(OtsError):
@@ -1107,9 +1113,155 @@ def check_header(header, block_hash_hex=None, floor_target=FLOOR_TARGET):
     return hx, bytes(header[36:68]), int.from_bytes(header[68:72], 'little')
 
 
+# ---------------------------------------------------------------- the header chain from a pinned block (F-227)
+#
+# From height PIN_HEIGHT on no fixed difficulty floor applies. A header counts there only when it stands in a chain that starts at
+# the pinned block, in which every header names the hash of the one before, meets its own target, and carries the nBits that
+# Bitcoin's own retarget rule gives. Two sources must name the same block hash at the end of the chain, six blocks below the
+# lower of their tips. What this shows: work and the retarget rule from the pin on, and that two public sources name this chain.
+# What it does not show: that the transactions in the blocks are valid, or that no heavier chain exists that both sources hide.
+# Below PIN_HEIGHT the fixed floor stays as it was.
+PIN_HEIGHT = 981792             # first block of a retarget period, 27 Dec 2026, read from two explorers on 31 Dec 2026
+PIN_HASH = '00000000000000000001ccca3c473aaeff098227ccc95e14941237cd37284894'
+PERIOD, PERIOD_SECONDS = 2016, 14 * 24 * 3600
+LIMIT_TARGET = bits_to_target(0x1d00ffff)                   # Bitcoin's proof-of-work limit
+CHAIN_DEPTH = 6                 # the chain ends this many blocks below the lower tip
+CHAIN_BACK = 144                # confirmed end gap: the lower tip less six may stand this far below the stored end (a slow source);
+                                # as a raw gap between the tip and the stored end that is 138 blocks. Further is a rollback
+CHAIN_STEP = 1008               # headers added in one call of extend_chain at most
+CHAIN_LIVE = 4032               # headers the command line reads from the explorers by itself at most (about 400 questions)
+CHAIN_MAX = 80 * 2016 * 26 * 8  # bytes of a chain file (about eight years)
+
+
+class ChainRefused(OtsError):
+    """A header, a file or a source contradicts the chain: nothing is verified and nothing is replaced."""
+
+
+class ChainUnavailable(Exception):
+    """The chain does not reach the height, or no source answered. Not a refusal and never a verified result."""
+
+
+def target_to_bits(target):
+    """The compact form Bitcoin stores (arith_uint256::GetCompact for a positive value)."""
+    size = (target.bit_length() + 7) // 8
+    word = target << 8 * (3 - size) if size <= 3 else target >> 8 * (size - 3)
+    if word & 0x800000:
+        word, size = word >> 8, size + 1
+    return size << 24 | word
+
+
+def next_bits(bits, first_time, last_time):
+    """nBits of the period after one that has nBits `bits` and whose first and last headers have these times."""
+    span = min(max(last_time - first_time, PERIOD_SECONDS // 4), PERIOD_SECONDS * 4)
+    return target_to_bits(min(bits_to_target(bits) * span // PERIOD_SECONDS, LIMIT_TARGET))
+
+
+def _u32(header, at):
+    return int.from_bytes(header[at:at + 4], 'little')
+
+
+class HeaderChain:
+    """80-byte headers from the pinned block on, each checked when it is added. bytes(data) is the stored form."""
+
+    def __init__(self, data=b''):
+        if len(data) % 80 or len(data) > CHAIN_MAX:
+            raise ChainRefused('chain file is not a list of 80-byte headers')
+        self.data, self.last_hash = bytearray(), None
+        for i in range(0, len(data), 80):
+            self.add(bytes(data[i:i + 80]))
+
+    @property
+    def height(self):
+        return PIN_HEIGHT + len(self.data) // 80 - 1        # PIN_HEIGHT - 1 while empty
+
+    def at(self, height):
+        if type(height) is not int or not PIN_HEIGHT <= height <= self.height:
+            raise ChainUnavailable('header chain ends at %d' % self.height)
+        i = (height - PIN_HEIGHT) * 80
+        return bytes(self.data[i:i + 80])
+
+    def hash_at(self, height):
+        return sha256d(self.at(height))[::-1].hex()
+
+    def add(self, header):
+        height = self.height + 1
+        hx, _, when = check_header(header, None, None)
+        if height == PIN_HEIGHT:
+            if hx != PIN_HASH:
+                raise ChainRefused('chain does not start at the pinned block')
+        else:
+            before = self.at(height - 1)
+            if header[4:36][::-1].hex() != self.last_hash:
+                raise ChainRefused('header %d does not follow the one before' % height)
+            want = _u32(before, 72)
+            if height % PERIOD == 0:
+                want = next_bits(want, _u32(self.at(height - PERIOD), 68), _u32(before, 68))
+            if _u32(header, 72) != want:
+                raise ChainRefused('header %d has another difficulty than the retarget rule gives' % height)
+            past = sorted(_u32(self.at(h), 68) for h in range(max(PIN_HEIGHT, height - 11), height))
+            if len(past) == 11 and when <= past[5]:
+                raise ChainRefused('header %d is not later than the median of the eleven before' % height)
+        self.data += header
+        self.last_hash = hx
+
+    def copy(self):
+        new = HeaderChain()
+        new.data, new.last_hash = bytearray(self.data), self.last_hash
+        return new
+
+
+def extend_chain(chain, source):
+    """Returns a longer checked chain, or the same object when there is nothing to add. The given chain is never changed. Both
+    sources must name the same hash at the stored end and at the new end; a difference is ChainRefused, no usable answer is
+    ChainUnavailable. The headers between come from one source: the links to the agreed end hash bind them. When the lower tip
+    stands a little below the stored end, the agreement is asked at the highest confirmed block both can name. The gap is measured
+    from the confirmed end, the lower tip less CHAIN_DEPTH; a gap over CHAIN_BACK is a rollback and is refused."""
+    try:
+        end = min(source.tip() - CHAIN_DEPTH, chain.height + CHAIN_STEP)
+        if chain.last_hash is not None:
+            if end < chain.height - CHAIN_BACK:
+                raise ChainRefused('confirmed end %d stands more than %d blocks below the stored chain %d' % (end, CHAIN_BACK, chain.height))
+            both = min(end, chain.height)
+            if both < PIN_HEIGHT:
+                raise ChainUnavailable('a source stands below the pinned block')
+            if source.agreed_hash(both) != chain.hash_at(both):
+                raise ChainRefused('the sources name another block at height %d than the stored chain' % both)
+        if end <= chain.height:
+            return chain
+        want, new = source.agreed_hash(end), chain.copy()
+        while new.height < end:
+            for header in source.batch(new.height + 1, end):
+                new.add(header)
+        if new.last_hash != want:
+            raise ChainRefused('the headers do not lead to the agreed block at height %d' % end)
+        return new
+    except ChainRefused:
+        raise
+    except (ValueError, OSError) as e:                      # OtsError is a ValueError, urllib.error.URLError an OSError
+        raise ChainUnavailable('%s while the header chain was read' % ' '.join([type(e).__name__, *map(str, [getattr(e, 'code', None)] if type(getattr(e, 'code', None)) is int else [])]))
+
+
+def chain_to(source, heights):
+    """For a reader with the two explorers: makes source.chain reach the highest of these heights, from a given chain or from the
+    pinned block. A stored chain is held against both explorers first, also when it is long enough."""
+    high = max(heights, default=0)
+    if high < PIN_HEIGHT:
+        return
+    chain = source.chain or HeaderChain()
+    if high - chain.height > CHAIN_LIVE:
+        raise ChainUnavailable('block %d lies %d headers past the chain given; a newer chain file is needed' % (high, high - chain.height))
+    while True:
+        longer = extend_chain(chain, source)
+        done, chain = longer is chain or longer.height >= high, longer
+        if done:
+            break
+    source.chain = chain
+
+
 class HeaderFile:
     """--headers FILE: '<height> <hex>' per line. No tip is known, so confirmations are not checked."""
     name = 'headers file'
+    chain = None
 
     def __init__(self, text):
         self.headers = {}
@@ -1182,7 +1334,7 @@ def read_body(resp, limit, end, clock=time.monotonic):
     return body
 
 
-def _ots_get(url, opener, timeout=NET_TIMEOUT, data=None, headers=None):
+def _ots_get(url, opener, timeout=NET_TIMEOUT, data=None, headers=None, limit=NET_LIMIT):
     req = urllib.request.Request(url, data=data, headers=dict({'User-Agent': USER_AGENT}, **(headers or {})))
     end = time.monotonic() + timeout
 
@@ -1190,7 +1342,7 @@ def _ots_get(url, opener, timeout=NET_TIMEOUT, data=None, headers=None):
         with opener.open(req, timeout=timeout) as resp:
             if resp.status != 200:
                 raise OtsError('HTTP %d from %s' % (resp.status, url))
-            return read_body(resp, NET_LIMIT, end)
+            return read_body(resp, limit, end)
     return bounded_call(work, timeout)
 
 
@@ -1225,6 +1377,7 @@ class Explorers:
         self.bases = bases
         self.timeout = timeout
         self._headers, self._tip = {}, None
+        self.chain = None                                   # a HeaderChain, set by the caller
 
     def _text(self, url):
         return _ots_get(url, self.opener, timeout=_timeout_of(self.timeout)).decode('ascii').strip()
@@ -1245,6 +1398,47 @@ class Explorers:
             raise OtsError('explorers disagree on block %d' % height)
         self._headers[height] = (seen[0][0], bytes.fromhex(seen[0][1]))
         return self._headers[height]
+
+    def agreed_hash(self, height):
+        """The block hash at this height, equal in both explorers. A difference raises ChainRefused."""
+        seen = []
+        for base in self.bases:
+            h = self._text('%s/block-height/%d' % (base, height))
+            if not re.fullmatch(r'[0-9a-f]{64}', h):
+                raise OtsError('explorer gave a malformed block hash')
+            seen.append(h)
+        if len(set(seen)) != 1:
+            raise ChainRefused('explorers disagree on block %d' % height)
+        return seen[0]
+
+    def batch(self, first, last):
+        """Up to ten headers from `first` on, never past `last`, in order, built from the fields one explorer lists. The caller
+        checks each one; the second explorer is asked only when the first gives no answer."""
+        for n, base in enumerate(self.bases):
+            try:
+                rows = json.loads(_ots_get('%s/blocks/%d' % (base, min(last, first + 9)), self.opener, timeout=_timeout_of(self.timeout)))
+                break
+            except (OSError, ValueError):
+                if n == len(self.bases) - 1:
+                    raise
+        try:
+            by = {r['height']: r for r in rows}
+            out = []
+            while first + len(out) in by and first + len(out) <= last:
+                r = by[first + len(out)]
+                header = b''.join((r['version'].to_bytes(4, 'little', signed=r['version'] < 0), bytes.fromhex(r['previousblockhash'])[::-1],
+                                   bytes.fromhex(r['merkle_root'])[::-1], r['timestamp'].to_bytes(4, 'little'),
+                                   r['bits'].to_bytes(4, 'little'), r['nonce'].to_bytes(4, 'little')))
+                if sha256d(header)[::-1].hex() != r['id']:
+                    raise ChainRefused('listed fields of block %d do not give its hash' % r['height'])
+                out.append(header)
+        except (KeyError, TypeError, AttributeError, OverflowError, ValueError) as e:
+            if isinstance(e, ChainRefused):
+                raise
+            raise OtsError('explorer gave a malformed block list')
+        if not out:
+            raise OtsError('explorer list does not hold block %d' % first)
+        return out
 
     def tip(self):
         if self._tip is None:
@@ -1267,6 +1461,8 @@ class Rpc:
     node's cookie file (text "user:password"); both are sent only as an HTTP Basic Authorization header, and the URL that is
     opened carries no credentials."""
     name = 'your own Bitcoin Core node'
+    chain = None
+    full_node = True                                        # the node has checked every rule itself, the retarget rule too
 
     def __init__(self, url, opener=None, cookie=None, timeout=None):
         if not re.match(r'https?://', url):
@@ -1310,6 +1506,10 @@ class Rpc:
         if not isinstance(h, str) or not re.fullmatch(r'[0-9a-f]{64}', h) or not isinstance(hx, str) or \
                 not re.fullmatch(r'[0-9a-f]{160}', hx):
             raise OtsError('node gave a malformed hash or header')
+        if height >= PIN_HEIGHT:
+            seen = self.call('getblockheader', h, True)
+            if not isinstance(seen, dict) or type(seen.get('confirmations')) is not int or seen['confirmations'] < 1 or seen.get('height') != height:
+                raise OtsError('node does not call block %d part of its best chain' % height)
         return h, bytes.fromhex(hx)
 
     def tip(self):
@@ -1325,8 +1525,17 @@ def check_bitcoin(msg, height, source, floor_target=FLOOR_TARGET, min_confirmati
     """One Bitcoin attestation: msg must be the merkle root of the header at height. Returns a dict; raises OtsError."""
     if msg is None or len(msg) != 32:
         raise OtsError('Bitcoin attestation on a message that is not 32 bytes')
-    block_hash, header = source.header(height)
-    hx, root, t = check_header(header, block_hash, floor_target)
+    chained = height >= PIN_HEIGHT and floor_target is not None
+    if chained and not getattr(source, 'full_node', False):
+        if getattr(source, 'chain', None) is None:
+            raise ChainUnavailable('no header chain for block %d (from height %d on it is needed)' % (height, PIN_HEIGHT))
+        known = source.chain.at(height)
+        block_hash, header = source.header(height)
+        if header != known:
+            raise ChainRefused('block %d is not the one in the checked header chain' % height)
+    else:
+        block_hash, header = source.header(height)
+    hx, root, t = check_header(header, block_hash, None if chained else floor_target)
     if root != msg:
         raise OtsError('proof value differs from the merkle root of block %d' % height)
     out = {'height': height, 'block_hash': hx, 'time': datetime.fromtimestamp(t, timezone.utc).isoformat().replace('+00:00', 'Z')}
@@ -1334,7 +1543,7 @@ def check_bitcoin(msg, height, source, floor_target=FLOOR_TARGET, min_confirmati
     if tip is not None:
         out['confirmations'] = tip - height + 1
         if min_confirmations is not None and tip - height < min_confirmations:
-            raise OtsError('only %d confirmations, needs %d' % (tip - height + 1, min_confirmations + 1))
+            raise TooYoung('only %d confirmations, needs %d' % (tip - height + 1, min_confirmations + 1))
     return out
 
 
@@ -1397,7 +1606,7 @@ def check_against_log(statement, anchors_doc, roots_doc):
 
 
 # ---------------------------------------------------------------- ots: the OpenTimestamps proofs of the anchor memos (SPEC 4a)
-# The block above restates exit_ots_verify.py (reference c1a30eaa, `MAGIC = ` up to `def _read(`) with four names renamed so that
+# The block above restates exit_ots_verify.py (reference 53239204, `MAGIC = ` up to `def _read(`) with four names renamed so that
 # they do not collide with this file: MEMO, PROVES, NOT_PROVEN and _get get the prefix OTS_ / _ots_. Nothing else differs.
 
 OTS_FORMAT = 'exit.evidence-log-ots/1'
@@ -1415,6 +1624,20 @@ def _ots_read(base, name, limit):
     if len(body) > limit:
         raise ValueError('file larger than %d bytes' % limit)
     return body
+
+
+def _ots_chain(base, doc):
+    """The published header chain (SPEC 4a), or None when ots.json names none. Its own rules are checked while it is read."""
+    named = doc.get('header_chain')
+    if named is None:
+        return None
+    if not isinstance(named, dict) or named.get('file') != 'ots-headers.bin':
+        raise OtsError('ots.json header_chain malformed')
+    data = _ots_read(base, 'ots-headers.bin', CHAIN_MAX)
+    chain = HeaderChain(data)
+    if hashlib.sha256(data).hexdigest() != named.get('sha256') or (chain.height, chain.last_hash) != (named.get('to'), named.get('last')):
+        raise OtsError('header chain differs from what ots.json lists')
+    return chain
 
 
 def _bitcoin_source(spec, cookie_file):
@@ -1482,14 +1705,22 @@ def cmd_ots(argv):
     anchors_doc, roots_doc = load(base + 'anchors.json'), load(base + 'roots.json')
     source = _bitcoin_source(opts.get('--bitcoin'), opts.get('--bitcoin-cookie'))
     results, problems, seen = [], [], set()
+    if source is not None and not getattr(source, 'full_node', False):
+        try:
+            source.chain = _ots_chain(base, doc)
+            if isinstance(source, Explorers):
+                chain_to(source, [h for e in doc['entries'] if isinstance(e, dict) for h in e.get('bitcoin_heights') or () if type(h) is int])
+        except (ChainUnavailable, OtsError, OSError, http.client.HTTPException) as x:
+            source.chain = None
+            problems.append('header chain: %s' % (str(x) if isinstance(x, (ChainUnavailable, OtsError)) else 'unavailable: ' + type(x).__name__))
     for e in doc['entries']:
         try:
             if not isinstance(e, dict) or e.get('statement') in seen:
                 raise OtsError('entry malformed or repeated')
             seen.add(e['statement'])
             results.append(ots_entry(e, lambda name, limit: _ots_read(base, name, limit), anchors_doc, roots_doc, source))
-        except (OtsError, ValueError, TypeError, KeyError, OSError, http.client.HTTPException) as x:
-            why = str(x) if isinstance(x, OtsError) else 'malformed or unavailable: ' + type(x).__name__
+        except (OtsError, ChainUnavailable, ValueError, TypeError, KeyError, OSError, http.client.HTTPException) as x:
+            why = str(x) if isinstance(x, (OtsError, ChainUnavailable)) else 'malformed or unavailable: ' + type(x).__name__
             problems.append('%s: %s' % (e.get('statement') if isinstance(e, dict) else '?', why))
     anchored = {a.get('signature') for a in anchors_doc.get('anchors', []) if isinstance(a, dict)}
     proved = {r_sig for r_sig in (e.get('anchor_signature') for e in doc['entries'] if isinstance(e, dict))}

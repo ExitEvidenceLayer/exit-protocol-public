@@ -17,7 +17,9 @@ Checks (each a named boolean; the exit code is 0 only when all hold):
                             it (only /log/); no dated entry checked at all fails; sitemap_coverage in the output states what was checked.
                             v4 (21 Nov): an undated entry listed in UNDATED_FRESH (only /control-map/, rebuilt every night after the
                             00:30 UTC anchor) passes only when its page's HTTP Last-Modified is at most 26 hours old and not in the future;
-                            an unreadable date is a mismatch
+                            an unreadable date is a mismatch; v5 (29 Dec): the daily page, the role page (at most 26 hours) and the weekly
+                            report (at most 8 days) are listed there too; v6 (31 Dec): the control events page (at most 26 hours) too; v7 (1 Jan 2027): the
+                            two network pages, /network-changes/ (at most 26 hours) and /network-days/ (one file a day, at most 30 hours)
   status_client_row_version the STATUS.md row "Public script/agent client" names the API description version it describes, and that
                             version equals the repository's openapi.json info.version (the sentence about the copy, checked against the copy —
                             added 2 November after that sentence was found a version behind); when exit_mcp.py is in the checkout, the row's
@@ -65,7 +67,9 @@ ROW_FLAGS = {                     # STATUS.md row label fragment -> live_* flags
     'LayerZero V2 pathway and peer': ('live_layerzero_research', 'live_layerzero_peer'), 'Launch facts of a pump.fun mint': ('live_launch_facts',)}
 ROW_VERSION = re.compile(r'version (\d{4}-\d{2}-\d{2}\.(?:[a-z][a-z-]*\.)?\d+(?:\.[a-z][a-z-]*\.\d+)*)')
 UNDATED_OK = {'/log/': 'anchor_within_26h and run_within_26h of the log sentinel (the daily run rewrites /log/ at 00:30 UTC)'}
-UNDATED_FRESH = {'/control-map/': 26 * 3600}   # v4: rebuilt every night after the daily anchor; its own Last-Modified is checked here
+UNDATED_FRESH = {'/control-map/': 26 * 3600,           # v4: rebuilt every night after the daily anchor; its own Last-Modified is checked here
+                 '/control-map/daily/': 26 * 3600, '/control-map/roles/': 26 * 3600, '/control-events/': 26 * 3600, '/control-diff/': 8 * 86400,
+                 '/network-changes/': 26 * 3600, '/network-days/': 30 * 3600}   # v5: pages that a daily or a weekly job writes
 UNTIL = re.compile(r'(open|runs|available)\s+(until|to|through)\s+24\s+November\s+2026', re.I)
 HEX64 = re.compile(r'(?<![0-9A-Za-z])[0-9A-Fa-f]{64}(?![0-9A-Za-z])')          # a SHA-256 value as README.md writes it
 TICKED_FILE = re.compile(r'`([A-Za-z0-9_./][A-Za-z0-9_./-]*\.[A-Za-z0-9]+)`')     # a file name in backticks: no spaces, has an extension
