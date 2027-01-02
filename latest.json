@@ -8,56 +8,60 @@
  },
  "claims": {
   "api_description": {
-   "live": "2026-12-28.running-code.1",
+   "live": "2027-01-01.own-indexes.1",
    "repository": "2026-12-28.running-code.1"
   },
   "checks": {
-   "api_description_version": true,
+   "api_description_version": false,
    "api_md_schema_ids": true,
    "free_period_wording": true,
    "live_rows_match_flags": true,
-   "readme_hash_table": true,
+   "readme_hash_table": false,
    "reanchor_wording": true,
-   "sitemap_not_behind_pages": false,
+   "sitemap_not_behind_pages": true,
    "spec_version_matches": true,
    "status_client_row_version": true
   },
   "client_row": {
    "files_checked": true,
-   "mcp_server_version": "1.4.0",
-   "mcp_tools": 31,
+   "mcp_server_version": "1.5.0",
+   "mcp_tools": 32,
    "repository_openapi_version": "2026-12-28.running-code.1",
-   "row_server": "1.4.0",
+   "row_server": "1.5.0",
    "row_servers_named": [
-    "1.4.0"
+    "1.5.0"
    ],
    "row_tool_counts_named": [
-    "31"
+    "32"
    ],
-   "row_tools": 31,
+   "row_tools": 32,
    "version_in_row": "2026-12-28.running-code.1"
   },
   "mismatches": [
    {
-    "check": "sitemap_not_behind_pages",
-    "detail": "/ changed 2026-12-31 but the sitemap says 2026-12-27"
+    "check": "api_description_version",
+    "detail": "repository 2026-12-28.running-code.1, live 2027-01-01.own-indexes.1"
+   },
+   {
+    "check": "readme_hash_table",
+    "detail": "README.md line 107 lists exit_network.py, which is not in the checkout, so its value was not checked"
    }
   ]
  },
- "commit": "4e727b40a72c6b90478edf549699354206f87ad4",
+ "commit": "4d96735bea9a75026a379f26cf630c1005a01ce1",
  "format": "exit.log-sentinel/3",
  "log": "https://exit-protocol.io/log/",
  "log_ok": true,
  "newest_anchor": {
-  "age_hours": 7.18,
-  "block_time_utc": "2027-01-01T00:30:01+00:00",
+  "age_hours": 6.67,
+  "block_time_utc": "2027-01-02T00:30:02+00:00",
   "confirmed_on_chain": true,
-  "signature": "Uh4T6C6VMdQdhZBrwT2UxBhVM8cvdP7dCrLBRDa5fGignKvzJDjHaY6hR7ic8WiX3d1oLAPPWraGj7YFWu5v2MR",
-  "size": 6671
+  "signature": "3MLzChZxneUvXw4gxTwxt4DqXgzgPUPAbvZQuvjEd4gRqieE7R7y62TGr6uLzR2vpw2FvqavjyjwmSQBXPyS5HAE",
+  "size": 6820
  },
  "newest_run": {
-  "age_hours": 7.18,
-  "at": "2027-01-01T00:30:05.608156+00:00",
+  "age_hours": 6.67,
+  "at": "2027-01-02T00:30:06.629159+00:00",
   "outcome": "ANCHORED"
  },
  "ok": false,
@@ -69,13 +73,13 @@
    "provider": "https://api.mainnet-beta.solana.com"
   }
  ],
- "run_at": "2027-01-01T07:41:03.056711+00:00",
+ "run_at": "2027-01-02T07:10:00.843887+00:00",
  "snapshot_sha256": {
-  "anchors.json": "3da85fa2433e86f8364b81e35fa43679f2cbae622ac7869838adfe09deaecf46",
-  "leaves.json": "e224e659ffcf54933e546292006e7dc91a47bb698c0a5377de1f0b98c6e1bb30",
-  "notaries.json": "98d66c1fff3ed30bd2bfc61dea4622cb97b911b45436d852a2d040f61645883c",
-  "roots.json": "fafefeb243b7896c993ac697261877b58735e24420aaa0d76182ed41c7e66d1a",
-  "runs.json": "5f1f05d29849f60310665aa8e881b3ec0d0753fd1458a5674f33b0bb7dc7145b"
+  "anchors.json": "6257b0d2d8a6acc4a5f5da1b7dc2f6ad409ee60b7c58b81982f6546bec4f84fb",
+  "leaves.json": "9e35e1fc5950b4eda543347dd4cdf27e4decf32cd303e1ea20c4bc51b8896ce0",
+  "notaries.json": "8ffd01fdae35da99eae671d5dbc61c1c92cf8160ec634a7010f68e51e5782e2e",
+  "roots.json": "6eda197a82090b0c3fade7a7b4e88e84177325914c89ac00bdab15a828c0845c",
+  "runs.json": "069d3a5c0066b46cbadc557664128a995e3d870750cb3bba4bb608374fc47021"
  },
  "status": "DOCS_DRIFT",
  "verifier_sha256": "de594d6c019b604017d4671b6f34e6f1782bd827b0eb081cdb69c355dab0d139",
@@ -488,13 +492,19 @@
     "memo": "EXIT-ROOT-v1 6671 6c48b0f9a1bec074818383bb793707d7ffdaf9fcb1e084a00b5dac5e06f5fbeb 2027-01-01 6522",
     "size": 6671,
     "why": null
+   },
+   {
+    "anchor_ok": true,
+    "memo": "EXIT-ROOT-v1 6820 fc85c165d819ce126f02d45afd442a56c5243ec8577fa4cfb186862d4b3fd63f 2027-01-02 6671",
+    "size": 6820,
+    "why": null
    }
   ],
-  "anchors_listed": 68,
-  "leaves": 6671,
+  "anchors_listed": 69,
+  "leaves": 6820,
   "problems": [],
   "proves": "Every published root is built from the published leaves, and each tree extends the previous one. Every anchor transaction carries its root.",
-  "roots_checked": 67,
+  "roots_checked": 68,
   "verified": true
  }
 }
